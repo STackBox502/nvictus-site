@@ -1,0 +1,19 @@
+# Third-party Claude skills
+
+Vendored copies of public GitHub skills, installed 2026-11-28. Each folder keeps its upstream LICENSE.
+To update one, re-clone the upstream repo and copy the same folder over it.
+
+| Skill folder | Upstream | Commit | License |
+|---|---|---|---|
+| humanizer | https://github.com/blader/humanizer | a32f244 | MIT |
+| scroll-craft | https://github.com/nateherkai/scroll-craft (plugins/nateherk-design/skills/scroll-craft) | 75d81f7 | MIT |
+| hyperframes, hyperframes-cli, hyperframes-registry, media-use, reverse-any-video, style-sampling | https://github.com/heygen-com/hyperframes (skills/) | 7ee29db | Apache-2.0 |
+
+## Notes
+
+- **Hyperframes** renders through `npx hyperframes`, which downloads the CLI when it is first used. Usage telemetry is
+  switched off for this project in `.claude/settings.json` (`HYPERFRAMES_NO_TELEMETRY=1`). HeyGen sign-in
+  (`npx hyperframes auth login`) is optional: it adds the music catalog and voiceover; local tools work without it.
+- **scroll-craft** only calls an external API (kie.ai) if you want it to generate imagery. That needs
+  `KIE_AI_API_KEY` in a `.env` file (gitignored) and costs credits. Bring-your-own-assets builds need no key.
+- **humanizer** is guidance only: no scripts and no network calls.
