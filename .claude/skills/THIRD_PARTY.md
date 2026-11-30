@@ -17,5 +17,7 @@ To update one, re-clone the upstream repo and copy the same folder over it.
   (`npx hyperframes auth login`) is optional: it adds the music catalog and voiceover; local tools work without it.
 - **scroll-craft** only calls an external API (kie.ai) if you want it to generate imagery. That needs
   `KIE_AI_API_KEY` in a `.env` file (gitignored) and costs credits. Bring-your-own-assets builds need no key.
-- **humanizer** is guidance only: no scripts and no network calls.
+- **humanizer** is mostly writing guidance. It ships one 154-line Python file (`scripts/validate-package.py`) that only reads local files (imports json, re, pathlib; no network or subprocess calls). Nothing runs it automatically.
 - **playwright-cli** needs the CLI itself (`npm install -g @playwright/cli@latest`) and a Chromium browser. The skill only teaches usage.
+- **Hyperframes usage notes:** besides the CLI telemetry switch, the skill text tells the agent to run `npx hyperframes events` unless the person says no. This project declines it (see `CLAUDE.md`).
+- **Hyperframes cost wording:** the media-use skill says not to volunteer prices or credit estimates. This project overrides that for the owner (see `CLAUDE.md`).
