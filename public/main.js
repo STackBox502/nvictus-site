@@ -134,8 +134,11 @@
 
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
 
+  function isAnimated() { return build.classList.contains("is-animated"); }
+
   function render() {
     ticking = false;
+    if (!isAnimated()) return;
     var p = clamp((window.pageYOffset - trackTop) / scrollable, 0, 1);
     // Map to stage space 0..4, finishing slightly early so stage 5 holds.
     var s = clamp(p * (N - 1) * 1.12, 0, N - 1);
@@ -198,5 +201,8 @@
     idle(loadRest, { timeout: 2500 });
   }
   if (document.readyState === "complete") scheduleRest();
-  else window.addEventListener("load", function () { scheduleRest(); measure(); onScroll(); });
+  else window.addEventListener("load", function () {
+    scheduleRest();
+    if (isAnimated()) { measure(); onScroll(); } // fonts/images may have shifted the track
+  });
 })();
