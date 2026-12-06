@@ -147,8 +147,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
    ========================================================= */
 .build { position: relative; background: #2a2d33; color: var(--white); }
 .build__track { position: relative; height: calc(100svh - var(--header-h) - var(--mobile-bar-h)); }
-.build.is-animated .build__track { height: 420vh; }
-@media (max-width: 767px) { .build.is-animated .build__track { height: 360vh; } }
+.anim .build__track { height: 420vh; }
+@media (max-width: 767px) { .anim .build__track { height: 360vh; } }
 
 .build__stage {
   position: sticky; top: var(--header-h);
@@ -225,7 +225,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   color: #f2ede4; text-decoration: none; padding: 8px 0;
 }
 .build__skip:hover { text-decoration: underline; }
-.build:not(.is-animated) .build__skip { display: none; }
+html:not(.anim) .build__skip { display: none; }
 
 /* Portrait screens: subject sits low in the frame, so text goes on top. */
 @media (max-aspect-ratio: 3/4) {
@@ -348,5 +348,5 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
-  .build.is-animated .build__track { height: calc(100svh - var(--header-h) - var(--mobile-bar-h)); }
+  .anim .build__track { height: calc(100svh - var(--header-h) - var(--mobile-bar-h)); }
 }

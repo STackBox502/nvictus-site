@@ -115,6 +115,7 @@
   function enableStatic() {
     build.classList.remove("is-animated");
     build.classList.add("is-static");
+    document.documentElement.classList.remove("anim");
     loadLayer(N - 1);
     layers.forEach(function (l) { l.style.opacity = ""; l.style.transform = ""; });
     if (meter) meter.style.transform = "scaleX(1)";
@@ -183,6 +184,7 @@
   function enableAnimated() {
     build.classList.remove("is-static");
     build.classList.add("is-animated");
+    document.documentElement.classList.add("anim");
     measure();
     startListening();
     render();

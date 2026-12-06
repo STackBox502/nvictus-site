@@ -32,6 +32,8 @@
 
   <!-- Tracking: dataLayer only. No tag manager or analytics IDs are installed. Add your GTM/GA snippet here when you have the ID: [GTM_CONTAINER_ID] -->
   <script>window.dataLayer = window.dataLayer || [];</script>
+  <!-- Set animation mode before first paint so the tall scroll track never shifts layout (CLS). -->
+  <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('anim');</script>
 
   <script type="application/ld+json">
   {
