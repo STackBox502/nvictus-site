@@ -85,8 +85,6 @@ Each one renders as a yellow, dashed `[LIKE_THIS]` tag so none can ship unnotice
 | `[EMAIL]` (6×) | contact, form fallback, footer, JSON-LD | |
 | `[STREET_ADDRESS]`, `[ZIP]` | contact, JSON-LD | Omit the street address if they don't want it public; keep the city |
 | `[HOURS]`, `[HOURS_SCHEMA …]` | contact, JSON-LD | Schema format: `Mo-Fr 08:00-17:00` |
-| `[YEARS]` | footer | Only a verified number; otherwise delete the line |
-| `[LICENSE_TEXT]` | footer | Exact wording from license/insurance docs, or delete the paragraph |
 | `[LEAD_FORM_EMBED]` | contact | Paste the iframe/script inside `#lead-form` |
 | `[FORM_PROVIDER_ORIGIN]` | `main.js` | Only needed for the postMessage route |
 | `[PROJECT_PHOTO_1…6]`, `[PROJECT_1…6_CAPTION]` | gallery | **Real photos only.** Caption = project type + city |
@@ -94,6 +92,8 @@ Each one renders as a yellow, dashed `[LIKE_THIS]` tag so none can ship unnotice
 | `[ADDITIONAL_COUNTIES_OR_RADIUS]` | service area | Delete if Frankfort/Louisville/Lexington/Central KY is the full list |
 | `[HEX_1]`, `[HEX_2]` | `styles.css` `:root` | Currently charcoal `#1e1e1f` (logo) and stone `#9a8a78` (current site theme). Swap for official brand colors if they exist |
 | `[GTM_CONTAINER_ID]` | `<head>` comment | Only if/when they use a tag manager |
+
+**Removed at client request:** the footer "Company" column (license/insurance text and years in business). Add it back only with verified wording.
 
 **Filled from the live site (envisiongc.com, Dec 2026). Confirm with the client:** business name; Frankfort, KY base; service area (Louisville, Frankfort, Lexington, Central Kentucky); the services list (residential new builds, commercial construction, renovations, construction management/consultation); the pre-/during-/post-construction process steps. Canonical domain is assumed to be www.envisiongc.com. The live site's social icons point to Wix's default accounts, so none are linked here.
 

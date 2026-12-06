@@ -338,7 +338,7 @@ html:not(.anim) .build__skip { display: none; }
 /* Footer */
 .site-footer { background: #151516; color: #d9d3c9; padding-block: 56px 28px; }
 .site-footer__inner { display: grid; gap: 32px; }
-@media (min-width: 768px) { .site-footer__inner { grid-template-columns: 1.3fr 1fr 1fr; } }
+@media (min-width: 768px) { .site-footer__inner { grid-template-columns: 1.3fr 1fr; } }
 .site-footer__brand img { width: 220px; }
 .site-footer__h { font: 600 .78rem/1 var(--font-head); letter-spacing: .18em; text-transform: uppercase; color: #b9ad9c; margin-bottom: 14px; }
 .site-footer a { color: #f2ede4; }
