@@ -202,6 +202,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .stage-line.is-active { opacity: 1; transform: none; }
 .stage-line__head {
   display: block;
+  text-wrap: balance; /* even line lengths instead of a one-word last line */
   text-shadow: 0 2px 18px rgba(0,0,0,.45);
   font: 700 clamp(2.2rem, 1.5rem + 3.6vw, 4.3rem)/1.04 var(--font-head);
   letter-spacing: -.015em;
