@@ -18,7 +18,7 @@ public/
     brand/            mark-only + white versions
     og-image.jpg      1200x630 social share image (logo, not AI art)
     fonts/            Montserrat variable woff2 (SIL OFL), self-hosted
-    stages/           stage-1..5.webp + stage-1..5-portrait.webp  (PLACEHOLDERS now)
+    stages/           stage-1..5.webp, 1920x1080  (PLACEHOLDERS until the real renders are copied in)
 tools/
   make-placeholder-stages.py   regenerates the labeled placeholder stage images
 ```
@@ -53,9 +53,10 @@ Canonical/OG/JSON-LD URLs assume `https://www.envisiongc.com/`. If the site goes
 - `.build__track` is ~4 screens tall (`420vh` desktop, `360vh` mobile). Inside it, `.build__stage` is `position: sticky` and fills the viewport.
 - Scroll progress (0 to 1) maps to stage space (0 to 4). Each layer crossfades in and drifts slightly for parallax. Only `opacity` and `transform` change.
 - Layout is measured only on load/resize. The scroll listener is passive and schedules one `requestAnimationFrame`, so no per-scroll layout work happens.
-- Stage 1 is preloaded (LCP). Stages 2–5 load once the page is idle, or just in time if the visitor scrolls fast.
+- Stage 1 is preloaded (LCP). Stage 2 is fetched when the browser goes idle after load. Stages 3–5 load **on demand**, two stages ahead of the visitor's scroll position, so nothing beyond stage 2 is downloaded until someone actually scrolls.
+- **Phones and portrait tablets:** the copy sits on top and the image sits below it, with a **right-biased crop** (`object-position: 72% 60%`) that keeps the house in view. Adjust `--stage-crop-x` in `styles.css` if a render's house drifts out of frame.
 - Each layer has a CSS gradient behind it, so a missing image degrades to a gradient instead of a broken image.
-- **`prefers-reduced-motion: reduce`**: no tall track and no animation. Stage 5 (finished home) shows as a normal one-screen hero.
+- **`prefers-reduced-motion: reduce`**: no tall track and no animation. Stage 5 (finished home) is preloaded and shows as a normal one-screen hero.
 - Call and quote buttons are always reachable: header buttons, hero buttons, a sticky mobile bar (under 768px), and a "Skip animation" link.
 - The caption **"Illustrative build animation (AI-generated)"** is always on screen while the stage is visible. Stage images are never used in the project gallery.
 
@@ -96,47 +97,32 @@ Each one renders as a yellow, dashed `[LIKE_THIS]` tag so none can ship unnotice
 
 **Filled from the live site (envisiongc.com, Dec 2026). Confirm with the client:** business name; Frankfort, KY base; service area (Louisville, Frankfort, Lexington, Central Kentucky); the services list (residential new builds, commercial construction, renovations, construction management/consultation); the pre-/during-/post-construction process steps. Canonical domain is assumed to be www.envisiongc.com. The live site's social icons point to Wix's default accounts, so none are linked here.
 
-## Stage image spec (what to generate)
+## Stage images
 
-Ten images: 5 stages × 2 crops. Same house, same lot, **same locked camera** across all five stages of each crop. Drop them into `public/assets/stages/` with these exact names. No code changes needed.
+**Five files, one crop, 16:9:**
 
-| File | Stage | Shows |
+| File | Stage | Size |
 |---|---|---|
-| `stage-1.webp` / `stage-1-portrait.webp` | 1 · Empty lot | Graded, cleared lot; survey stakes + string line marking the footprint |
-| `stage-2.webp` / `stage-2-portrait.webp` | 2 · Foundation | Poured foundation/slab in the staked footprint; nothing above it |
-| `stage-3.webp` / `stage-3-portrait.webp` | 3 · Framing | Wall studs, top plates and roof trusses on the foundation; open sky through the frame |
-| `stage-4.webp` / `stage-4-portrait.webp` | 4 · Roof & siding | Roof shingled, siding on, windows installed, no landscaping, some site debris OK |
-| `stage-5.webp` / `stage-5-portrait.webp` | 5 · Finished | Same house complete: driveway, walkway, sod, shrubs, warm interior lights at dusk |
+| `public/assets/stages/stage-1.webp` | Empty lot | 1920 × 1080 |
+| `public/assets/stages/stage-2.webp` | Foundation | 1920 × 1080 |
+| `public/assets/stages/stage-3.webp` | Exposed framing | 1920 × 1080 |
+| `public/assets/stages/stage-4.webp` | Roof & exterior | 1920 × 1080 |
+| `public/assets/stages/stage-5.webp` | Finished home | 1920 × 1080 |
 
-**Dimensions**
+**To install the real renders:** copy the five files over the placeholders in `public/assets/stages/` (same names), commit and push. No code changes are needed. (The handoff says "copy `assets/stages/` into the repository root"; for this repo that means `public/assets/stages/`, because `public/` is the site root.)
 
-| Crop | Size | Aspect | Used when | Target file size |
-|---|---|---|---|---|
-| Landscape | **1920 × 1080** | 16:9 | screen wider than 3:4 | ≤ 180 KB each |
-| Portrait | **1080 × 1920** | 9:16 | phones / tall screens | ≤ 150 KB each |
+Budget: keep each file **≤ 180 KB** (WebP quality ~72–78). Stage 1 is the LCP element, and an oversized stage 1 is the fastest way to push mobile LCP past 2.5 s. Re-run Lighthouse mobile after swapping them in.
 
-Export **WebP, quality ~72–78**. Keep sizes in budget: stage 1 is the LCP image, and a 600 KB stage 1 will push mobile LCP past 2.5 s.
+Composition that works with this layout: the house sits right of center (about 55–65% from the left), because desktop headline text covers the left ~40% and the mobile crop is right-biased.
 
-**Composition (so the overlay text doesn't cover the house)**
+These are **AI-generated illustrations, not Envision project photos.** The caption "Illustrative build animation (AI-generated)" is always shown, and they must never go in the project gallery. Small generative differences remain between stages; the crossfade softens them, but they are visible on close inspection.
 
-- *Landscape:* house centered horizontally at about **55–62% from the left**, since headline text sits in the left ~40%, which is darkened. Ground line at about 60–65% of the height. Leave the bottom 10% quiet (caption and skip link sit there).
-- *Portrait:* house in the **lower 55%** of the frame; the top 45% is mostly sky, because the headline sits there. Leave the bottom 8% quiet.
-- One camera for every stage: **front three-quarter view, eye level (~5 ft), 35mm-equivalent, ~60–80 ft back**, dusk/golden-hour light from camera-left, same sky, same trees, same neighboring context. Only the structure changes.
-
-**Recommended method (keeps the camera identical):** generate **stage 5 first**, then derive stages 4 → 1 from it with an image-*edit* pass on that exact frame ("remove landscaping and driveway, leave siding and roof," and so on). Generating five images independently almost never matches camera position, lens and light, and any drift shows as a jump during the crossfade. Do the landscape set, then outpaint/reframe stage 5 to 9:16 and repeat the edit chain for the portrait set.
-
-**Prompt skeleton (Subject / Environment / Camera / Sequence):**
-
-- **Subject:** a single-story [or two-story] Kentucky ranch-style family home, [siding color], dark architectural shingle roof, [porch/garage details]. It must not depict a real Envision project.
-- **Environment:** suburban Central Kentucky lot, mature tree line behind, open lawn, overcast-to-dusk sky, no people, no vehicles, no signage or logos.
-- **Camera:** front three-quarter, eye level, 35mm, static tripod, deep focus, photoreal.
-- **Sequence:** stage 5 is the base frame; each earlier stage is an edit of the same frame that removes one construction layer.
-
-After replacing the files, re-run Lighthouse mobile and confirm LCP < 2.5 s.
+`tools/make-placeholder-stages.py` regenerates the labeled placeholders if you ever need them again.
 
 ## QA checklist used
 
-- 390 × 844 and 1440 × 900: all 5 stages reached in order, no horizontal overflow, no console errors, no failed requests.
+- 390 × 844, 820 × 1180 (portrait tablet) and 1440 × 900: all 5 stages reached in order, no horizontal overflow, no console errors, no failed requests.
+- Loading: only stage 1 + stage 2 (idle) before the first scroll; stages 3–5 load during scroll.
 - Reduced motion: one-screen hero, stage 5 shown, no animation.
 - Keyboard: skip link → logo → nav → CTAs → skip-animation, all with a visible 3px focus ring.
 - dataLayer: nothing fires on load; `call_click`/`quote_click` carry `cta_location`; `form_view` fires once; `form_submit` de-dupes.

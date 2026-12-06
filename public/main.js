@@ -101,7 +101,6 @@
   }
   layers[0].dataset.loaded = "1";
 
-  function loadRest() { for (var i = 1; i < N; i++) loadLayer(i); }
 
   var activeIdx = 0;
   function setActive(i) {
@@ -158,9 +157,10 @@
     if (meter) meter.style.transform = "scaleX(" + (s / (N - 1)).toFixed(4) + ")";
     setActive(clamp(Math.round(s), 0, N - 1));
 
-    // Make sure the upcoming stage is loaded before it is needed.
-    var next = Math.min(N - 1, Math.floor(s) + 1);
-    if (!layers[next].dataset.loaded) loadLayer(next);
+    // Load on demand, two stages ahead of the current position, so each image
+    // is decoded before its crossfade starts without fetching all five up front.
+    var ahead = p > 0 ? Math.min(N - 1, Math.floor(s) + 2) : 0; // nothing extra until the visitor scrolls
+    for (var j = 1; j <= ahead; j++) loadLayer(j);
   }
 
   function onScroll() {
@@ -197,10 +197,12 @@
   applyMode();
   if (reduceMQ.addEventListener) reduceMQ.addEventListener("change", applyMode);
 
-  // Lazy-load stages 2-5 after the page has loaded and the browser is idle.
+  // After load, prefetch stage 2 when idle (the visitor's first scroll needs it).
+  // Stages 3-5 load on demand from render().
   function scheduleRest() {
+    if (!isAnimated()) return;
     var idle = window.requestIdleCallback || function (cb) { return setTimeout(cb, 200); };
-    idle(loadRest, { timeout: 2500 });
+    idle(function () { loadLayer(1); }, { timeout: 2500 });
   }
   if (document.readyState === "complete") scheduleRest();
   else window.addEventListener("load", function () {

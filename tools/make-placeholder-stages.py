@@ -17,8 +17,7 @@ OUT = Path(__file__).resolve().parent.parent / "public" / "assets" / "stages"
 OUT.mkdir(parents=True, exist_ok=True)
 
 SIZES = {
-    "": (1920, 1080),        # landscape: stage-N.webp
-    "-portrait": (1080, 1920),  # portrait:  stage-N-portrait.webp
+    "": (1920, 1080),        # stage-N.webp (16:9). Mobile uses a right-biased crop of the same file.
 }
 LABELS = ["Empty lot", "Foundation", "Framing", "Roof & siding", "Finished home"]
 
@@ -59,8 +58,8 @@ def draw_stage(stage, w, h):
         d.line([(0, y), (w, y)], fill=lerp((92, 98, 70), (60, 64, 46), t))
 
     # House geometry, centered, sized to the shorter side so portrait crops work.
-    s = min(w, h)
-    cx = w // 2
+    s = int(min(w, h) * 0.85)
+    cx = int(w * 0.6)  # house right of center, like the real renders
     base = horizon + int(s * 0.12)
     hw = int(s * 0.36)          # half width of footprint
     wall_h = int(s * 0.22)

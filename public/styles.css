@@ -227,17 +227,33 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .build__skip:hover { text-decoration: underline; }
 html:not(.anim) .build__skip { display: none; }
 
-/* Portrait screens: subject sits low in the frame, so text goes on top. */
-@media (max-aspect-ratio: 3/4) {
-  .build__shade {
-    background: linear-gradient(180deg, rgba(16,16,18,.82) 0%, rgba(16,16,18,.55) 46%, rgba(16,16,18,0) 72%),
-                linear-gradient(0deg, rgba(16,16,18,.5) 0%, rgba(16,16,18,0) 18%);
+/* Phones and portrait tablets: copy on top, image below with a right-biased crop
+   so the house (right of center in the renders) stays in view.
+   Tune the crop with --stage-crop-x if the house drifts out of frame. */
+@media (max-width: 767px), (max-aspect-ratio: 3/4) {
+  .build { --stage-crop-x: 72%; }
+  .build__stage { display: flex; flex-direction: column; background: #1b1b1d; }
+  .build__content {
+    order: 1; flex: none; height: auto;
+    justify-content: flex-start; padding-top: 22px; padding-bottom: 22px;
   }
-  .build__content { justify-content: flex-start; padding-top: 28px; padding-bottom: 60px; }
+  .build__layers { order: 2; position: relative; inset: auto; flex: 1 1 auto; min-height: 200px; overflow: hidden; }
+  .build__layers::after { /* soft seam between copy block and image */
+    content: ""; position: absolute; inset: 0; z-index: 6; pointer-events: none;
+    background: linear-gradient(180deg, #1b1b1d 0%, rgba(27,27,29,0) 16%);
+  }
+  .layer img { object-position: var(--stage-crop-x) 60%; }
+  .build__shade { display: none; }
+  .build__lines { max-width: 100%; }
+  .stage-line { align-self: start; }
+  .build__meter { margin-top: 18px; }
   .build__ctas .btn { flex: 1 1 auto; }
 }
 @media (max-width: 767px) {
   .build__ctas { display: none; } /* the sticky mobile bar carries both CTAs */
+  .build__eyebrow { font-size: .7rem; margin-bottom: 12px; }
+  .stage-line__head { font-size: clamp(1.9rem, 1.2rem + 3.4vw, 2.4rem); }
+  .stage-line__step { margin-top: 10px; }
   .build__caption { bottom: 10px; left: 20px; right: auto; font-size: .7rem; }
   .build__skip { bottom: 40px; }
 }
