@@ -99,30 +99,36 @@ Each one renders as a yellow, dashed `[LIKE_THIS]` tag so none can ship unnotice
 
 ## Stage images
 
-**Five files, one crop, 16:9:**
+**Installed:** the client-supplied renders (Envision build images handoff, Dec 2026).
 
-| File | Stage | Size |
+| Stage | Desktop / tablet (1920×1080) | Phones <768px (1280×720) |
 |---|---|---|
-| `public/assets/stages/stage-1.webp` | Empty lot | 1920 × 1080 |
-| `public/assets/stages/stage-2.webp` | Foundation | 1920 × 1080 |
-| `public/assets/stages/stage-3.webp` | Exposed framing | 1920 × 1080 |
-| `public/assets/stages/stage-4.webp` | Roof & exterior | 1920 × 1080 |
-| `public/assets/stages/stage-5.webp` | Finished home | 1920 × 1080 |
+| 1 · Empty lot | `stage-1.webp` (174 KB) | `stage-1-m.webp` (79 KB) |
+| 2 · Foundation | `stage-2.webp` (199 KB) | `stage-2-m.webp` (84 KB) |
+| 3 · Exposed framing | `stage-3.webp` (233 KB) | `stage-3-m.webp` (99 KB) |
+| 4 · Roof & exterior | `stage-4.webp` (205 KB) | `stage-4-m.webp` (86 KB) |
+| 5 · Finished home | `stage-5.webp` (230 KB) | `stage-5-m.webp` (95 KB) |
 
-**To install the real renders:** copy the five files over the placeholders in `public/assets/stages/` (same names), commit and push. No code changes are needed. (The handoff says "copy `assets/stages/` into the repository root"; for this repo that means `public/assets/stages/`, because `public/` is the site root.)
+The 1920px files are exactly as delivered. The `-m` files are derived from them (Lanczos resize, WebP q70) because the full-size stage 1 pushed mobile LCP to 2.6–3.6 s. The phone image area renders at about 850 CSS px wide, so 1280px stays sharp there.
 
-Budget: keep each file **≤ 180 KB** (WebP quality ~72–78). Stage 1 is the LCP element, and an oversized stage 1 is the fastest way to push mobile LCP past 2.5 s. Re-run Lighthouse mobile after swapping them in.
+**To replace the renders later:** overwrite `stage-N.webp` in `public/assets/stages/`, then regenerate the phone versions:
 
-Composition that works with this layout: the house sits right of center (about 55–65% from the left), because desktop headline text covers the left ~40% and the mobile crop is right-biased.
+```bash
+python3 -c "from PIL import Image
+for i in range(1,6): Image.open(f'public/assets/stages/stage-{i}.webp').convert('RGB').resize((1280,720),Image.LANCZOS).save(f'public/assets/stages/stage-{i}-m.webp','WEBP',quality=70,method=6)"
+```
 
-These are **AI-generated illustrations, not Envision project photos.** The caption "Illustrative build animation (AI-generated)" is always shown, and they must never go in the project gallery. Small generative differences remain between stages; the crossfade softens them, but they are visible on close inspection.
+Keep the house right of center (about 40–80% from the left). Desktop headline text covers the left side, and the phone crop is right-biased (`--stage-crop-x: 72%`).
 
-`tools/make-placeholder-stages.py` regenerates the labeled placeholders if you ever need them again.
+These are **AI-generated illustrations, not Envision project photos.** The caption "Illustrative build animation (AI-generated)" is always shown, and they must never go in the project gallery. Small generative differences remain between stages; the crossfade softens them.
+
+`tools/make-placeholder-stages.py` regenerates labeled placeholder art if it's ever needed for testing.
 
 ## QA checklist used
 
 - 390 × 844, 820 × 1180 (portrait tablet) and 1440 × 900: all 5 stages reached in order, no horizontal overflow, no console errors, no failed requests.
-- Loading: only stage 1 + stage 2 (idle) before the first scroll; stages 3–5 load during scroll.
+- Loading: only stage 1 + stage 2 (idle) before the first scroll; stages 3–5 load during scroll. Phones fetch the `-m` variants, tablets and desktop the 1920px files.
+- Lighthouse mobile with the real renders (5 runs, local server, simulated throttling): Performance 98–99, Accessibility/Best Practices/SEO 100, LCP 2.1–2.4 s, CLS 0, page weight 259 KB.
 - Reduced motion: one-screen hero, stage 5 shown, no animation.
 - Keyboard: skip link → logo → nav → CTAs → skip-animation, all with a visible 3px focus ring.
 - dataLayer: nothing fires on load; `call_click`/`quote_click` carry `cta_location`; `form_view` fires once; `form_submit` de-dupes.

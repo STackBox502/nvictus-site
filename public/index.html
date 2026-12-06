@@ -24,8 +24,10 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
   <!-- Preload the first build stage (LCP) and heading font. Skipped for reduced-motion users, who see stage 5. -->
-  <link rel="preload" as="image" href="/assets/stages/stage-1.webp" type="image/webp" fetchpriority="high" media="(prefers-reduced-motion: no-preference)">
-  <link rel="preload" as="image" href="/assets/stages/stage-5.webp" type="image/webp" media="(prefers-reduced-motion: reduce)">
+  <link rel="preload" as="image" href="/assets/stages/stage-1.webp" type="image/webp" fetchpriority="high" media="(prefers-reduced-motion: no-preference) and (min-width: 768px)">
+  <link rel="preload" as="image" href="/assets/stages/stage-1-m.webp" type="image/webp" fetchpriority="high" media="(prefers-reduced-motion: no-preference) and (max-width: 767px)">
+  <link rel="preload" as="image" href="/assets/stages/stage-5.webp" type="image/webp" media="(prefers-reduced-motion: reduce) and (min-width: 768px)">
+  <link rel="preload" as="image" href="/assets/stages/stage-5-m.webp" type="image/webp" media="(prefers-reduced-motion: reduce) and (max-width: 767px)">
   <link rel="preload" as="font" href="/assets/fonts/montserrat-latin-var.woff2" type="font/woff2" crossorigin>
 
   <link rel="stylesheet" href="/styles.css">
@@ -105,21 +107,26 @@
         <div class="build__stage">
           <div class="build__layers">
             <!-- AI-generated ILLUSTRATIONS, not Envision project photos. Never reuse in the project gallery.
-                 1920x1080 WebP. Stage 1 loads eagerly (LCP); stages 2-5 load as the visitor scrolls toward them (main.js). -->
+                 1920x1080 WebP; phones (<768px) get the 1280x720 *-m.webp variants. Stage 1 loads eagerly (LCP); stages 2-5 load as the visitor scrolls toward them (main.js). -->
             <picture class="layer layer--1" data-stage="0">
-              <img src="/assets/stages/stage-1.webp" width="1920" height="1080" alt="Illustration: an empty, staked-out lot before construction begins" fetchpriority="high" decoding="async">
+              <source media="(max-width: 767px)" srcset="/assets/stages/stage-1-m.webp" width="1280" height="720">
+              <img src="/assets/stages/stage-1.webp" width="1920" height="1080" alt="Illustration: an empty grassy lot with a tree line at sunset, before construction" fetchpriority="high" decoding="async">
             </picture>
             <picture class="layer layer--2" data-stage="1">
-              <img data-src="/assets/stages/stage-2.webp" width="1920" height="1080" alt="Illustration: the concrete foundation poured on the lot" decoding="async">
+              <source media="(max-width: 767px)" data-srcset="/assets/stages/stage-2-m.webp" width="1280" height="720">
+              <img data-src="/assets/stages/stage-2.webp" width="1920" height="1080" alt="Illustration: a concrete foundation slab poured on the lot" decoding="async">
             </picture>
             <picture class="layer layer--3" data-stage="2">
-              <img data-src="/assets/stages/stage-3.webp" width="1920" height="1080" alt="Illustration: wood wall and roof framing standing on the foundation" decoding="async">
+              <source media="(max-width: 767px)" data-srcset="/assets/stages/stage-3-m.webp" width="1280" height="720">
+              <img data-src="/assets/stages/stage-3.webp" width="1920" height="1080" alt="Illustration: the two-story wood frame of the house standing on the foundation" decoding="async">
             </picture>
             <picture class="layer layer--4" data-stage="3">
-              <img data-src="/assets/stages/stage-4.webp" width="1920" height="1080" alt="Illustration: the house with roof and siding installed" decoding="async">
+              <source media="(max-width: 767px)" data-srcset="/assets/stages/stage-4-m.webp" width="1280" height="720">
+              <img data-src="/assets/stages/stage-4.webp" width="1920" height="1080" alt="Illustration: the house with its metal roof, white exterior and windows installed, before landscaping" decoding="async">
             </picture>
             <picture class="layer layer--5" data-stage="4">
-              <img data-src="/assets/stages/stage-5.webp" width="1920" height="1080" alt="Illustration: the finished home with landscaping and driveway" decoding="async">
+              <source media="(max-width: 767px)" data-srcset="/assets/stages/stage-5-m.webp" width="1280" height="720">
+              <img data-src="/assets/stages/stage-5.webp" width="1920" height="1080" alt="Illustration: the finished two-story home with porch lights, landscaping and a front walkway" decoding="async">
             </picture>
           </div>
           <div class="build__shade" aria-hidden="true"></div>
