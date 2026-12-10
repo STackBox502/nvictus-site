@@ -186,7 +186,8 @@ function validateExtras(v){validateStudio(v);validateYard(v);
  if(v.take!==undefined&&(!Number.isInteger(v.take)||v.take< -1||v.take>=(v.refs||[]).length))throw Error()
 }
 
-const furniture={Sofa:[7,3,2,'#98ad95'],Bed:[5,6.5,1.6,'#c3b29f'],'Dining table':[5,3,2.5,'#b48e68']};
+const furniture={Sofa:[7,3,2,'#98ad95'],Armchair:[3,3,2.5,'#a3b39c'],'Coffee table':[4,2,1.3,'#b48e68'],Bed:[5,6.5,1.6,'#c3b29f'],Nightstand:[1.7,1.7,2,'#c9b28f'],Dresser:[5,1.7,2.8,'#bfa37e'],'Dining table':[5,3,2.5,'#b48e68'],'Round table':[4,4,2.5,'#b48e68',0,'round'],Desk:[5,2.5,2.5,'#b9a98a'],Bookshelf:[3,1,6,'#9c8466'],'Kitchen cabinets':[8,2,3,'#b9a98a',0,'rect','#e8e2d6'],'Upper cabinets':[6,1,2.5,'#c7b99b',5,'rect','#c7b99b'],Island:[5,3,3,'#a89880',0,'rect','#e8e2d6'],Refrigerator:[3,2.5,6,'#c9ccc6'],Range:[2.5,2.5,3,'#9ea19c',0,'rect','#5d615e'],Sink:[3,2,3,'#b9a98a',0,'rect','#d9dedb'],Bathtub:[5,2.5,1.5,'#dfe5e4'],Shower:[3,3,7,'#d6dfdf'],Toilet:[1.5,2.5,1.3,'#eef1ee'],Vanity:[3,1.8,2.8,'#c3b29f',0,'rect','#e8e2d6'],'Washer / dryer':[4.5,2.5,3,'#d2d5d1'],'Ceiling light':[1.2,1.2,.4,'#f3e6a8',7.5,'round'],'Floor lamp':[1.5,1.5,5.5,'#e9dca6',0,'round'],'Wall sconce':[.8,.4,.8,'#f3e6a8',5.5,'rect']};
+const furnitureSize=k=>{const [w,d,h,,z=0,shape='rect',top]=furniture[k];return {w,d,h,z,shape,top}};
 const finishes={Oak:'#dbc29e',Slate:'#aebabe',Limestone:'#e4dfcf'};
 let firstPoint=null,angle=.72,roof=false,view3=false;
 const layoutId=v=>JSON.stringify([v.w,v.d,v.scheme,v.rooms]);
@@ -203,11 +204,13 @@ function updateGeometry(v,g){
  return g;
 }
 function commit(item){s.studio??={};(s.studio[layoutId(s)]??=[]).push(item);render();persist()}
-function resetTool(){firstPoint=null;$('editHint').textContent=({'Wall':'Click two points for a horizontal or vertical partition.','Door':'Click a wall at the center of a new 3 ft doorway.','Window':'Click an exterior wall at the center of a new 3 ft window.','Finish':'Choose a finish, then click a room.','Sofa':'Click a room to place a 7 × 3 ft sofa.','Bed':'Click a room to place a queen bed.','Dining table':'Click a room to place a 5 × 3 ft table.'})[$('pen').value]||'Select a drawing tool to edit the plan.';$('finishPick').hidden=$('pen').value!=='Finish';$('turnItem').hidden=!Object.hasOwn(furniture,$('pen').value)}
+function resetTool(){firstPoint=null;$('editHint').textContent=({'Wall':'Click two points for a horizontal or vertical partition.','Door':'Click a wall at the center of a new 3 ft doorway.','Window':'Click an exterior wall at the center of a new 3 ft window.','Finish':'Choose a finish, then click a room.','Sofa':'Click a room to place a 7 × 3 ft sofa.','Bed':'Click a room to place a queen bed.','Dining table':'Click a room to place a 5 × 3 ft table.'})[$('pen').value]||(Object.hasOwn(furniture,$('pen').value)?'Click a room to place a '+furniture[$('pen').value][0]+' × '+furniture[$('pen').value][1]+' ft '+$('pen').value.toLowerCase()+'.':'Select a drawing tool to edit the plan.');$('finishPick').hidden=$('pen').value!=='Finish';$('turnItem').hidden=!Object.hasOwn(furniture,$('pen').value)}
 function overlay2(g,pos){
  let svg='';
  for(const item of g.solids){const [w,h,,color]=furniture[item.kind],dx=item.turn?h:w,dy=item.turn?w:h,[x,y]=item.coords,a=pos(x-dx/2,y-dy/2),b=pos(x+dx/2,y+dy/2);
- svg+=rect(a[0],a[1],b[0]-a[0],b[1]-a[1],'fill="'+color+'" stroke="#5e6454" rx="2"')+'<text x="'+((a[0]+b[0])/2)+'" y="'+((a[1]+b[1])/2+3)+'" text-anchor="middle" font-size="8">'+item.kind+'</text>'}
+ const f=furnitureSize(item.kind),cx=(a[0]+b[0])/2,cy=(a[1]+b[1])/2;
+ svg+=f.shape==='round'?'<ellipse cx="'+cx+'" cy="'+cy+'" rx="'+((b[0]-a[0])/2)+'" ry="'+((b[1]-a[1])/2)+'" fill="'+color+'" stroke="#5e6454"/>'+(/light|lamp|sconce/i.test(item.kind)?'<path d="M '+(cx-6)+' '+cy+' h 12 M '+cx+' '+(cy-6)+' v 12" stroke="#8a7a3a" stroke-width="1"/>':''):rect(a[0],a[1],b[0]-a[0],b[1]-a[1],'fill="'+color+'" stroke="#5e6454" rx="2"');
+ if(b[0]-a[0]>26&&b[1]-a[1]>10)svg+='<text x="'+cx+'" y="'+(cy+3)+'" text-anchor="middle" font-size="7">'+item.kind+'</text>'}
  if(firstPoint){const p=pos(...firstPoint);svg+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="4" fill="#c64c24"/>'}return svg
 }
 function place(e){
@@ -244,7 +247,7 @@ function modelSVG(siteView=false){
  for(const [u,v] of [[a,b],[b,c],[c,e],[e,a]])face(faces,[u,v,top(v),top(u)],color);
  face(faces,[a,b,c,e].map(top),color)}
  g.cells.forEach((c,i)=>face(floors,[[c.x,c.y,0],[c.x+c.w,c.y,0],[c.x+c.w,c.y+c.h,0],[c.x,c.y+c.h,0]],g.palette[i]||['#d6dfca','#e7ddc9','#d3e1de','#dfd6ca'][i%4]));
- for(const i of g.solids){let [w,d,h,col]=furniture[i.kind];if(i.turn)[w,d]=[d,w];let [x,y]=i.coords;box(x-w/2,y-d/2,w,d,0,h,col);if(i.kind==='Sofa')box(x-w/2,y-d/2,i.turn?.6:w,i.turn?d:.6,h,1,col);if(i.kind==='Bed')box(x-w/2+.2,y-d/2+.2,i.turn?1.2:w-.4,i.turn?d-.4:1.2,h,.35,'#fff9eb')}
+ for(const i of g.solids){let [w,d,h,col,z=0,,topCol]=furniture[i.kind];if(i.turn)[w,d]=[d,w];let [x,y]=i.coords;if(!shell||z+h<=8){if(/Floor lamp/.test(i.kind)){box(x-.2,y-.2,.4,.4,0,h-1,'#6d6a5f');box(x-w/2,y-d/2,w,d,h-1,1,col)}else box(x-w/2,y-d/2,w,d,z,h,col);if(topCol)box(x-w/2-.05,y-d/2-.05,w+.1,d+.1,z+h,.15,topCol)}if(i.kind==='Sofa')box(x-w/2,y-d/2,i.turn?.6:w,i.turn?d:.6,h,1,col);if(i.kind==='Bed')box(x-w/2+.2,y-d/2+.2,i.turn?1.2:w-.4,i.turn?d-.4:1.2,h,.35,'#fff9eb')}
  const openings=[...g.doors.map(([x,y,dx,dy])=>[x,y,x+dx*3,y+dy*3,0,6.67]),...g.windows.map(l=>[...l,3,7])];
  for(const [a,b,A,B] of g.segments){const hor=b===B,lo=Math.min(hor?a:b,hor?A:B),hi=Math.max(hor?a:b,hor?A:B),height=shell?8:3.8;
  const gaps=openings.filter(([x,y,X,Y])=>hor?b===y&&b===Y&&x>=lo&&X<=hi:a===x&&a===X&&y>=lo&&Y<=hi).map(o=>[o[hor?0:1],o[hor?2:3],o[4],o[5]]).sort((a,b)=>a[0]-b[0]);
@@ -270,14 +273,17 @@ function validateStudio(v){if(v.studio===undefined)return;if(!v.studio||Array.is
  for(const list of Object.values(v.studio)){if(!Array.isArray(list)||!list.every(e=>{if(!e)return false;if(e.kind==='Finish')return Number.isInteger(e.room)&&Object.hasOwn(finishes,e.value);let n=Object.hasOwn(furniture,e.kind)?2:{Door:5,Window:4,Wall:4}[e.kind];return n&&Array.isArray(e.coords)&&e.coords.length===n&&e.coords.every(Number.isFinite)}))throw Error()}}
 
 let site3=false,tilt=.54,zoom=1;
-const yardColors={Driveway:'#afb5b3',Walkway:'#d1cbbf',Patio:'#c9aa90',Tree:'#77936b',Shed:'#aa927c'};
+const yardColors={Driveway:'#afb5b3','Parking pad':'#b7bbb8',Walkway:'#d1cbbf',Patio:'#c9aa90',Deck:'#b9926a',Pool:'#9cc7d6',Lawn:'#b9d19a',Garden:'#a98c6a','Flower bed':'#c6a0a8',Tree:'#77936b',Bush:'#86a271',Hedge:'#6f8c5f',Shed:'#aa927c',Garage:'#b4a08c',Carport:'#c3b8a6',Fence:'#b39b7a','AC unit':'#b8bcb6','Post light':'#f3e6a8','Path light':'#f3e6a8',Mailbox:'#7d7a72','Trash pad':'#bdbdb5'};
+const yardShape={Tree:'round',Bush:'round','Post light':'pole','Path light':'pole',Mailbox:'pole'};
+const yardHeight={Shed:7,Garage:10,Carport:9,Hedge:4,Fence:6,'AC unit':3,Deck:1.5,'Post light':6,'Path light':1.5,Mailbox:4};
 const yardItems=()=>s.yard?.items||[];
 function yardScale(){const l=s.lot;return Math.min(510/Math.max(l.w,l.x+s.w),285/Math.max(l.d,l.y+s.d))}
 function yard2D(k){
  const l=s.lot;let shapes='';
  for(const item of yardItems()){
  const [x,y]=[75+item.x*k,327-item.y*k],w=item.w*k,d=item.d*k,col=yardColors[item.kind];
- shapes+=item.kind==='Tree'?'<ellipse cx="'+(x+w/2)+'" cy="'+(y-d/2)+'" rx="'+w/2+'" ry="'+d/2+'" fill="'+col+'" stroke="#476543"/>':rect(x,y-d,w,d,'fill="'+col+'" stroke="#68675d"');
+ const sh=yardShape[item.kind];
+ shapes+=sh==='round'?'<ellipse cx="'+(x+w/2)+'" cy="'+(y-d/2)+'" rx="'+w/2+'" ry="'+d/2+'" fill="'+col+'" stroke="#476543"/>':sh==='pole'?(/light/.test(item.kind)?'<circle cx="'+(x+w/2)+'" cy="'+(y-d/2)+'" r="'+Math.max(4,w)+'" fill="#f7efc0" opacity=".6"/>':'')+'<circle cx="'+(x+w/2)+'" cy="'+(y-d/2)+'" r="'+Math.max(2.5,w/2)+'" fill="'+col+'" stroke="#5e5a4a"/>':rect(x,y-d,w,d,'fill="'+col+'" stroke="#68675d"'+(item.kind==='Fence'?' stroke-dasharray="3 2"':''));
  if(w>45&&d>14)shapes+=label(x+w/2,y-d/2+4,item.kind)
  }
  const roofX=75+l.x*k,roofY=327-(l.y+s.d)*k;
@@ -291,8 +297,10 @@ function landscape(polys,project){
  add(plot(0,0,l.w,l.d),'#cedac2');add(plot(l.left,l.front,l.w-l.left-l.right,l.d-l.front-l.rear,.025),'#dfe7d2');
  for(const i of yardItems()){
  const p=plot(i.x,i.y,i.w,i.d,.06);
- if(i.kind==='Tree'){const cx=i.x+i.w/2,cy=i.y+i.d/2,h=Math.max(i.w,i.d),ring=Array.from({length:8},(_,j)=>pt(cx+i.w*.5*Math.cos(j*Math.PI/4),cy+i.d*.5*Math.sin(j*Math.PI/4),h*.28));for(let j=0;j<8;j++)add([ring[j],ring[(j+1)%8],pt(cx,cy,h*1.15)],j%2?'#7e9d72':'#91ac7f')}
- else if(i.kind==='Shed'){const top=p.map(([x,y,z])=>[x,y,z+7]);for(let j=0;j<4;j++)add([p[j],p[(j+1)%4],top[(j+1)%4],top[j]],'#b8a089');add(top,'#716e61')}
+ const H=yardHeight[i.kind],sh=yardShape[i.kind];
+ if(sh==='round'){const bush=i.kind==='Bush',cx=i.x+i.w/2,cy=i.y+i.d/2,h=Math.max(i.w,i.d)*(bush?.7:1),ring=Array.from({length:8},(_,j)=>pt(cx+i.w*.5*Math.cos(j*Math.PI/4),cy+i.d*.5*Math.sin(j*Math.PI/4),bush?.05:h*.28));if(bush)add(ring,'#8fa97a');for(let j=0;j<8;j++)add([ring[j],ring[(j+1)%8],pt(cx,cy,h*(bush?.9:1.15))],j%2?'#7e9d72':'#91ac7f')}
+ else if(sh==='pole'){const cx=i.x+i.w/2,cy=i.y+i.d/2,r=.2,base=[[cx-r,cy-r],[cx+r,cy-r],[cx+r,cy+r],[cx-r,cy+r]].map(([a,b])=>pt(a,b,0)),top=base.map(([x,y,z])=>[x,y,z+H]);for(let j=0;j<4;j++)add([base[j],base[(j+1)%4],top[(j+1)%4],top[j]],'#6d6a5f');const c=i.kind==='Mailbox'?.8:.6,cap=[[cx-c,cy-c],[cx+c,cy-c],[cx+c,cy+c],[cx-c,cy+c]],capB=cap.map(([a,b])=>pt(a,b,H)),capT=cap.map(([a,b])=>pt(a,b,H+(i.kind==='Mailbox'?.8:.6)));for(let j=0;j<4;j++)add([capB[j],capB[(j+1)%4],capT[(j+1)%4],capT[j]],yardColors[i.kind]);add(capT,i.kind==='Mailbox'?'#5f5c55':'#fbf3c8')}
+ else if(H){const top=p.map(([x,y,z])=>[x,y,z+H]),side=i.kind==='Fence'?'#c2aa86':i.kind==='Hedge'?'#6f8c5f':i.kind==='Deck'?'#a8835e':'#b8a089';for(let j=0;j<4;j++)add([p[j],p[(j+1)%4],top[(j+1)%4],top[j]],side);add(top,i.kind==='Hedge'?'#7e9d72':i.kind==='Deck'?yardColors.Deck:i.kind==='Fence'?'#b39b7a':'#716e61')}
  else add(p,yardColors[i.kind])
  }
  const ground=plot(l.x,l.y,s.w,s.d);for(let j=0;j<4;j++){const a=ground[j],b=ground[(j+1)%4];add([a,b,[b[0],b[1],0],[a[0],a[1],0]],'#a79d8c')}
@@ -311,7 +319,7 @@ $('global3').onclick=()=>{if(s.lot){document.querySelector('[data-page=site]').c
 $('centerHome').onclick=()=>{const l=s.lot;l.x=Math.max(0,num(l.left+(l.w-l.left-l.right-s.w)/2));l.y=Math.max(0,num(l.front+(l.d-l.front-l.rear-s.d)/2));saveLotInputs();changed()};
 $('gradeApply').onclick=()=>{if(!$('rise').reportValidity())return;s.yard??={items:[]};s.yard.rise=+$('rise').value;changed()};
 $('dropYard').onclick=()=>{yardItems().pop();changed()};
-const sizeDefaults={Driveway:[10,20],Walkway:[4,12],Patio:[12,10],Tree:[8,8],Shed:[10,8]};
+const sizeDefaults={Driveway:[10,20],'Parking pad':[10,20],Walkway:[4,12],Patio:[12,10],Deck:[12,10],Pool:[15,30],Lawn:[20,20],Garden:[10,10],'Flower bed':[8,3],Tree:[8,8],Bush:[3,3],Hedge:[12,2],Shed:[10,8],Garage:[22,22],Carport:[12,20],Fence:[20,.5],'AC unit':[3,3],'Post light':[1,1],'Path light':[.5,.5],Mailbox:[1,1],'Trash pad':[4,6]};
 $('yardTool').onchange=()=>{const dims=sizeDefaults[$('yardTool').value];$('yardSize').hidden=!dims;if(dims){$('yardW').value=dims[0];$('yardD').value=dims[1]}};
 function sitePoint(e){const p=new DOMPoint(e.clientX,e.clientY).matrixTransform($('siteSvg').getScreenCTM().inverse()),k=yardScale();return [(p.x-75)/k,(327-p.y)/k]}
 $('siteSvg').onclick=e=>{if(site3||!s.lot)return;const [x,y]=sitePoint(e),l=s.lot,kind=$('yardTool').value;
@@ -337,7 +345,7 @@ function siteCAD(){
  const group=(...v)=>data.push(...v),line=(layer,a,b)=>group(0,'LINE',8,layer,10,a[0]*12,20,a[1]*12,30,0,11,b[0]*12,21,b[1]*12,31,0);
  function outline(layer,x,y,w,d){const pts=[[x,y],[x+w,y],[x+w,y+d],[x,y+d]];pts.forEach((a,i)=>line(layer,a,pts[(i+1)%4]))}
  group(0,'SECTION',2,'HEADER',9,'$INSUNITS',70,1,0,'ENDSEC',0,'SECTION',2,'ENTITIES');outline('PARCEL',0,0,l.w,l.d);outline('SETBACKS',l.left,l.front,l.w-l.left-l.right,l.d-l.front-l.rear);outline('BUILDING',l.x,l.y,s.w,s.d);
- for(const item of yardItems()){if(item.kind==='Tree'){const pt=a=>[item.x+item.w*(1+Math.cos(a))/2,item.y+item.d*(1+Math.sin(a))/2];for(let i=0;i<24;i++)line('TREE',pt(i*Math.PI/12),pt((i+1)*Math.PI/12))}else outline(item.kind.toUpperCase(),item.x,item.y,item.w,item.d)}
+ for(const item of yardItems()){const layer=item.kind.toUpperCase().replace(/[^A-Z0-9]+/g,'_');if(yardShape[item.kind]){const pt=a=>[item.x+item.w*(1+Math.cos(a))/2,item.y+item.d*(1+Math.sin(a))/2];for(let i=0;i<24;i++)line(layer,pt(i*Math.PI/12),pt((i+1)*Math.PI/12))}else outline(layer,item.x,item.y,item.w,item.d)}
  group(0,'ENDSEC',0,'EOF');download(s.title+' - site inches.dxf',data.join('\r\n')+'\r\n','application/dxf')
 }
 $('siteCad').onclick=siteCAD;
