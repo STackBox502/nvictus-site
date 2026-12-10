@@ -1,0 +1,212 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Planmill · Drawing studio</title>
+<style>@@styles.css@@</style>
+<header><strong><i>▧</i>Planmill</strong><a id="offline" href="index.html" download="Planmill.html">Download offline app ↓</a></header>
+<main><div class="top"><div><div class="minor">PROJECT WORKSPACE</div><h1 id="heading"></h1></div><div class="inline actions"><button class="primary" id="global3">Open 3D</button><button id="save">Save project</button><label class="file" style="margin:0">Open project<input type="file" id="open" accept=".json"></label><button id="cad">Export DXF</button><button onclick="print()">Print drawing set</button><button id="lsInstall" hidden>Install as app</button><span class="minor" id="lsSaved" role="status"></span></div></div>
+<nav class="tabs"><button class="active" data-page="drawing">Floor plan</button><button data-page="lot">Lot studio</button><button data-page="site">Lot & site</button><button data-page="refs">Design references</button><button data-page="sheets">Drawing set</button><button data-page="estimate">Lumber takeoff</button><button data-page="quotes">Supplier quotes</button></nav>
+<div id="notice" role="status"></div>
+<section class="layout" id="drawing"><article class="card sheet"><div class="bar"><b>Ground floor</b><div class="switcher"><button id="planTab" aria-pressed="true">2D plan</button><button id="modelTab" aria-pressed="false">3D model</button></div><span class="pill">A–101</span></div><div class="draftTools" id="editBar"><label>Drawing tool<select id="pen"><option>Select</option><option>Wall</option><option>Door</option><option>Window</option><option>Sofa</option><option>Bed</option><option>Dining table</option><option>Finish</option></select></label><select id="finishPick" aria-label="Floor finish" hidden><option>Oak</option><option>Slate</option><option>Limestone</option></select><select hidden id="turnItem" aria-label="Furniture orientation"><option value="0">0°</option><option value="90">90°</option></select><button id="undoEdit">Undo last edit</button></div>
+<div id="cameraBar" class="draftTools" hidden><label>View<select id="shellView"><option>Cutaway</option><option>Exterior</option></select></label><label>Rotate<input id="orbit" type="range" min="-180" max="180" value="41"></label><button data-cam="left" aria-label="Orbit left">↶</button><button data-cam="right" aria-label="Orbit right">↷</button><button data-cam="in" aria-label="Zoom in">+</button><button data-cam="out" aria-label="Zoom out">−</button><button data-cam="fit">Fit view</button><button id="modelSave">Export view</button></div>
+<div class="paper"><svg id="model" role="img" aria-label="Three-dimensional architectural model" style="display:none" viewBox="0 0 800 540"></svg><svg id="plan" role="img" aria-label="Dimensioned floor plan"></svg></div><footer><p class="minor" id="editHint" role="status">Select a drawing tool to edit the plan.</p><div class="stats" id="metrics"></div><p class="minor note">Concept drawing · Dimensions in feet along wall centerlines · Use labeled dimensions · Blue marks are conceptual 3 ft windows</p></footer></article>
+<aside class="card"><h2>Design brief</h2><label for="brief">What do you want to build?</label><textarea id="brief" rows="4"></textarea><button class="primary wide" id="read">Read my brief</button><p class="minor note">Try “40 × 28 ft with 2 bedrooms, a kitchen, a living room and a bath.” Review the captured rooms below.</p>
+<details open><summary>Footprint & rooms</summary><label for="titleField">Project name</label><input id="titleField" maxlength="80"><div class="two"><div><label for="width">Width (ft)</label><input type="number" id="width" min="8" max="200" step=".25"></div><div><label for="depth">Depth (ft)</label><input type="number" id="depth" min="8" max="200" step=".25"></div></div></div><label>Rooms in drawing order · size weight</label><div id="rooms"></div><button id="add" class="note">+ Add room</button><label for="scheme">Layout orientation</label><select id="scheme"><option value="across">East–west hall</option><option value="down">North–south hall</option></select><p class="minor note">Larger weights give a room more frontage in its row. Three or more rooms share a 4 ft hall.</p></details><p class="error" role="alert" id="err"></p><button class="primary wide" id="generate">Draw this plan →</button></aside></section>
+<section id="estimate" hidden class="card"><div class="bar"><h2>Wall-framing takeoff</h2><button class="rfq">Download supplier RFQ</button></div><label for="quantitySource">Wall quantity source</label><select id="quantitySource"></select><div id="settings" class="inline"></div><div class="tablewrap"><table><thead><tr><th>Material</th><th>Base</th><th>Quote quantity</th><th>Unit</th></tr></thead><tbody id="bom"></tbody></table></div><p id="basis"></p><p class="minor note" id="scope"></p></section>
+<section id="quotes" hidden class="card"><div class="bar"><h2>Compare supplier quotes</h2><button class="rfq">Download supplier RFQ</button></div><p class="minor" id="bidSource"></p><p>Enter returned unit prices in USD for the current material list. Include delivery and quoted tax in the final row.</p><div class="tablewrap"><table id="bids"></table></div><p class="minor">Changing the drawing or framing assumptions starts a separate quote comparison. Save the project to keep a copy.</p></section><section id="site" hidden class="layout"><article class="card"><div class="bar"><h2>Site plan</h2><button id="siteMode">3D site view</button><span class="pill">C–101</span></div><div id="siteCamera" class="draftTools" hidden><button data-cam="left" aria-label="Orbit left">↶</button><button data-cam="right" aria-label="Orbit right">↷</button><button data-cam="in" aria-label="Zoom in">+</button><button data-cam="out" aria-label="Zoom out">−</button><button data-cam="fit">Fit view</button><button id="siteImage">Export view</button><small>Drag to orbit and tilt. Scroll to zoom.</small></div><button id="sampleLot">Try an example lot</button><div id="siteToolBar" class="draftTools" hidden><label>Click to place <select id="yardTool"><option>Place house</option><option>Driveway</option><option>Walkway</option><option>Patio</option><option>Tree</option><option>Shed</option></select></label><div class="inline" id="yardSize" hidden><label>Width (ft)<input id="yardW" type="number" min=".25" max="1000" step=".25" required></label><label>Depth (ft)<input id="yardD" type="number" min=".25" max="1000" step=".25" required></label></div><button id="dropYard">Undo last site object</button></div><svg id="siteSvg" aria-label="Lot and building placement"></svg><p id="fit" role="status"></p></article><aside class="card"><h2>Lot dimensions</h2><p class="minor">Rectangular parcel. The front boundary is at the bottom. Enter surveyed distances and your applicable setbacks in feet.</p><form id="parcel"><div class="two" id="lotFields"></div><button class="primary wide">Apply lot</button><p id="lotError" class="error"></p></form><div id="yardTools" hidden><button id="siteCad">Export site DXF</button> <button id="centerHome">Center house inside setbacks</button><label for="rise">Rear elevation relative to front (ft)</label><input id="rise" type="number" min="-1000" max="1000" step="any" required><button id="gradeApply">Apply uniform slope</button></div></aside></section>
+<section id="refs" hidden class="card"><h2>Saved plan studies</h2><p>39 individually reviewed designs from your Architectural Designs collection. Enter your parcel in Lot &amp; site to compare published building dimensions with the space inside your setbacks.</p><label for="look">Find a study by plan number, feature or layout</label><input id="look" placeholder="Try rear garage, loft or a plan number"><label for="study">Choose a plan</label><select id="study"></select><div id="studyNote" class="info"></div><hr style="margin:24px 0;border:0;border-top:1px solid #ccc"><div class="bar"><h2>Design references</h2><label class="file">Add designs<input id="upload" type="file" multiple accept="application/pdf,image/jpeg,image/png,image/webp"></label></div><p class="minor">Upload PDFs or images. For a PDF, choose the pages you want to keep. Each sheet has its own wall trace and revision notes.</p><div id="importer" hidden><label for="pages">Pages to keep (e.g. 3, 5–7)</label><input id="pages"><button id="keep">Add selected sheets</button> <button id="skip">Skip file</button></div><p id="feedback" role="status"></p><div id="studio" hidden><label for="library">Saved reference sheet</label><select id="library"></select><div class="refgrid"><div class="board"><svg id="trace" aria-label="Reference drawing and editable wall traces"></svg></div><div><label for="known">Known distance (ft)</label><input type="number" min=".01" step="any" value="10" id="known"><button id="calibrate">Set scale · click 2 points</button><button id="wall">Draw wall · click 2 points</button><label for="walls">Editable wall</label><select id="walls"></select><div class="inline"><button id="endpoint">Move endpoint</button><button id="removeWall">Delete wall</button></div><label for="rev">Change notes</label><textarea rows="4" id="rev" placeholder="Keep the kitchen location. Move the office wall 2 ft."></textarea><label><input id="underlay" type="checkbox" checked style="width:auto"> Show original sheet</label><p class="minor">Select Move endpoint, click the end to move, then its new location. Hide the original to review your revised wall lines.</p></div></div></div></section>
+<section id="lot" hidden class="layout lotstudio"><div class="stack">
+<article class="card"><div class="bar"><h2>Lot intake</h2><span class="pill">LOUISVILLE</span></div><p class="minor">Type an address. One LOJIC query returns parcel ID, ZIP, zoning, form district, overlays and historic flags; the parcel polygon gives area and an estimated width and depth; FEMA gives the flood zone. Everything stays in this browser except those public queries.</p>
+<label for="lsAddress">Address or saved lot</label><div class="inline"><input id="lsAddress" placeholder="6313 Utica Rd" autocomplete="off" style="flex:1 1 220px"><button class="primary" id="lsPull">Pull from LOJIC</button><button id="lsApplyParcel" hidden>Apply parcel to lot</button></div><p id="lsStatus" class="minor" role="status"></p>
+<div class="two"><div><label for="lsZoning">Zoning district</label><select id="lsZoning"></select></div><div><label for="lsForm">Form district</label><select id="lsForm"><option value="N">Neighborhood (suburban)</option><option value="TN">Traditional Neighborhood</option><option value="other">Other (no preset)</option></select></div></div>
+<div id="lsPreset" class="info"></div><div class="inline" style="margin-top:10px"><button id="lsPresetApply">Apply preset setbacks to lot</button><button id="lsSaveLot">Save this lot</button><button id="lsRotate">Rotate house</button><button onclick="document.querySelector('[data-page=site]').click()">Open Lot &amp; site →</button></div>
+<p id="lsLotLine" class="minor note"></p><div id="lsRecord" class="record"></div><p id="lsLinks" class="minor note"></p><p class="minor">Setbacks come from LDC Table 5.3.1 (Neighborhood) and Table 5.2.2 (Traditional Neighborhood), read 12/10/2026. Street-facing garage doors need 25 ft. Infill context (5.1.12), overlays and corner lots can override. Confirm with Planning &amp; Design before you buy.</p></article>
+<article class="card"><div class="bar"><h2>Saved lots</h2><span class="minor" id="lsLotCount"></span></div><p class="minor">Your lot references. Click one to load it into Lot intake and Lot &amp; site. Asking prices are listing claims; sale prices are your estimates. Save this lot adds the current lot here.</p><div id="lsLots" class="cards"></div></article>
+<article class="card"><div class="bar"><h2>Saved homes</h2><span class="minor" id="lsHomeCount"></span></div><p class="minor"><b>Use footprint</b> loads a plan's published width and depth into the floor-plan generator. <b>Add to lot</b> also places it at the front setback, centered between side yards, and opens Lot &amp; site. Fit badges follow the current lot.</p><div class="inline"><input id="lsSearch" placeholder="Search plan number, duplex, narrow, ranch…" style="flex:1 1 220px"><button id="lsFitOnly" aria-pressed="false">Only plans that fit</button></div><div id="lsHomes" class="cards homes"></div>
+<details><summary>Add a home of your own</summary><form id="lsAddHome"><div class="two"><div><label>Plan ID<input name="hid" maxlength="24" placeholder="CLAYTON-2848"></label></div><div><label>Name<input name="hname" maxlength="80" required placeholder="Clayton 28 × 48 double-section"></label></div><div><label>Width (ft)<input name="hw" type="number" min="8" max="200" step=".25" required></label></div><div><label>Depth (ft)<input name="hd" type="number" min="8" max="200" step=".25" required></label></div><div><label>Heated sq ft<input name="hsq" maxlength="12"></label></div><div><label>Beds<input name="hbeds" maxlength="8"></label></div><div><label>Stories<input name="hstories" maxlength="4"></label></div><div><label>Units<input name="hunits" type="number" min="1" max="12" value="1"></label></div></div><label>Notes<textarea name="hnote" rows="2" maxlength="400"></textarea></label><label>Link (https)<input name="hurl" type="url" pattern="https://.*"></label><p class="error" id="lsHomeErr"></p><button class="primary" style="margin-top:8px">Save home</button></form></details></article>
+</div>
+<aside class="card chat"><div class="bar"><div><h2 style="margin:0">Lot assistant</h2><span class="minor" id="lsMode">Rule-based assistant · answers from your lot, plans and saved lots</span></div><button id="lsClear">Clear</button></div>
+<div id="lsModelBar" class="inline" hidden><label>Model<select id="lsModel"><option value="tier:default">Balanced (Sonnet-class)</option><option value="tier:quick">Quick (Haiku-class)</option><option value="tier:complex">Deep (Opus-class)</option><option value="inherit">Match my Claude chat model</option><option value="model:claude-sonnet-5-5">claude-sonnet-5-5</option><option value="model:claude-opus-5-5">claude-opus-5-5</option><option value="model:claude-haiku-5-5">claude-haiku-5-5</option><option value="model:claude-fable-5-2">claude-fable-5-2</option></select></label><label>Effort<select id="lsEffort"><option value="">Default</option><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option></select></label><span class="minor" id="lsModelNote"></span></div>
+<div id="lsChat" class="chatlog" aria-live="polite"></div>
+<div class="inline quick"><button data-ask="Which plans fit this lot?">Which plans fit?</button><button data-ask="What are the setbacks here?">Setbacks here?</button><button data-ask="What should I verify next?">What to verify next?</button><button data-ask="Give me a summary of the current lot.">Lot summary</button></div>
+<label for="lsInput">Tell it what you know</label><textarea id="lsInput" rows="3" placeholder="Lot is 60 x 150, zoned R-5, traditional neighborhood. Sewer at the street."></textarea><div class="inline"><button class="primary" id="lsSend">Send</button><button id="lsStop" hidden>Stop</button></div></aside></section>
+<section id="sheets" hidden class="card"><div class="bar"><h2>Drawing set</h2><button id="printSet">Print / save PDF</button></div><p class="minor">Concept sheets · Landscape · Use written dimensions. Reference traces have their own sheets and do not change the generated building.</p><div id="book"></div></section>
+</main>
+<script type="application/octet-stream" id="pdfCode">@@vendor/pdf.min.mjs@@</script><script type="application/octet-stream" id="workerCode">@@vendor/pdf.worker.min.mjs@@</script><!-- PDF.js license
+
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+-->
+<script>@@planmill.js@@</script><script>@@lotstudio.js@@</script></html>
