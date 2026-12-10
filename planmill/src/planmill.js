@@ -133,7 +133,7 @@ function showStudy(){
  const r=matches.find(r=>r.id===$('study').value);if(!r){$('studyNote').textContent='No matching plans.';return}
  let fit='Enter your lot to check this footprint.';
  if(s.lot){const l=s.lot,w=l.w-l.left-l.right,d=l.d-l.front-l.rear;fit='Buildable rectangle '+dim(w)+' × '+dim(d)+'. '+(r.Width<=w&&r.Depth<=d?'Fits in the listed orientation.':r.Depth<=w&&r.Width<=d?'Fits only after a quarter turn.':'Exceeds the buildable rectangle in both orientations.')+' Check parking, access and local requirements separately.'}
- $('studyNote').innerHTML='<b>'+escapeHTML(r.name)+'</b><p>'+dim(r.Width)+' wide × '+dim(r.Depth)+' deep · '+escapeHTML(r.sq)+' heated ft² · '+r.stories+' stories</p><p class="note">'+escapeHTML(r.note)+'</p><p class="note">'+escapeHTML(fit)+'</p><p class="note"><a target="_blank" rel="noopener" href="'+r.u+'">View publisher’s drawings ↗</a></p>'
+ $('studyNote').innerHTML='<b>'+escapeHTML(r.name)+'</b><p>'+dim(r.Width)+' wide × '+dim(r.Depth)+' deep · '+escapeHTML(r.sq)+' heated ft² · '+r.stories+' stories</p><p class="note">'+escapeHTML(r.note)+'</p><p class="note">'+escapeHTML(fit)+'</p><p class="note"><button type="button" class="linkbtn" data-gallery="'+escapeHTML(r.id)+'">View the publisher’s drawings and renders</button></p>'
 }
 $('look').oninput=showStudy;$('study').onchange=showStudy;
 

@@ -18,5 +18,9 @@ for f in sorted((root / 'skills' / 'plan-layouts' / 'layouts').glob('*.json')):
     lay[d['id']] = d
 (src / 'layoutdata.js').write_text('const LAYOUTS=' + json.dumps(lay, separators=(',', ':')) + ';\n', encoding='utf-8')
 
+# Publisher gallery manifest (images live in plans/<ID>/ next to the published page).
+gal = root / 'gallery' / 'index.json'
+(src / 'gallerydata.js').write_text('const GALLERY_INDEX=' + (gal.read_text(encoding='utf-8') if gal.exists() else '{}') + ';\n', encoding='utf-8')
+
 template = (src / 'index.template.html').read_text(encoding='utf-8')
 (root / 'index.html').write_text(re.sub(r'@@([a-zA-Z./]+)@@', embed, template), encoding='utf-8')

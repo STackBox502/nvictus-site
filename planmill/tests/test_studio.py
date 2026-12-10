@@ -2,7 +2,7 @@ import os
 from playwright.sync_api import sync_playwright
 with sync_playwright() as pw:
  b=pw.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH'),args=['--no-sandbox'])
- p=b.new_page();errors=[];p.on('pageerror',lambda e:errors.append(str(e)));p.goto('http://localhost:3187')
+ p=b.new_page();errors=[];p.on('pageerror',lambda e:errors.append(str(e)));p.goto('http://localhost:3187');p.click('[data-page=drawing]')
  def at(x,y):
   point=p.evaluate('''([x,y])=>{const k=Math.min(620/s.w,385/s.d),v=new DOMPoint((800-s.w*k)/2+x*k,(540-s.d*k)/2+y*k).matrixTransform($('plan').getScreenCTM());return [v.x,v.y]}''',[x,y]);p.mouse.click(*point)
  def tool(k):p.select_option('#pen',k)

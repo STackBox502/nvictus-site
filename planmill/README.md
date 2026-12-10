@@ -4,6 +4,19 @@ Open index.html in a current desktop browser to start. The app and its PDF reade
 
 Use **Save project** in your existing Planmill workspace to download its JSON, then use **Open project** in this copy. Browser storage is local to each browser and origin.
 
+## Projects (added 2026-12-10)
+
+Planmill opens on **Projects**. Each project keeps its own lot, Louisville record, plan, notes and chat; saved lots and saved homes are shared by all projects.
+
+- **New project**, **Duplicate**, **Delete**, and a searchable project list. Switching projects swaps the whole workspace.
+- **Tell me about this project** + **Fill fields**: paste something like `6807 Sylvania No 4 Rd 40258, 61 x 284, R-1, asking $38k, build 680677VR` and it fills address, ZIP, lot size, zoning, form district, asking price, plan and the matching saved lot.
+- **Choose from saved references** / **Browse saved lots** (also **Saved references** in the header): a picker with photos of all 39 saved homes and every saved lot.
+- **Build it**: draws the lot with the zoning's setbacks (or pulls the parcel from LOJIC when only an address is known), renders the plan from its real layout and places it at the front setback, then opens the site plan.
+- **Restart plan** removes the house and keeps the lot, record, notes and chat. **Clear project** empties the project. Both ask first in an in-page dialog.
+- **Drawings (n)** on any saved plan opens the publisher's renders, photos, elevations and floor plans inside the app (see `gallery/`). Nothing links out to the website.
+- Projects save to the browser and, inside Claude, to your account's private storage (`data/users/<you>/`), so they follow you between devices. The app reopens on the last tab you used.
+- The Claude viewer refuses `alert`, `confirm`, `prompt` and `print`, so every confirmation uses an in-page dialog, and **Print drawing set** saves a printable HTML file inside Claude (it prints directly when opened elsewhere).
+
 ## Lot studio (added 2026-12-10)
 
 The **Lot studio** tab adds Louisville lot intake, saved lots, saved homes and a lot assistant on top of the drawing engine.
@@ -61,6 +74,8 @@ python tests/test_lotstudio.py
 python tests/test_tools.py
 python tests/test_render.py
 python tests/test_layouts.py
+python tests/test_projects.py
+python tests/test_buttons.py
 ```
 
 For an already installed Chromium browser, set CHROMIUM_PATH to its executable path. Tests use an included four-page synthetic PDF and create tests/printed-set.pdf.

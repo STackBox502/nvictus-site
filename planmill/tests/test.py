@@ -4,7 +4,7 @@ import json
 with sync_playwright() as pw:
  b=pw.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH'),args=['--no-sandbox'])
  p=b.new_page(); errors=[];p.on("pageerror",lambda e:errors.append(str(e)))
- p.goto("http://localhost:3187")
+ p.goto("http://localhost:3187"); p.click('[data-page=drawing]')
  assert p.locator('#heading').inner_text()=="Studio house"
  p.fill('#brief','40 by 28 ft with two bedrooms, a kitchen, a living room and a bath')
  p.click('#read');assert p.locator('.roomrow').count()==5
