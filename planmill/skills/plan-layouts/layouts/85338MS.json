@@ -1,0 +1,237 @@
+{
+"id": "85338MS",
+"w": 20,
+"d": 72.6,
+"front": "bottom",
+"stories": 2,
+"units": 2,
+"stacked": true,
+"src": "digitized from published floor plans (one unit per floor), \u00b11 ft",
+"rooms": [
+{
+"n": "Master bath",
+"x": 0,
+"y": 0,
+"w": 6,
+"d": 13
+},
+{
+"n": "Master",
+"x": 6,
+"y": 0,
+"w": 14,
+"d": 13
+},
+{
+"n": "Bed 2",
+"x": 0,
+"y": 13,
+"w": 11,
+"d": 9.5
+},
+{
+"n": "Utility",
+"x": 11,
+"y": 13,
+"w": 6,
+"d": 7
+},
+{
+"n": "Hall",
+"x": 17,
+"y": 13,
+"w": 3,
+"d": 15.5,
+"kind": "hall"
+},
+{
+"n": "Hall",
+"x": 11,
+"y": 20,
+"w": 6,
+"d": 2.5,
+"kind": "hall"
+},
+{
+"n": "Closet",
+"x": 0,
+"y": 22.5,
+"w": 6,
+"d": 4.5
+},
+{
+"n": "Bath 2",
+"x": 6,
+"y": 22.5,
+"w": 11,
+"d": 6
+},
+{
+"n": "Bed 3",
+"x": 0,
+"y": 28.5,
+"w": 14,
+"d": 9.5
+},
+{
+"n": "Mechanical",
+"x": 14,
+"y": 28.5,
+"w": 6,
+"d": 9.5
+},
+{
+"n": "Great room",
+"x": 0,
+"y": 38,
+"w": 20,
+"d": 19
+},
+{
+"n": "Entry",
+"x": 0,
+"y": 57,
+"w": 5,
+"d": 3
+},
+{
+"n": "Stairs",
+"x": 0,
+"y": 60,
+"w": 5,
+"d": 12.6,
+"kind": "stairs"
+},
+{
+"n": "Dining",
+"x": 5,
+"y": 57,
+"w": 15,
+"d": 8
+},
+{
+"n": "Kitchen",
+"x": 5,
+"y": 65,
+"w": 15,
+"d": 7.6
+},
+{
+"n": "Patio",
+"x": -3.5,
+"y": 72.6,
+"w": 8.5,
+"d": 4,
+"kind": "porch"
+}
+],
+"floors": [
+{
+"name": "Upper unit",
+"rooms": [
+{
+"n": "Master bath",
+"x": 0,
+"y": 0,
+"w": 6,
+"d": 13
+},
+{
+"n": "Master",
+"x": 6,
+"y": 0,
+"w": 14,
+"d": 13
+},
+{
+"n": "Bed 2",
+"x": 0,
+"y": 13,
+"w": 11,
+"d": 9.5
+},
+{
+"n": "Utility",
+"x": 11,
+"y": 13,
+"w": 6,
+"d": 7
+},
+{
+"n": "Hall",
+"x": 17,
+"y": 13,
+"w": 3,
+"d": 15.5,
+"kind": "hall"
+},
+{
+"n": "Hall",
+"x": 11,
+"y": 20,
+"w": 6,
+"d": 2.5,
+"kind": "hall"
+},
+{
+"n": "Closet",
+"x": 0,
+"y": 22.5,
+"w": 6,
+"d": 4.5
+},
+{
+"n": "Bath 2",
+"x": 6,
+"y": 22.5,
+"w": 11,
+"d": 6
+},
+{
+"n": "Bed 3",
+"x": 0,
+"y": 28.5,
+"w": 14,
+"d": 9.5
+},
+{
+"n": "Mechanical",
+"x": 14,
+"y": 28.5,
+"w": 6,
+"d": 9.5
+},
+{
+"n": "Great room",
+"x": 0,
+"y": 38,
+"w": 20,
+"d": 19
+},
+{
+"n": "Stairs",
+"x": 0,
+"y": 57,
+"w": 5,
+"d": 15.6,
+"kind": "stairs"
+},
+{
+"n": "Dining",
+"x": 5,
+"y": 57,
+"w": 15,
+"d": 8
+},
+{
+"n": "Kitchen",
+"x": 5,
+"y": 65,
+"w": 15,
+"d": 7.6
+}
+]
+}
+],
+"notes": "20 ft wide stacked duplex, 3 beds per floor: kitchen and dining at the front beside the stair, 19 ft great room, bedroom 3, bath 2, bedroom 2 and utility down the plan, master with bath at the rear."
+}

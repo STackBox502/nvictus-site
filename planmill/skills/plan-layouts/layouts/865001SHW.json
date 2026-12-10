@@ -1,0 +1,20 @@
+{"id":"865001SHW","w":40,"d":30,"front":"bottom","stories":1,"src":"digitized from published floor plan, ±1 ft",
+"rooms":[
+{"n":"Bedroom 1","x":0,"y":0,"w":13.5,"d":13.5},
+{"n":"Walk-in closet","x":13.5,"y":0,"w":5.5,"d":6},
+{"n":"Laundry","x":19,"y":0,"w":5,"d":6},
+{"n":"Bath 1","x":13.5,"y":6,"w":5.5,"d":7.5},
+{"n":"Bath 2","x":19,"y":6,"w":5,"d":7.5},
+{"n":"Kitchen + dining","x":24,"y":0,"w":16,"d":17.5,"cut":{"x":24,"y":13.5,"w":4,"d":4}},
+{"n":"Closet","x":24,"y":13.5,"w":4,"d":4},
+{"n":"Walk-in closet","x":0,"y":13.5,"w":6,"d":4},
+{"n":"Linen","x":6,"y":13.5,"w":3.5,"d":4},
+{"n":"Hall","x":9.5,"y":13.5,"w":14.5,"d":4,"kind":"hall"},
+{"n":"Bedroom 2","x":0,"y":17.5,"w":12.5,"d":12.5},
+{"n":"Closet","x":16.5,"y":17.5,"w":8.5,"d":2.5},
+{"n":"Bedroom 3","x":12.5,"y":17.5,"w":12.5,"d":12.5,"cut":{"x":16.5,"y":17.5,"w":8.5,"d":2.5}},
+{"n":"Living room","x":25,"y":17.5,"w":15,"d":12.5},
+{"n":"Front porch","x":25.5,"y":30,"w":6,"d":6,"kind":"porch"},
+{"n":"Back porch","x":20.5,"y":-6,"w":8,"d":6,"kind":"porch"}
+],
+"notes":"Square 40 x 30 hipped-roof cottage: living room front right, kitchen and dining behind it, three bedrooms on the left side with bedroom 1 and both baths at the rear."}

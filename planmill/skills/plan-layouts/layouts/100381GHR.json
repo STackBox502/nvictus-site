@@ -1,0 +1,20 @@
+{"id":"100381GHR","w":40,"d":65,"front":"bottom","stories":1,"units":2,"mirror":"x","unitW":20,"src":"digitized from published floor plan (left unit; right unit mirrored), ±1 ft",
+"rooms":[
+{"n":"Master bedroom","x":0,"y":0,"w":14,"d":13},
+{"n":"Master bath","x":14,"y":0,"w":6,"d":13.5},
+{"n":"Bath 2","x":0,"y":13,"w":10,"d":6},
+{"n":"Hall","x":10,"y":13,"w":4,"d":24,"kind":"hall"},
+{"n":"Walk-in closet","x":14,"y":13.5,"w":6,"d":8.5},
+{"n":"Bedroom 2","x":0,"y":19,"w":10,"d":10},
+{"n":"Utility","x":14,"y":22,"w":6,"d":8},
+{"n":"Closet","x":0,"y":29,"w":5,"d":3},
+{"n":"Closet","x":5,"y":29,"w":5,"d":3},
+{"n":"Bath 3","x":14,"y":30,"w":6,"d":7},
+{"n":"Bedroom 3","x":0,"y":32,"w":10,"d":12},
+{"n":"Family room","x":10,"y":37,"w":10,"d":28,"cut":{"x":10,"y":60.5,"w":3.5,"d":4.5}},
+{"n":"Kitchen","x":0,"y":44,"w":10,"d":16.5},
+{"n":"Dining area","x":0,"y":60.5,"w":13.5,"d":4.5},
+{"n":"Front porch","x":11,"y":65,"w":7,"d":2.5,"kind":"porch"},
+{"n":"Rear porch","x":7.5,"y":-2.5,"w":5.5,"d":2.5,"kind":"porch"}
+],
+"notes":"Long 20 ft units: dining and kitchen at the front, family room down the party wall, three bedrooms along the outside wall, master with walk-in closet and bath at the rear, main-level utility."}

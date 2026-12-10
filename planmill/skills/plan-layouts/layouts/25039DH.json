@@ -1,0 +1,17 @@
+{"id":"25039DH","w":46,"d":29,"front":"bottom","stories":1,"src":"digitized from published floor plan, ±1 ft",
+"rooms":[
+{"n":"Bedroom 3","x":0,"y":0,"w":14,"d":11.5},
+{"n":"Kitchen / dining","x":14,"y":0,"w":17.5,"d":13.5},
+{"n":"Laundry","x":31.5,"y":0,"w":14.5,"d":6.5},
+{"n":"Closet","x":31.5,"y":6.5,"w":5.5,"d":10},
+{"n":"Mechanical","x":37,"y":6.5,"w":3.5,"d":3},
+{"n":"Bath","x":37,"y":6.5,"w":9,"d":10,"cut":{"x":37,"y":6.5,"w":3.5,"d":3}},
+{"n":"Bath 2","x":0,"y":11.5,"w":10.5,"d":5.5},
+{"n":"Hall","x":10.5,"y":11.5,"w":3.5,"d":5.5,"kind":"hall"},
+{"n":"Great room","x":14,"y":13.5,"w":17.5,"d":15.5},
+{"n":"Master bedroom","x":31.5,"y":16.5,"w":14.5,"d":12.5},
+{"n":"Bedroom 2","x":0,"y":17,"w":14,"d":12},
+{"n":"Covered porch","x":13,"y":29,"w":19,"d":6,"kind":"porch"},
+{"n":"Deck","x":13.5,"y":-8,"w":20,"d":8,"kind":"porch"}
+],
+"notes":"Wide split-bedroom ranch: great room and kitchen/dining up the middle with a 6 ft porch in front and an 8 x 20 deck behind; beds 2 and 3 with bath 2 on the left; master, bath, walk-in closet and laundry on the right."}

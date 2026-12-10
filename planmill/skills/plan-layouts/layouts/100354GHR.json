@@ -1,0 +1,264 @@
+{
+"id": "100354GHR",
+"w": 19,
+"d": 66,
+"front": "bottom",
+"stories": 2,
+"units": 2,
+"stacked": true,
+"src": "digitized from published floor plans (one unit per floor), \u00b11 ft",
+"rooms": [
+{
+"n": "Master bedroom",
+"x": 0,
+"y": 0,
+"w": 12.5,
+"d": 14.5
+},
+{
+"n": "Master bath",
+"x": 12.5,
+"y": 0,
+"w": 6.5,
+"d": 10.5
+},
+{
+"n": "Closet",
+"x": 12.5,
+"y": 10.5,
+"w": 6.5,
+"d": 4
+},
+{
+"n": "Hall",
+"x": 0,
+"y": 14.5,
+"w": 8.5,
+"d": 12,
+"kind": "hall"
+},
+{
+"n": "Bedroom 2",
+"x": 8.5,
+"y": 14.5,
+"w": 10.5,
+"d": 12.5
+},
+{
+"n": "Closet",
+"x": 0,
+"y": 26.5,
+"w": 8.5,
+"d": 4
+},
+{
+"n": "Hall",
+"x": 0,
+"y": 30.5,
+"w": 8.5,
+"d": 6.5,
+"kind": "hall"
+},
+{
+"n": "Bath 2",
+"x": 8.5,
+"y": 27,
+"w": 10.5,
+"d": 6
+},
+{
+"n": "Bedroom 3",
+"x": 8.5,
+"y": 33,
+"w": 10.5,
+"d": 12
+},
+{
+"n": "Dining room",
+"x": 0,
+"y": 37,
+"w": 8.5,
+"d": 10
+},
+{
+"n": "Kitchen",
+"x": 8.5,
+"y": 45,
+"w": 10.5,
+"d": 9
+},
+{
+"n": "Hall",
+"x": 0,
+"y": 47,
+"w": 8.5,
+"d": 4,
+"kind": "hall"
+},
+{
+"n": "Stairs",
+"x": 0,
+"y": 51,
+"w": 5,
+"d": 15,
+"kind": "stairs"
+},
+{
+"n": "Hall",
+"x": 5,
+"y": 51,
+"w": 3.5,
+"d": 3,
+"kind": "hall"
+},
+{
+"n": "Living room",
+"x": 5,
+"y": 54,
+"w": 14,
+"d": 12
+},
+{
+"n": "Covered porch",
+"x": 0,
+"y": 66,
+"w": 8.5,
+"d": 4,
+"kind": "porch"
+},
+{
+"n": "Covered porch",
+"x": 0,
+"y": -4,
+"w": 12,
+"d": 4,
+"kind": "porch"
+}
+],
+"floors": [
+{
+"name": "Upper unit",
+"rooms": [
+{
+"n": "Master bedroom",
+"x": 0,
+"y": 0,
+"w": 12.5,
+"d": 14.5
+},
+{
+"n": "Master bath",
+"x": 12.5,
+"y": 0,
+"w": 6.5,
+"d": 10.5
+},
+{
+"n": "Closet",
+"x": 12.5,
+"y": 10.5,
+"w": 6.5,
+"d": 4
+},
+{
+"n": "Hall",
+"x": 0,
+"y": 14.5,
+"w": 8.5,
+"d": 12,
+"kind": "hall"
+},
+{
+"n": "Bedroom 2",
+"x": 8.5,
+"y": 14.5,
+"w": 10.5,
+"d": 12.5
+},
+{
+"n": "Closet",
+"x": 0,
+"y": 26.5,
+"w": 8.5,
+"d": 4
+},
+{
+"n": "Hall",
+"x": 0,
+"y": 30.5,
+"w": 8.5,
+"d": 6.5,
+"kind": "hall"
+},
+{
+"n": "Bath 2",
+"x": 8.5,
+"y": 27,
+"w": 10.5,
+"d": 6
+},
+{
+"n": "Bedroom 3",
+"x": 8.5,
+"y": 33,
+"w": 10.5,
+"d": 12
+},
+{
+"n": "Dining room",
+"x": 0,
+"y": 37,
+"w": 8.5,
+"d": 10
+},
+{
+"n": "Kitchen",
+"x": 8.5,
+"y": 45,
+"w": 10.5,
+"d": 9
+},
+{
+"n": "Hall",
+"x": 0,
+"y": 47,
+"w": 8.5,
+"d": 4,
+"kind": "hall"
+},
+{
+"n": "Stairs",
+"x": 0,
+"y": 51,
+"w": 5,
+"d": 15,
+"kind": "stairs"
+},
+{
+"n": "Living room",
+"x": 5,
+"y": 54,
+"w": 14,
+"d": 12
+},
+{
+"n": "Balcony",
+"x": 0,
+"y": -4,
+"w": 12,
+"d": 4,
+"kind": "porch"
+},
+{
+"n": "Hall",
+"x": 5,
+"y": 51,
+"w": 3.5,
+"d": 3,
+"kind": "hall"
+}
+]
+}
+],
+"notes": "19 ft wide stacked urban duplex, one 3-bed 2-bath unit per floor: living room and island kitchen at the front, dining behind, bedroom 3, bath 2 and bedroom 2 up the right side, master suite at the rear with a rear porch (balcony upstairs)."
+}

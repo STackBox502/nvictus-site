@@ -1,0 +1,133 @@
+{
+"id": "421010HFC",
+"w": 25,
+"d": 49,
+"front": "bottom",
+"stories": 1,
+"src": "digitized from published floor plan, \u00b11 ft",
+"rooms": [
+{
+"n": "Bedroom 2",
+"x": 0,
+"y": 0,
+"w": 10.5,
+"d": 11
+},
+{
+"n": "Closet",
+"x": 10.5,
+"y": 0,
+"w": 3,
+"d": 6
+},
+{
+"n": "Water heater",
+"x": 10.5,
+"y": 6,
+"w": 3,
+"d": 4
+},
+{
+"n": "Bedroom 1",
+"x": 13.5,
+"y": 0,
+"w": 11.5,
+"d": 13.5
+},
+{
+"n": "Closet",
+"x": 0,
+"y": 11,
+"w": 7,
+"d": 2
+},
+{
+"n": "Closet",
+"x": 0,
+"y": 13,
+"w": 7,
+"d": 2.5
+},
+{
+"n": "Hall",
+"x": 7,
+"y": 11,
+"w": 6.5,
+"d": 4.5,
+"kind": "hall"
+},
+{
+"n": "Bath 1",
+"x": 13.5,
+"y": 13.5,
+"w": 11.5,
+"d": 5.5
+},
+{
+"n": "Flex / office / bedroom 3",
+"x": 0,
+"y": 15.5,
+"w": 10.5,
+"d": 12.5
+},
+{
+"n": "Hall",
+"x": 10.5,
+"y": 15.5,
+"w": 3,
+"d": 12.5,
+"kind": "hall"
+},
+{
+"n": "Laundry",
+"x": 13.5,
+"y": 19,
+"w": 4.5,
+"d": 6.5
+},
+{
+"n": "Storage / pantry",
+"x": 13.5,
+"y": 25.5,
+"w": 4.5,
+"d": 2.5
+},
+{
+"n": "Bath 2",
+"x": 18,
+"y": 19,
+"w": 7,
+"d": 9
+},
+{
+"n": "Kitchen",
+"x": 0,
+"y": 28,
+"w": 12.5,
+"d": 12
+},
+{
+"n": "Dining room",
+"x": 0,
+"y": 40,
+"w": 12.5,
+"d": 9
+},
+{
+"n": "Living room",
+"x": 12.5,
+"y": 28,
+"w": 12.5,
+"d": 16
+},
+{
+"n": "Covered porch",
+"x": 12.5,
+"y": 44,
+"w": 12.5,
+"d": 5,
+"kind": "porch"
+}
+],
+"notes": "25 ft wide cottage: living room with recessed porch front right, kitchen and dining front left, laundry and bath 2 in the core, flex room and bedroom 2 on the left, tray-ceiling bedroom 1 with bath 1 rear right."
+}

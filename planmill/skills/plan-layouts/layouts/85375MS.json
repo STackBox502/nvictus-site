@@ -1,0 +1,32 @@
+{"id":"85375MS","w":32,"d":35.5,"front":"bottom","stories":3,"units":2,"mirror":"x","unitW":16,"src":"digitized from published floor plans (left unit, three floors; right unit mirrored), ±1 ft",
+"rooms":[
+{"n":"Closet","x":10,"y":11,"w":6,"d":2.5},
+{"n":"Office","x":0,"y":0,"w":16,"d":13.5,"cut":{"x":10,"y":11,"w":6,"d":2.5}},
+{"n":"Garage","x":0,"y":13.5,"w":12,"d":22,"kind":"garage"},
+{"n":"Hall","x":12,"y":13.5,"w":4,"d":3.5,"kind":"hall"},
+{"n":"Stairs","x":12,"y":17,"w":4,"d":13.5,"kind":"stairs"},
+{"n":"Entry","x":12,"y":30.5,"w":4,"d":5},
+{"n":"Porch","x":0,"y":35.5,"w":16,"d":8.5,"kind":"porch"}
+],
+"shared":[{"n":"Patio","x":11,"y":-4,"w":10,"d":4,"kind":"porch"}],
+"floors":[
+{"name":"Second floor","rooms":[
+{"n":"Powder","x":10,"y":0,"w":6,"d":7},
+{"n":"Kitchen","x":0,"y":0,"w":16,"d":11.5,"cut":{"x":10,"y":0,"w":6,"d":7}},
+{"n":"Dining","x":0,"y":11.5,"w":12,"d":11.5},
+{"n":"Hall","x":12,"y":11.5,"w":4,"d":5.5,"kind":"hall"},
+{"n":"Stairs","x":12,"y":17,"w":4,"d":13.5,"kind":"stairs"},
+{"n":"Living","x":0,"y":23,"w":16,"d":12.5,"cut":{"x":12,"y":23,"w":4,"d":7.5}}
+]},
+{"name":"Third floor","rooms":[
+{"n":"Bed 2","x":0,"y":0,"w":12,"d":12},
+{"n":"Closet","x":12,"y":0,"w":4,"d":7},
+{"n":"Mechanical","x":12,"y":7,"w":4,"d":5},
+{"n":"Bath","x":0,"y":12,"w":8.5,"d":5.5},
+{"n":"Bath 2","x":0,"y":17.5,"w":5.5,"d":9.5},
+{"n":"Laundry","x":5.5,"y":17.5,"w":3,"d":9.5},
+{"n":"Hall","x":8.5,"y":12,"w":3.5,"d":15,"kind":"hall"},
+{"n":"Stairs","x":12,"y":12,"w":4,"d":18,"kind":"stairs"},
+{"n":"Primary bedroom","x":0,"y":27,"w":16,"d":8.5,"cut":{"x":12,"y":27,"w":4,"d":3}}
+]}],
+"notes":"Three-story townhouse duplex, 16 ft units: garage, entry and office on the ground floor; living, dining, kitchen and powder on the second; two bedrooms, two baths and laundry on the third. Porch across the front, shared patio behind."}

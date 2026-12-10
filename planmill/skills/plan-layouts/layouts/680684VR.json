@@ -1,0 +1,14 @@
+{"id":"680684VR","w":48.4,"d":26,"front":"bottom","stories":1,"units":2,"mirror":"x","unitW":24.2,"src":"digitized from published floor plan (left unit; right unit mirrored), ±1 ft",
+"rooms":[
+{"n":"Bath","x":0,"y":0,"w":5.5,"d":11},
+{"n":"Utility","x":5.5,"y":0,"w":5.5,"d":8.5},
+{"n":"Mechanical","x":5.5,"y":8.5,"w":5.5,"d":2.5},
+{"n":"Kitchen","x":11,"y":0,"w":13.2,"d":11},
+{"n":"Closet","x":0,"y":11,"w":8.5,"d":2.5},
+{"n":"Coats","x":8.5,"y":11,"w":2.5,"d":2.5},
+{"n":"Pantry","x":21.5,"y":11,"w":2.7,"d":2.5},
+{"n":"Bedroom","x":0,"y":13.5,"w":11,"d":12.5},
+{"n":"Living room","x":11,"y":11,"w":13.2,"d":15,"cut":{"x":21.5,"y":11,"w":2.7,"d":2.5}},
+{"n":"Stoop","x":11,"y":26,"w":4,"d":3.5,"kind":"porch"}
+],
+"notes":"Ranch duplex, 24 ft units: living room at the front on the party wall, U-shaped kitchen behind it, bedroom front outside corner, bath and utility at the rear outside corner."}

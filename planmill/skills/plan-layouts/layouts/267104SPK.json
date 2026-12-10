@@ -1,0 +1,18 @@
+{"id":"267104SPK","w":28,"d":36,"front":"bottom","stories":1,"src":"digitized from published floor plan, ±1 ft",
+"rooms":[
+{"n":"Bedroom 2","x":0,"y":0,"w":14,"d":10.5},
+{"n":"Closet","x":14,"y":0,"w":2.5,"d":10.5},
+{"n":"Bedroom 3","x":16.5,"y":0,"w":11.5,"d":10.5},
+{"n":"Kitchen","x":0,"y":10.5,"w":14,"d":10},
+{"n":"Hall","x":14,"y":10.5,"w":5,"d":3.5,"kind":"hall"},
+{"n":"Bath 1","x":19,"y":10.5,"w":9,"d":5},
+{"n":"Hall","x":14,"y":14,"w":2.5,"d":7.5,"kind":"hall"},
+{"n":"Laundry","x":16.5,"y":14,"w":2.5,"d":7.5},
+{"n":"Bath 2","x":19,"y":15.5,"w":9,"d":6},
+{"n":"Great room","x":0,"y":20.5,"w":14,"d":15.5},
+{"n":"Closet","x":14,"y":23.5,"w":2.5,"d":12.5},
+{"n":"Master bedroom","x":14,"y":21.5,"w":14,"d":14.5,"cut":{"x":14,"y":23.5,"w":2.5,"d":12.5}},
+{"n":"Side porch","x":-4,"y":13,"w":4,"d":5,"kind":"porch"},
+{"n":"Front porch","x":8.5,"y":36,"w":6.5,"d":4,"kind":"porch"}
+],
+"notes":"Compact cottage: great room front left, master front right, kitchen mid-left with a side door, two baths back to back in the core, bedrooms 2 and 3 across the rear."}

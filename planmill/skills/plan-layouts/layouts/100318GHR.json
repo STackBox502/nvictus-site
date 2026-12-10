@@ -1,0 +1,31 @@
+{"id":"100318GHR","w":20,"d":39.5,"front":"bottom","stories":2,"units":2,"stacked":true,"src":"digitized from published floor plans (one unit per floor), ±1 ft",
+"rooms":[
+{"n":"Bedroom 1","x":0,"y":0,"w":14,"d":11},
+{"n":"Bath 1","x":14,"y":0,"w":6,"d":9},
+{"n":"Closet","x":14,"y":9,"w":6,"d":4},
+{"n":"Closet","x":0,"y":11,"w":9.5,"d":2},
+{"n":"Hall","x":9.5,"y":11,"w":4.5,"d":13.5,"kind":"hall"},
+{"n":"Utility","x":14,"y":13,"w":6,"d":4},
+{"n":"Bedroom 2","x":0,"y":13,"w":9.5,"d":11.5},
+{"n":"Bath 2","x":14,"y":17,"w":6,"d":7.5},
+{"n":"Kitchen","x":0,"y":24.5,"w":10.5,"d":9},
+{"n":"Living room","x":10.5,"y":24.5,"w":9.5,"d":15},
+{"n":"Dining","x":0,"y":33.5,"w":10.5,"d":6},
+{"n":"Covered porch","x":0,"y":39.5,"w":20,"d":7.5,"kind":"porch"}
+],
+"floors":[{"name":"Upper unit","rooms":[
+{"n":"Bedroom 1","x":0,"y":0,"w":14,"d":11},
+{"n":"Bath 1","x":14,"y":0,"w":6,"d":9},
+{"n":"Closet","x":14,"y":9,"w":6,"d":4},
+{"n":"Closet","x":0,"y":11,"w":9.5,"d":2},
+{"n":"Hall","x":9.5,"y":11,"w":4.5,"d":13.5,"kind":"hall"},
+{"n":"Utility","x":14,"y":13,"w":6,"d":4},
+{"n":"Bedroom 2","x":0,"y":13,"w":9.5,"d":11.5},
+{"n":"Bath 2","x":14,"y":17,"w":6,"d":7.5},
+{"n":"Kitchen","x":0,"y":24.5,"w":10.5,"d":9},
+{"n":"Living room","x":10.5,"y":24.5,"w":9.5,"d":15},
+{"n":"Dining","x":0,"y":33.5,"w":10.5,"d":6},
+{"n":"Stairs","x":0,"y":39.5,"w":10.5,"d":7.5,"kind":"stairs"},
+{"n":"Balcony","x":10.5,"y":39.5,"w":9.5,"d":7.5,"kind":"porch"}
+]}],
+"notes":"20 ft wide stacked duplex, 800 sf 2-bed 2-bath per floor: living, kitchen and dining at the front, bedrooms and baths behind, front porch below and balcony above with the stair at the front left."}

@@ -14,7 +14,22 @@ The **Lot studio** tab adds Louisville lot intake, saved lots, saved homes and a
 - **Lot assistant.** Inside Claude it is Claude itself (model and effort pickers: quick / balanced / deep / match your chat model, or a named model), with page tools that set the lot, zoning, load saved lots, place homes, run the LOJIC lookup and save. Offline or when Claude is not allowed, a rule-based assistant parses the same commands ("lot is 60 x 150, R-5, traditional", "load Sylvania", "which plans fit", "what to verify next").
 - **More drawing tools (2026-12-10).** Floor plan: living, bedroom, kitchen (cabinets, upper cabinets, island, refrigerator, range, sink, washer/dryer), bath (tub, shower, toilet, vanity) and lighting (ceiling light, floor lamp, wall sconce), all drawn in the 2D plan and the 3D model. Site: paving (driveway, parking pad, walkway, patio, deck, pool, trash pad), planting (lawn, garden, flower bed, tree, bush, hedge), structures (shed, garage, carport, fence, AC unit, mailbox) and post or path lights, drawn in the 2D site plan, the 3D site view and the site DXF. The assistant can place site objects with `add_site_object`.
 - **Render from a reference (2026-12-10).** *Render plan* on any saved home (the 39 studies or ones you add) sets the footprint and derives a ground-floor room list from its beds, square footage, units and notes, then draws it; the layout engine picks the hall orientation and lifts small room weights so every room clears 5 ft. Resize with the −100 / +100 / target sq ft controls or by chat ("bigger by 200 sq ft", "make it 1,400 sq ft", "width 30"); add or remove rooms by chat ("add a closet and a pantry", "remove the dining"); *Review plan* flags small or narrow rooms, missing closet, bath, laundry or pantry and lot coverage. The same actions are Claude tools (`render_home`, `resize_footprint`, `edit_rooms`, `review_plan`). An *Ask the assistant* box sits on the Floor plan tab.
-- Everything autosaves to browser storage and to the project JSON (keys `lots`, `homes`, `chat`, `lotMeta`).
+- **Real plan layouts (2026-12-10).** The 39 saved references were digitized from their published floor-plan images into room layouts (`skills/plan-layouts/layouts/*.json`, ±1 ft). *Render plan* and *Add to lot* now draw the real layout: room positions and sizes, exterior, interior and party walls, open-plan boundaries, rule-placed doors and windows, porches and decks, every floor of two- and three-story plans, and both units of a duplex. Card thumbnails show the layout. The room schedule replaces the generator controls while a layout is drawn.
+  - **Editing:**
+    - Chat or the Claude `edit_layout` tool: "add a closet to bedroom 2", "make the kitchen 2 ft wider", "rename bedroom 3 to office", "remove the pantry", "add an office on the rear", "mirror it", "second floor".
+    - Drag any wall with the Select tool.
+    - Footprint resize scales the layout.
+    - *Save as my plan* keeps an edited version as a new saved home.
+    - *Import a layout (JSON)* adds new plans without a rebuild.
+    - *Review plan* checks rooms against IRC minimums, bedroom egress walls, closets, baths, laundry, hall width and lot fit.
+  - **Odd-shaped lots:**
+    - Lot & site takes any polygon, as typed corners or a front, rear and depth trapezoid. The LOJIC parcel outline also works and *Apply parcel to lot* now uses it.
+    - Setbacks apply line by line, and the buildable area is shaded.
+    - *Best spot on lot* places the real footprint as close to the front setback as it fits.
+    - The site DXF exports the parcel polygon and the room footprint.
+    - Claude tools: `set_lot_shape`, `find_best_spot`.
+  - How to digitize more plans is in `skills/plan-layouts/SKILL.md`.
+- Everything autosaves to browser storage and to the project JSON (keys `lots`, `homes`, `chat`, `lotMeta`, `layout`, `customLayouts`).
 
 Sources: LOJIC `LojicSolutions/OpenDataAddresses/0`, `OpenDataPVA/1`; FEMA NFHL layer 28 (unverified from the build environment); LDC tables read from codelibrary.amlegal.com on 2026-12-10. Setbacks are presets, not a zoning determination: confirm with Louisville Metro Planning & Design.
 
@@ -27,11 +42,11 @@ Sources: LOJIC `LojicSolutions/OpenDataAddresses/0`, `OpenDataPVA/1`; FEMA NFHL 
 - Print concept drawing sets and export floor-plan DXF files.
 - Estimate field studs and plates for a generated layout or calibrated wall trace. Export a supplier RFQ and compare returned quotes including delivery and tax.
 
-The drawing engine supports a single story, a rectangular lot and a schematic gable roof. Setbacks are user inputs. Lumber allowances cover wall studs and plates. Reference drawings are manually traced. These are concept-design and budgeting tools.
+The simple generator draws a single story on a rectangular footprint. Digitized layouts add multiple floors, notched footprints, duplex units and irregular lots. Elevations and the roof stay schematic. Setbacks are user inputs. Lumber allowances cover wall studs and plates. Reference drawings are manually traced. These are concept-design and budgeting tools.
 
 ## Editable source
 
-Edit src/planmill.js, src/lotstudio.js, src/styles.css and src/index.template.html. The template includes PDF.js and worker placeholders. The bundled PDF.js files and license are in src/vendor. Run python build.py to rebuild index.html. The build needs only Python 3.
+Edit src/planmill.js, src/lotstudio.js, src/lotshape.js (irregular lots), src/layouts.js (layout engine), src/styles.css and src/index.template.html. Layout data lives in skills/plan-layouts/layouts and is packed into src/layoutdata.js by the build. The template includes PDF.js and worker placeholders. The bundled PDF.js files and license are in src/vendor. Run python build.py to rebuild index.html. The build needs only Python 3.
 
 ## Verification
 
@@ -45,6 +60,7 @@ python tests/test_site.py
 python tests/test_lotstudio.py
 python tests/test_tools.py
 python tests/test_render.py
+python tests/test_layouts.py
 ```
 
 For an already installed Chromium browser, set CHROMIUM_PATH to its executable path. Tests use an included four-page synthetic PDF and create tests/printed-set.pdf.

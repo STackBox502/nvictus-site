@@ -1,0 +1,180 @@
+{
+"id": "100322GHR",
+"w": 30,
+"d": 49.5,
+"front": "bottom",
+"stories": 2,
+"units": 2,
+"mirror": "x",
+"unitW": 15,
+"src": "digitized from published floor plans (left unit both floors; right unit mirrored), \u00b11 ft",
+"rooms": [
+{
+"n": "Closet",
+"x": 0,
+"y": 0,
+"w": 3,
+"d": 6.5
+},
+{
+"n": "Closet",
+"x": 0,
+"y": 6.5,
+"w": 3,
+"d": 6.5
+},
+{
+"n": "Master bedroom",
+"x": 3,
+"y": 0,
+"w": 12,
+"d": 13
+},
+{
+"n": "Master bath",
+"x": 0,
+"y": 13,
+"w": 12,
+"d": 6.5
+},
+{
+"n": "Hall",
+"x": 12,
+"y": 13,
+"w": 3,
+"d": 6.5,
+"kind": "hall"
+},
+{
+"n": "Kitchen",
+"x": 0,
+"y": 19.5,
+"w": 10.5,
+"d": 14
+},
+{
+"n": "Hall",
+"x": 10.5,
+"y": 19.5,
+"w": 4.5,
+"d": 6,
+"kind": "hall"
+},
+{
+"n": "Pantry",
+"x": 10.5,
+"y": 25.5,
+"w": 4.5,
+"d": 4
+},
+{
+"n": "Powder",
+"x": 10.5,
+"y": 29.5,
+"w": 4.5,
+"d": 7.5
+},
+{
+"n": "Stairs",
+"x": 10.5,
+"y": 37,
+"w": 4.5,
+"d": 8,
+"kind": "stairs"
+},
+{
+"n": "Great room",
+"x": 0,
+"y": 33.5,
+"w": 15,
+"d": 16,
+"cut": {
+"x": 10.5,
+"y": 33.5,
+"w": 4.5,
+"d": 11.5
+}
+},
+{
+"n": "Stoop",
+"x": 0,
+"y": 49.5,
+"w": 6,
+"d": 4,
+"kind": "porch"
+}
+],
+"floors": [
+{
+"name": "Second floor",
+"rooms": [
+{
+"n": "Bedroom 3",
+"x": 0,
+"y": 13,
+"w": 15,
+"d": 10.5
+},
+{
+"n": "Closet",
+"x": 0,
+"y": 23.5,
+"w": 7,
+"d": 3.5
+},
+{
+"n": "Hall",
+"x": 7,
+"y": 23.5,
+"w": 4,
+"d": 14,
+"kind": "hall"
+},
+{
+"n": "Laundry",
+"x": 11,
+"y": 23.5,
+"w": 4,
+"d": 6
+},
+{
+"n": "Mechanical",
+"x": 11,
+"y": 29.5,
+"w": 4,
+"d": 2.5
+},
+{
+"n": "Stairs",
+"x": 11,
+"y": 32,
+"w": 4,
+"d": 12.5,
+"kind": "stairs"
+},
+{
+"n": "Bath 2",
+"x": 0,
+"y": 27,
+"w": 7,
+"d": 10.5
+},
+{
+"n": "Bedroom 2",
+"x": 0,
+"y": 37.5,
+"w": 11,
+"d": 12
+},
+{
+"n": "Closet",
+"x": 11,
+"y": 44.5,
+"w": 4,
+"d": 5
+}
+]
+}
+],
+"notes": "Contemporary two-story duplex, 15 ft units: great room at the front, kitchen with island behind it, main-floor master suite at the rear; bedrooms 2 and 3, bath 2 and laundry upstairs over the front two-thirds."
+}

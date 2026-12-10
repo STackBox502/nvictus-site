@@ -1,0 +1,114 @@
+{
+"id": "100310GHR",
+"w": 48,
+"d": 50,
+"front": "bottom",
+"stories": 1,
+"units": 2,
+"mirror": "x",
+"unitW": 24,
+"src": "digitized from published floor plan (left unit; right unit mirrored), \u00b11 ft",
+"rooms": [
+{
+"n": "Master bedroom",
+"x": 0,
+"y": 0,
+"w": 16,
+"d": 12
+},
+{
+"n": "Master bath",
+"x": 16,
+"y": 0,
+"w": 8,
+"d": 10
+},
+{
+"n": "Closet",
+"x": 0,
+"y": 12,
+"w": 10,
+"d": 2.5
+},
+{
+"n": "Hall",
+"x": 10,
+"y": 12,
+"w": 8,
+"d": 2.5,
+"kind": "hall"
+},
+{
+"n": "Closet",
+"x": 18,
+"y": 10,
+"w": 6,
+"d": 4.5
+},
+{
+"n": "Bedroom 2",
+"x": 0,
+"y": 14.5,
+"w": 12,
+"d": 13.5
+},
+{
+"n": "Utility",
+"x": 12,
+"y": 14.5,
+"w": 6,
+"d": 6
+},
+{
+"n": "Closet",
+"x": 18,
+"y": 14.5,
+"w": 6,
+"d": 6
+},
+{
+"n": "Bath 2",
+"x": 15,
+"y": 20.5,
+"w": 9,
+"d": 7.5
+},
+{
+"n": "Hall",
+"x": 12,
+"y": 20.5,
+"w": 3,
+"d": 7.5,
+"kind": "hall"
+},
+{
+"n": "Kitchen",
+"x": 0,
+"y": 28,
+"w": 10,
+"d": 12
+},
+{
+"n": "Family room",
+"x": 10,
+"y": 28,
+"w": 14,
+"d": 22
+},
+{
+"n": "Entry",
+"x": 0,
+"y": 40,
+"w": 10,
+"d": 6.5
+},
+{
+"n": "Dining area",
+"x": 0,
+"y": 46.5,
+"w": 10,
+"d": 3.5
+}
+],
+"notes": "24 ft wide units, 1-story. Entry and kitchen front corner, family room along the party wall, bedroom 2 and master along the outside wall toward the rear, baths and utility in the core."
+}

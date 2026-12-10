@@ -1,0 +1,11 @@
+{"id":"52535WM","w":24,"d":40,"front":"bottom","stories":1,"units":2,"mirror":"x","unitW":12,"src":"digitized from published floor plan (left unit; right unit mirrored), ±1 ft",
+"rooms":[
+{"n":"Closet","x":0,"y":0,"w":4,"d":5.5},
+{"n":"Bath","x":4,"y":0,"w":8,"d":5.5},
+{"n":"Bedroom","x":0,"y":5.5,"w":12,"d":12},
+{"n":"Laundry","x":0,"y":17.5,"w":3,"d":10},
+{"n":"Kitchen","x":3,"y":17.5,"w":9,"d":10},
+{"n":"Living room","x":0,"y":27.5,"w":12,"d":12.5},
+{"n":"Entry stoop","x":1,"y":40,"w":4,"d":2,"kind":"porch"}
+],
+"notes":"Two 12 ft wide one-bedroom units: living room at the front, galley kitchen with stacked washer/dryer, bedroom and bath at the rear, optional side door at the kitchen."}

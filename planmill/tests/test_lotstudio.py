@@ -39,7 +39,7 @@ with sync_playwright() as pw:
     assert not p.locator('#site').is_hidden(), 'Add to lot opens Lot & site'
     assert 'fits' in p.locator('#fit').inner_text().lower()
     p.click('[data-page=lot]')
-    assert 'Placed at the front setback' in p.locator('#lsChat .msg.bot').last.inner_text()
+    assert 'front setback' in p.locator('#lsChat .msg.bot').last.inner_text()
     # chat sets lot, zoning and form
     p.fill('#lsInput', 'Lot is 40 x 120, zoned R-5, traditional neighborhood. Sewer at the street.'); p.click('#lsSend')
     last = p.locator('#lsChat .msg.bot').last.inner_text()

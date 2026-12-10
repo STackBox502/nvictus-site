@@ -1,0 +1,13 @@
+{"id":"52401WM","w":32,"d":33,"front":"bottom","stories":1,"units":2,"mirror":"x","unitW":16,"src":"digitized from published floor plan (left unit; right unit mirrored, drawn 1.5 ft offset in the original), ±1 ft",
+"rooms":[
+{"n":"Closet","x":0,"y":0,"w":4,"d":5.5},
+{"n":"Closet","x":0,"y":5.5,"w":4,"d":6},
+{"n":"Bedroom","x":4,"y":0,"w":12,"d":11.5},
+{"n":"Office / bunk room","x":0,"y":11.5,"w":7,"d":8.5},
+{"n":"Laundry","x":7,"y":11.5,"w":3.5,"d":3},
+{"n":"Bath","x":7,"y":11.5,"w":9,"d":8.5,"cut":{"x":7,"y":11.5,"w":3.5,"d":3}},
+{"n":"Living","x":0,"y":20,"w":16,"d":13},
+{"n":"Entry stoop","x":5,"y":33,"w":5,"d":2,"kind":"porch"},
+{"n":"Rear stoop","x":4,"y":-2,"w":4,"d":2,"kind":"porch"}
+],
+"notes":"One-bed cottage duplex, 16 ft units: living room with galley kitchen along the outside wall at the front, office or bunk room and bath in the middle, bedroom with two closets at the rear."}

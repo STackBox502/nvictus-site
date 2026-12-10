@@ -1,0 +1,100 @@
+{
+ "id": "420163WNT",
+ "w": 43,
+ "d": 35,
+ "front": "bottom",
+ "stories": 1,
+ "units": 2,
+ "mirror": "x",
+ "unitW": 21.5,
+ "src": "digitized from published floor plan (left unit; right unit mirrored), \u00b11 ft",
+ "rooms": [
+  {
+   "n": "Bedroom 2",
+   "x": 0,
+   "y": 0,
+   "w": 10.5,
+   "d": 12
+  },
+  {
+   "n": "Bedroom 1",
+   "x": 10.5,
+   "y": 0,
+   "w": 11,
+   "d": 12
+  },
+  {
+   "n": "Closet",
+   "x": 0,
+   "y": 12,
+   "w": 7,
+   "d": 2.5
+  },
+  {
+   "n": "Hall",
+   "x": 7,
+   "y": 12,
+   "w": 7,
+   "d": 6.5,
+   "kind": "hall"
+  },
+  {
+   "n": "Closet",
+   "x": 14,
+   "y": 12,
+   "w": 7.5,
+   "d": 2.5
+  },
+  {
+   "n": "Pantry",
+   "x": 4.5,
+   "y": 14.5,
+   "w": 2.5,
+   "d": 4
+  },
+  {
+   "n": "Laundry",
+   "x": 0,
+   "y": 14.5,
+   "w": 4.5,
+   "d": 10
+  },
+  {
+   "n": "Dining",
+   "x": 4.5,
+   "y": 18.5,
+   "w": 9.5,
+   "d": 6
+  },
+  {
+   "n": "Kitchen",
+   "x": 14,
+   "y": 14.5,
+   "w": 7.5,
+   "d": 10
+  },
+  {
+   "n": "Living room",
+   "x": 0,
+   "y": 24.5,
+   "w": 15.5,
+   "d": 10.5
+  },
+  {
+   "n": "Bath",
+   "x": 15.5,
+   "y": 24.5,
+   "w": 6,
+   "d": 10.5
+  },
+  {
+   "n": "Covered porch",
+   "x": 0,
+   "y": 35,
+   "w": 43,
+   "d": 6.5,
+   "kind": "porch"
+  }
+ ],
+ "notes": "Ranch duplex, 11 ft ceilings, full-width 6.5 ft front porch. Living room across the front, bath on the party wall, kitchen and dining mid-plan, two bedrooms across the rear."
+}

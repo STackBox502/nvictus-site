@@ -1,0 +1,19 @@
+{"id":"100324GHR","w":39.5,"d":60,"front":"bottom","stories":1,"units":2,"mirror":"x","unitW":19.75,"src":"digitized from published floor plan (left unit; right unit mirrored), ±1 ft",
+"rooms":[
+{"n":"Master bedroom","x":0,"y":0,"w":14,"d":13.5},
+{"n":"Master bath","x":14,"y":0,"w":5.75,"d":14},
+{"n":"Side porch","x":0,"y":13.5,"w":8,"d":3.5,"kind":"porch"},
+{"n":"Hall","x":8,"y":13.5,"w":6,"d":3.5,"kind":"hall"},
+{"n":"Utility","x":14,"y":14,"w":5.75,"d":9},
+{"n":"Bedroom 2","x":0,"y":17,"w":10.75,"d":10.5},
+{"n":"Hall","x":10.75,"y":17,"w":3.25,"d":15.5,"kind":"hall"},
+{"n":"Bath 2","x":14,"y":23,"w":5.75,"d":9.5},
+{"n":"Closet","x":0,"y":27.5,"w":5,"d":2.5},
+{"n":"Closet","x":5,"y":27.5,"w":5.75,"d":2.5},
+{"n":"Bedroom 3","x":0,"y":30,"w":10.75,"d":11.5},
+{"n":"Dining area","x":10.75,"y":32.5,"w":9,"d":9},
+{"n":"Living room","x":0,"y":41.5,"w":10.75,"d":18.5},
+{"n":"Kitchen","x":10.75,"y":41.5,"w":9,"d":18.5},
+{"n":"Front stoop","x":0,"y":60,"w":8,"d":3,"kind":"porch"}
+],
+"notes":"Open living, kitchen and dining across the front of each 19.75 ft unit; bedrooms 2 and 3 off a hall on the outside wall; master suite at the rear with its own outside door onto a recessed side porch."}

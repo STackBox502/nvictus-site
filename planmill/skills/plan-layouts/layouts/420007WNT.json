@@ -1,0 +1,21 @@
+{"id":"420007WNT","w":40,"d":28,"front":"bottom","stories":1,"src":"digitized from published floor plan, ±1 ft",
+"rooms":[
+{"n":"Master bedroom","x":0,"y":0,"w":12.5,"d":12.5},
+{"n":"Master bath","x":12.5,"y":0,"w":5.5,"d":8.5},
+{"n":"Bath","x":18,"y":0,"w":5.5,"d":8.5},
+{"n":"Laundry","x":12.5,"y":8.5,"w":5.5,"d":4},
+{"n":"Closet","x":18,"y":8.5,"w":5.5,"d":4},
+{"n":"Dining","x":23.5,"y":0,"w":8.5,"d":12.5},
+{"n":"Kitchen","x":32,"y":0,"w":8,"d":12.5,"cut":{"x":38,"y":10,"w":2,"d":2.5}},
+{"n":"Pantry","x":38,"y":10,"w":2,"d":2.5},
+{"n":"Closet","x":0,"y":12.5,"w":9.5,"d":3},
+{"n":"Hall","x":9.5,"y":12.5,"w":14,"d":3,"kind":"hall"},
+{"n":"Closet","x":0,"y":15.5,"w":9.5,"d":2},
+{"n":"Bedroom 2","x":0,"y":15.5,"w":12.5,"d":12.5,"cut":{"x":0,"y":15.5,"w":9.5,"d":2}},
+{"n":"Closet","x":16.5,"y":15.5,"w":7,"d":2},
+{"n":"Bedroom 3","x":12.5,"y":15.5,"w":11,"d":12.5,"cut":{"x":16.5,"y":15.5,"w":7,"d":2}},
+{"n":"Living room","x":23.5,"y":12.5,"w":16.5,"d":15.5},
+{"n":"Covered porch","x":0,"y":28,"w":40,"d":6,"kind":"porch"},
+{"n":"Rear porch","x":24,"y":-8,"w":8,"d":8,"kind":"porch"}
+],
+"notes":"Full-width 6 ft front porch. Living room front right opens to dining and kitchen behind; master suite rear left with bath, hall bath and laundry in the middle; beds 2 and 3 front left off a short hall."}

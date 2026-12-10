@@ -1,0 +1,23 @@
+{"id":"12727MA","w":28,"d":38,"front":"bottom","stories":1,"src":"digitized from published floor plan, ±1 ft",
+"rooms":[
+{"n":"Master bedroom","x":0,"y":0,"w":14.5,"d":10.5},
+{"n":"Closet","x":14.5,"y":0,"w":2.5,"d":6},
+{"n":"Hall","x":14.5,"y":6,"w":2.5,"d":15.5,"kind":"hall"},
+{"n":"Bedroom 2","x":17,"y":0,"w":11,"d":10.5},
+{"n":"Bedroom 3","x":17,"y":10.5,"w":11,"d":11},
+{"n":"Master bath","x":0,"y":10.5,"w":8,"d":5.5},
+{"n":"Closet","x":8,"y":10.5,"w":6.5,"d":5.5},
+{"n":"Bath 2","x":0,"y":16,"w":8,"d":5.5},
+{"n":"Hall","x":8,"y":16,"w":6.5,"d":5.5,"kind":"hall"},
+{"n":"Hall","x":14.5,"y":21.5,"w":5,"d":2.5,"kind":"hall"},
+{"n":"Closet","x":19.5,"y":21.5,"w":8.5,"d":2.5},
+{"n":"Kitchen","x":0,"y":21.5,"w":10,"d":8.5},
+{"n":"Furnace","x":10,"y":21.5,"w":4.5,"d":3.5},
+{"n":"Hall","x":10,"y":25,"w":4.5,"d":5,"kind":"hall"},
+{"n":"Living room","x":14.5,"y":24,"w":13.5,"d":14},
+{"n":"Closet","x":11.5,"y":34.5,"w":3,"d":3.5},
+{"n":"Dining","x":0,"y":30,"w":14.5,"d":8,"cut":{"x":11.5,"y":34.5,"w":3,"d":3.5}},
+{"n":"Front porch","x":11,"y":38,"w":17,"d":5,"kind":"porch"},
+{"n":"Side stoop","x":-4,"y":19,"w":4,"d":4.5,"kind":"porch"}
+],
+"notes":"Craftsman starter: living room front right, dining and kitchen front left with a side door, three bedrooms and two baths across the rear half."}

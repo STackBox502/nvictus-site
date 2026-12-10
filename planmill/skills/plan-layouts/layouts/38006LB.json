@@ -1,0 +1,22 @@
+{"id":"38006LB","w":30,"d":32,"front":"bottom","stories":2,"units":2,"mirror":"x","unitW":15,"src":"digitized from published floor plans (left unit both floors; right unit mirrored), ±1 ft",
+"rooms":[
+{"n":"Kitchen / dining","x":0,"y":0,"w":15,"d":10.5},
+{"n":"Powder","x":0,"y":10.5,"w":4,"d":7},
+{"n":"Stairs","x":0,"y":17.5,"w":4,"d":11.5,"kind":"stairs"},
+{"n":"Entry","x":0,"y":29,"w":4,"d":3},
+{"n":"Living","x":4,"y":10.5,"w":11,"d":21.5},
+{"n":"Porch","x":0,"y":32,"w":4,"d":3,"kind":"porch"},
+{"n":"Patio","x":3.5,"y":-5.5,"w":7.5,"d":5.5,"kind":"porch"}
+],
+"floors":[{"name":"Second floor","rooms":[
+{"n":"Closet","x":0,"y":0,"w":3,"d":8.5},
+{"n":"Bed 2","x":3,"y":0,"w":12,"d":10.5},
+{"n":"Laundry","x":0,"y":8.5,"w":3,"d":5.5},
+{"n":"Hall","x":3,"y":10.5,"w":4,"d":8,"kind":"hall"},
+{"n":"Bath","x":7,"y":10.5,"w":8,"d":5.5},
+{"n":"Closet","x":7,"y":16,"w":8,"d":2.5},
+{"n":"Stairs","x":0,"y":14,"w":3,"d":15,"kind":"stairs"},
+{"n":"Bed 1","x":3,"y":18.5,"w":12,"d":13.5},
+{"n":"Closet","x":0,"y":29,"w":3,"d":3}
+]}],
+"notes":"Narrow-lot two-story duplex, 15 ft units: living room at the front with entry, stair and powder room along the party wall, kitchen/dining at the rear opening to a patio; two bedrooms, bath and laundry upstairs."}

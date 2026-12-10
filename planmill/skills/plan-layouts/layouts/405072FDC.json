@@ -1,0 +1,21 @@
+{"id":"405072FDC","w":41,"d":32,"front":"bottom","stories":1,"src":"digitized from published floor plan, ±1 ft",
+"rooms":[
+{"n":"Laundry","x":0,"y":0,"w":10,"d":6.5},
+{"n":"Hall","x":10,"y":0,"w":4,"d":10.5,"kind":"hall"},
+{"n":"Mechanical","x":5.5,"y":6.5,"w":4.5,"d":4},
+{"n":"Primary bath","x":0,"y":6.5,"w":5.5,"d":13.5},
+{"n":"Walk-in closet","x":5.5,"y":10.5,"w":8.5,"d":9.5},
+{"n":"Primary bedroom","x":0,"y":20,"w":14,"d":12},
+{"n":"Kitchen","x":14,"y":0,"w":14,"d":9.5},
+{"n":"Dining","x":14,"y":9.5,"w":14,"d":7.5},
+{"n":"Living room","x":14,"y":17,"w":14,"d":15},
+{"n":"Closet","x":28,"y":0,"w":3,"d":7.5},
+{"n":"Bedroom 3","x":28,"y":0,"w":13,"d":11,"cut":{"x":28,"y":0,"w":3,"d":7.5}},
+{"n":"Hall","x":28,"y":11,"w":5,"d":9,"kind":"hall"},
+{"n":"Bath 2","x":33,"y":11,"w":8,"d":9},
+{"n":"Closet","x":28,"y":24.5,"w":3,"d":7.5},
+{"n":"Bedroom 2","x":28,"y":20,"w":13,"d":12,"cut":{"x":28,"y":24.5,"w":3,"d":7.5}},
+{"n":"Covered porch","x":14,"y":32,"w":14,"d":8,"kind":"porch"},
+{"n":"Stoop","x":9.5,"y":-3,"w":4.5,"d":3,"kind":"porch"}
+],
+"notes":"Split-bedroom modern farmhouse: vaulted living, dining and L-kitchen up the center bay; primary suite with walk-in closet, bath, mechanical and laundry on the left; beds 2 and 3 with bath 2 on the right; 14 x 8 covered front porch."}

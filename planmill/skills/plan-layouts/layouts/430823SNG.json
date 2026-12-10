@@ -1,0 +1,193 @@
+{
+"id": "430823SNG",
+"w": 32,
+"d": 22,
+"front": "bottom",
+"stories": 2,
+"src": "digitized from published floor plans (both floors), \u00b11 ft",
+"rooms": [
+{
+"n": "Kitchen",
+"x": 0,
+"y": 0,
+"w": 14.5,
+"d": 8
+},
+{
+"n": "Stairs",
+"x": 14.5,
+"y": 0,
+"w": 4.5,
+"d": 6.5,
+"kind": "stairs"
+},
+{
+"n": "Laundry",
+"x": 19,
+"y": 0,
+"w": 7,
+"d": 6.5
+},
+{
+"n": "Bath",
+"x": 26,
+"y": 0,
+"w": 6,
+"d": 8.5
+},
+{
+"n": "Hall",
+"x": 14.5,
+"y": 6.5,
+"w": 11.5,
+"d": 1.5,
+"kind": "hall"
+},
+{
+"n": "Living",
+"x": 2,
+"y": 8,
+"w": 17,
+"d": 11
+},
+{
+"n": "Closet",
+"x": 19,
+"y": 12.5,
+"w": 2.5,
+"d": 9.5
+},
+{
+"n": "Bedroom 1",
+"x": 19,
+"y": 8.5,
+"w": 13,
+"d": 13.5,
+"cut": {
+"x": 19,
+"y": 12.5,
+"w": 2.5,
+"d": 9.5
+}
+},
+{
+"n": "Front porch",
+"x": 3,
+"y": 19,
+"w": 16,
+"d": 5.5,
+"kind": "porch"
+},
+{
+"n": "Deck",
+"x": 0.5,
+"y": -8,
+"w": 14,
+"d": 8,
+"kind": "porch"
+}
+],
+"floors": [
+{
+"name": "Second floor",
+"rooms": [
+{
+"n": "Attic storage",
+"x": 2,
+"y": 0,
+"w": 17,
+"d": 2,
+"kind": "storage"
+},
+{
+"n": "Bedroom 3",
+"x": 2,
+"y": 2,
+"w": 12.5,
+"d": 15
+},
+{
+"n": "Closet",
+"x": 14.5,
+"y": 2,
+"w": 4.5,
+"d": 3
+},
+{
+"n": "Hall",
+"x": 14.5,
+"y": 5,
+"w": 4.5,
+"d": 6,
+"kind": "hall"
+},
+{
+"n": "Closet",
+"x": 14.5,
+"y": 11,
+"w": 4.5,
+"d": 6
+},
+{
+"n": "Attic storage",
+"x": 2,
+"y": 17,
+"w": 17,
+"d": 2,
+"kind": "storage"
+},
+{
+"n": "Stairs",
+"x": 19,
+"y": 0,
+"w": 4.5,
+"d": 6.5,
+"kind": "stairs"
+},
+{
+"n": "Linen",
+"x": 23.5,
+"y": 0,
+"w": 2.5,
+"d": 6.5
+},
+{
+"n": "Bath",
+"x": 26,
+"y": 0,
+"w": 6,
+"d": 8.5
+},
+{
+"n": "Hall",
+"x": 19,
+"y": 6.5,
+"w": 7,
+"d": 2,
+"kind": "hall"
+},
+{
+"n": "Closet",
+"x": 19,
+"y": 12.5,
+"w": 2.5,
+"d": 9.5
+},
+{
+"n": "Bedroom 2",
+"x": 19,
+"y": 8.5,
+"w": 13,
+"d": 13.5,
+"cut": {
+"x": 19,
+"y": 12.5,
+"w": 2.5,
+"d": 9.5
+}
+}
+]
+}
+],
+"notes": "1.5-story cottage: living and kitchen on the left, main-floor bedroom 1 and bath on the right, laundry under the stair. Upstairs: bedrooms 2 and 3 and a second bath over the same footprint, with knee-wall attic storage."
+}

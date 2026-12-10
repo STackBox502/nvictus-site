@@ -1,0 +1,34 @@
+{"id":"85379MS","w":15,"d":40.5,"front":"bottom","stories":3,"src":"digitized from published floor plans (three floors), ±1 ft",
+"rooms":[
+{"n":"Suite 1","x":0,"y":0,"w":15,"d":11.5},
+{"n":"Closet","x":0,"y":11.5,"w":6.5,"d":6},
+{"n":"Bath","x":6.5,"y":11.5,"w":8.5,"d":6},
+{"n":"Garage","x":0,"y":17.5,"w":11,"d":23,"kind":"garage"},
+{"n":"Storage","x":11,"y":17.5,"w":4,"d":3.5},
+{"n":"Stairs","x":11,"y":21,"w":4,"d":13,"kind":"stairs"},
+{"n":"Foyer","x":11,"y":34,"w":4,"d":6.5},
+{"n":"Porch","x":0,"y":40.5,"w":15,"d":8,"kind":"porch"},
+{"n":"Patio","x":9.5,"y":-4,"w":6,"d":4,"kind":"porch"}
+],
+"floors":[
+{"name":"Second floor","rooms":[
+{"n":"Living room","x":0,"y":0,"w":15,"d":17.5},
+{"n":"Dining","x":0,"y":17.5,"w":11,"d":13},
+{"n":"Stairs","x":11,"y":17.5,"w":4,"d":13,"kind":"stairs"},
+{"n":"Hall","x":10,"y":30.5,"w":5,"d":5,"kind":"hall"},
+{"n":"Kitchen","x":0,"y":30.5,"w":10,"d":10},
+{"n":"Powder","x":10,"y":35.5,"w":5,"d":5}
+]},
+{"name":"Third floor","rooms":[
+{"n":"Utility","x":11,"y":10,"w":4,"d":3.5},
+{"n":"Suite 2","x":0,"y":0,"w":15,"d":13.5,"cut":{"x":11,"y":10,"w":4,"d":3.5}},
+{"n":"Bath","x":0,"y":13.5,"w":5.5,"d":10},
+{"n":"Closet","x":5.5,"y":13.5,"w":3,"d":10},
+{"n":"Hall","x":8.5,"y":13.5,"w":2.5,"d":18,"kind":"hall"},
+{"n":"Stairs","x":11,"y":13.5,"w":4,"d":18,"kind":"stairs"},
+{"n":"Bath 2","x":0,"y":23.5,"w":8.5,"d":8},
+{"n":"Hall","x":11,"y":31.5,"w":4,"d":2,"kind":"hall"},
+{"n":"Mechanical","x":11,"y":33.5,"w":4,"d":3.5},
+{"n":"Bedroom 3","x":0,"y":31.5,"w":15,"d":9,"cut":{"x":11,"y":31.5,"w":4,"d":5.5}}
+]}],
+"notes":"15 ft wide three-story skinny house: garage, foyer and a rear suite on the ground floor; kitchen, powder, dining and living on the second floor; suite 2, two baths and bedroom 3 on the third."}

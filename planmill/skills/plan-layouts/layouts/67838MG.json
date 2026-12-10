@@ -1,0 +1,175 @@
+{
+"id": "67838MG",
+"w": 20,
+"d": 50,
+"front": "bottom",
+"stories": 2,
+"units": 2,
+"mirror": "y",
+"unitD": 25,
+"src": "digitized from published floor plans and rotated so the building runs front to back on a 20 ft frontage; front unit shown, rear unit mirrored; \u00b11.5 ft (drawing scale had to be inferred)",
+"rooms": [
+{
+"n": "Hall",
+"x": 0,
+"y": 25,
+"w": 6.5,
+"d": 3.5,
+"kind": "hall"
+},
+{
+"n": "Stairs",
+"x": 0,
+"y": 28.5,
+"w": 3.5,
+"d": 12,
+"kind": "stairs"
+},
+{
+"n": "Hall",
+"x": 3.5,
+"y": 28.5,
+"w": 3,
+"d": 12,
+"kind": "hall"
+},
+{
+"n": "Powder",
+"x": 6.5,
+"y": 25,
+"w": 5.5,
+"d": 5.5
+},
+{
+"n": "Kitchen",
+"x": 6.5,
+"y": 25,
+"w": 13.5,
+"d": 9,
+"cut": {
+"x": 6.5,
+"y": 25,
+"w": 5.5,
+"d": 5.5
+}
+},
+{
+"n": "Living room",
+"x": 6.5,
+"y": 34,
+"w": 13.5,
+"d": 16
+},
+{
+"n": "Entry",
+"x": 0,
+"y": 40.5,
+"w": 6.5,
+"d": 9.5
+},
+{
+"n": "Stoop",
+"x": 0,
+"y": 50,
+"w": 6.5,
+"d": 2,
+"kind": "porch"
+}
+],
+"floors": [
+{
+"name": "Second floor",
+"rooms": [
+{
+"n": "Ensuite",
+"x": 0,
+"y": 25,
+"w": 5.5,
+"d": 5.5
+},
+{
+"n": "Laundry",
+"x": 5.5,
+"y": 25,
+"w": 6.5,
+"d": 5.5
+},
+{
+"n": "Bedroom 1",
+"x": 12,
+"y": 25,
+"w": 8,
+"d": 11
+},
+{
+"n": "Stairs",
+"x": 0,
+"y": 30.5,
+"w": 3.5,
+"d": 10,
+"kind": "stairs"
+},
+{
+"n": "Walk-in closet",
+"x": 3.5,
+"y": 30.5,
+"w": 5,
+"d": 7.5
+},
+{
+"n": "Hall",
+"x": 8.5,
+"y": 30.5,
+"w": 3.5,
+"d": 10.5,
+"kind": "hall"
+},
+{
+"n": "Hall",
+"x": 3.5,
+"y": 38,
+"w": 5,
+"d": 3,
+"kind": "hall"
+},
+{
+"n": "Bath",
+"x": 12,
+"y": 36,
+"w": 8,
+"d": 5
+},
+{
+"n": "Bedroom 2",
+"x": 0,
+"y": 41,
+"w": 7,
+"d": 9
+},
+{
+"n": "Closet",
+"x": 7,
+"y": 41,
+"w": 5,
+"d": 3
+},
+{
+"n": "Hall",
+"x": 7,
+"y": 44,
+"w": 5,
+"d": 6,
+"kind": "hall"
+},
+{
+"n": "Bedroom 3",
+"x": 12,
+"y": 41,
+"w": 8,
+"d": 9
+}
+]
+}
+],
+"notes": "Traditional narrow-lot duplex, 500 sf per floor per unit, entered from the two ends: living room, galley kitchen and powder room on the main floor; three bedrooms (one with ensuite and walk-in closet) and a hall bath upstairs."
+}

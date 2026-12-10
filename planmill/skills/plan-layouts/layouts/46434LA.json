@@ -1,0 +1,17 @@
+{"id":"46434LA","w":36.5,"d":41.5,"front":"bottom","stories":1,"src":"digitized from published floor plan, ±1 ft; overall depth with porches is an estimate",
+"rooms":[
+{"n":"Kitchen","x":0,"y":0,"w":16.5,"d":17,"cut":{"x":12.5,"y":9.5,"w":4,"d":7.5}},
+{"n":"Bath 1","x":16.5,"y":0,"w":7.5,"d":9.5},
+{"n":"Bedroom 1","x":24,"y":-3.5,"w":12.5,"d":15.5},
+{"n":"Pantry","x":12.5,"y":9.5,"w":4,"d":7.5},
+{"n":"Stairs","x":16.5,"y":9.5,"w":3.5,"d":7.5,"kind":"stairs"},
+{"n":"Laundry","x":20,"y":9.5,"w":4,"d":7.5},
+{"n":"Hall","x":24,"y":12,"w":4,"d":11.5,"kind":"hall"},
+{"n":"Linen","x":28,"y":12,"w":3,"d":3},
+{"n":"Bath 2","x":28,"y":12,"w":8.5,"d":11.5,"cut":{"x":28,"y":12,"w":3,"d":3}},
+{"n":"Living","x":0,"y":17,"w":24,"d":21},
+{"n":"Bedroom 2","x":24,"y":23.5,"w":12.5,"d":14.5},
+{"n":"Rear porch","x":0,"y":-12,"w":14,"d":12,"kind":"porch"},
+{"n":"Front porch","x":4,"y":38,"w":19,"d":7,"kind":"porch"}
+],
+"notes":"Living room across the front with the kitchen behind it and a 14 x 12 rear porch; two bedrooms and two baths in a right-hand wing; stair to an optional upper level beside the pantry."}

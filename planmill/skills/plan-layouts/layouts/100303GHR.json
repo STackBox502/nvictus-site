@@ -1,0 +1,17 @@
+{"id":"100303GHR","w":40,"d":62,"front":"bottom","stories":1,"units":2,"mirror":"x","unitW":20,"src":"digitized from published floor plan (left unit; right unit mirrored), ±1 ft",
+"rooms":[
+{"n":"Master bedroom","x":0,"y":0,"w":14,"d":14},
+{"n":"Master bath","x":14,"y":0,"w":6,"d":14},
+{"n":"Bedroom 2","x":0,"y":14,"w":10.5,"d":12},
+{"n":"Hall","x":10.5,"y":14,"w":4.5,"d":20,"kind":"hall"},
+{"n":"Utility","x":15,"y":14,"w":5,"d":10},
+{"n":"Closet","x":0,"y":26,"w":4.5,"d":2.5},
+{"n":"Closet","x":4.5,"y":26,"w":6,"d":2.5},
+{"n":"Bath 2","x":15,"y":24,"w":5,"d":10},
+{"n":"Bedroom 3","x":0,"y":28.5,"w":10.5,"d":12},
+{"n":"Living room","x":10.5,"y":34,"w":9.5,"d":13.5},
+{"n":"Kitchen","x":0,"y":40.5,"w":10.5,"d":21.5},
+{"n":"Dining area","x":10.5,"y":47.5,"w":9.5,"d":14.5},
+{"n":"Front porch","x":0,"y":62,"w":14,"d":6,"kind":"porch"}
+],
+"notes":"20 ft wide units. Kitchen and dining across the front, living room behind, three bedrooms stacked along the outside wall with master at the rear; baths and utility on the party wall."}

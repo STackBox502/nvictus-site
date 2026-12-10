@@ -1,0 +1,30 @@
+{"id":"100307GHR","w":32.17,"d":52,"front":"bottom","stories":2,"units":2,"mirror":"x","unitW":16.08,"src":"digitized from published floor plans (left unit both floors; right unit mirrored), ±1 ft",
+"rooms":[
+{"n":"Master bedroom","x":0,"y":0,"w":13,"d":14},
+{"n":"Walk-in closet","x":13,"y":0,"w":3,"d":14},
+{"n":"Hall","x":0,"y":14,"w":4,"d":6.5,"kind":"hall"},
+{"n":"Master bath","x":4,"y":14,"w":9,"d":6.5},
+{"n":"Closet","x":13,"y":14,"w":3,"d":6.5},
+{"n":"Hall","x":0,"y":20.5,"w":3.5,"d":3.5,"kind":"hall"},
+{"n":"Kitchen","x":3.5,"y":20.5,"w":12.5,"d":12},
+{"n":"Pantry","x":0,"y":24,"w":3.5,"d":6.5},
+{"n":"Powder","x":0,"y":30.5,"w":3.5,"d":7.5},
+{"n":"Dining area","x":3.5,"y":32.5,"w":12.5,"d":7},
+{"n":"Stairs","x":0,"y":38,"w":3.5,"d":14,"kind":"stairs"},
+{"n":"Family room","x":3.5,"y":39.5,"w":12.5,"d":12.5},
+{"n":"Stoop","x":11,"y":52,"w":5,"d":2,"kind":"porch"}
+],
+"floors":[{"name":"Second floor","rooms":[
+{"n":"Bedroom 2","x":0,"y":20.5,"w":13,"d":9.5},
+{"n":"Closet","x":13,"y":20.5,"w":3,"d":9.5},
+{"n":"Closet","x":0,"y":30,"w":2.5,"d":3},
+{"n":"Hall","x":2.5,"y":30,"w":5,"d":6,"kind":"hall"},
+{"n":"Utility","x":7.5,"y":30,"w":5.5,"d":6},
+{"n":"Closet","x":13,"y":30,"w":3,"d":6},
+{"n":"Hall","x":0,"y":33,"w":2.5,"d":3,"kind":"hall"},
+{"n":"Stairs","x":0,"y":36,"w":3.5,"d":9,"kind":"stairs"},
+{"n":"Closet","x":3.5,"y":36,"w":4.5,"d":6},
+{"n":"Bath 2","x":8,"y":36,"w":8,"d":6},
+{"n":"Bedroom 3","x":0,"y":42,"w":16,"d":10,"cut":{"x":0,"y":42,"w":3.5,"d":3}}
+]}],
+"notes":"Two-story duplex, 16 ft units: family room, dining and kitchen in a line from the front, master suite on the main floor at the rear; bedrooms 2 and 3, bath 2 and utility upstairs over the front half."}

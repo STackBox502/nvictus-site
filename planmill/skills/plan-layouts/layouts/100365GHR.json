@@ -1,0 +1,21 @@
+{"id":"100365GHR","w":28.5,"d":45.7,"front":"bottom","stories":2,"units":4,"mirror":"y","unitD":22.85,"src":"digitized from published floor plans (front unit each floor; rear unit mirrored), ±1 ft",
+"rooms":[
+{"n":"Closet","x":7,"y":22.85,"w":4.5,"d":1.85},
+{"n":"Bath 1","x":0,"y":24.7,"w":11.5,"d":5.3},
+{"n":"Kitchen","x":11.5,"y":22.85,"w":17,"d":7.65},
+{"n":"Closet","x":0,"y":30,"w":7,"d":2.7},
+{"n":"Mechanical","x":7,"y":30,"w":4.5,"d":2.7},
+{"n":"Bedroom","x":0,"y":32.7,"w":11.5,"d":13},
+{"n":"Great room","x":11.5,"y":30.5,"w":17,"d":15.2},
+{"n":"Covered porch","x":12,"y":45.7,"w":16,"d":3,"kind":"porch"}
+],
+"shared":[{"n":"Stairs","x":0,"y":21,"w":7,"d":3.7,"kind":"stairs"}],
+"floors":[{"name":"Second floor","rooms":[
+{"n":"Bath 1","x":0,"y":25.2,"w":11.5,"d":4.8},
+{"n":"Kitchen","x":11.5,"y":25.2,"w":17,"d":7},
+{"n":"Closet","x":0,"y":30,"w":11.5,"d":2.7},
+{"n":"Bedroom","x":0,"y":32.7,"w":11.5,"d":13},
+{"n":"Great room","x":11.5,"y":32.2,"w":17,"d":13.5},
+{"n":"Balcony","x":12,"y":45.7,"w":16,"d":3,"kind":"porch"}
+],"shared":[{"n":"Breezeway","x":0,"y":20.5,"w":28.5,"d":4.7,"kind":"porch"}]}],
+"notes":"Quadplex, four 1-bed units: two per floor back to back, each with a great room and galley kitchen on the right and a bedroom, bath and closets on the left; shared stair at the left and an open breezeway between the upper units."}
