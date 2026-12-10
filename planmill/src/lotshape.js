@@ -40,19 +40,22 @@ function placeBest(){const l=s.lot;if(!l)return 'No lot drawn yet.';const b=best
 function porchNote(){const l=s.lot;if(!l)return '';const P=housePieces();if(!P.porch.length)return '';const M=lotMask(l),out=P.porch.filter(([x,y,w,h])=>!rectFree(M,l.x+x,l.y+y,w,h));return out.length?' '+out.length+' porch/deck area(s) sit inside a setback. Unenclosed porches may be allowed to encroach; confirm the LDC encroachment rule before relying on it.':''}
 function houseFits(){const l=s.lot;if(!l)return null;return placementOK(lotMask(l),l.x,l.y,housePieces())}
 // Parcel polygon from LOJIC rings (state plane feet): turned so the narrow side is the frontage, front at y = 0.
-function parcelPoly(rings){
+// fp: the address point in the same coordinates. LOJIC address points sit near the street, so the end nearer to it is the front.
+function parcelPoly(rings,fp){
  const ring=rings.map(r=>r.slice(0,r.length>1&&r[0][0]===r[r.length-1][0]&&r[0][1]===r[r.length-1][1]?-1:undefined)).sort((a,b)=>Math.abs(polyArea(b))-Math.abs(polyArea(a)))[0];if(!ring||ring.length<3)return null;
  let best=null;for(let i=0;i<ring.length;i++){const a=ring[i],b=ring[(i+1)%ring.length],t=Math.atan2(b[1]-a[1],b[0]-a[0]),c=Math.cos(t),sn=Math.sin(t);let u0=1/0,u1=-1/0,v0=1/0,v1=-1/0;for(const [x,y] of ring){const u=x*c+y*sn,v=-x*sn+y*c;u0=Math.min(u0,u);u1=Math.max(u1,u);v0=Math.min(v0,v);v1=Math.max(v1,v)}const A=(u1-u0)*(v1-v0);if(!best||A<best.A)best={A,t,u0,u1,v0,v1}}
  const c=Math.cos(best.t),sn=Math.sin(best.t);let pts=ring.map(([x,y])=>[x*c+y*sn-best.u0,-x*sn+y*c-best.v0]);
- if(best.u1-best.u0>best.v1-best.v0){const W=best.u1-best.u0;pts=pts.map(([u,v])=>[v,W-u])}
+ let f=fp?[fp[0]*c+fp[1]*sn-best.u0,-fp[0]*sn+fp[1]*c-best.v0]:null;
+ if(best.u1-best.u0>best.v1-best.v0){const W=best.u1-best.u0;pts=pts.map(([u,v])=>[v,W-u]);if(f)f=[f[1],W-f[0]]}
+ if(f){const W=Math.max(...pts.map(q=>q[0])),D=Math.max(...pts.map(q=>q[1]));if(f[1]>D/2)pts=pts.map(([x,y])=>[W-x,D-y])}
  return simplifyPoly(pts)}
 function simplifyPoly(pts){let p=pts.map(([x,y])=>[Math.round(x*10)/10,Math.round(y*10)/10]);
  const mx=Math.min(...p.map(q=>q[0])),my=Math.min(...p.map(q=>q[1]));p=p.map(([x,y])=>[ft2(x-mx),ft2(y-my)]);
  for(let k=0;k<3;k++)p=p.filter((q,i)=>{const a=p[(i-1+p.length)%p.length],b=p[(i+1)%p.length];return Math.hypot(q[0]-a[0],q[1]-a[1])>.3&&Math.abs((q[0]-a[0])*(b[1]-a[1])-(q[1]-a[1])*(b[0]-a[0]))/(Math.hypot(b[0]-a[0],b[1]-a[1])||1)>.15});
  return p.length>=3&&p.length<=200?p:null}
 function setLotShape(pts,keepSetbacks=true){const p=simplifyPoly(pts);if(!p)return 'That shape needs 3 to 200 corners that enclose an area.';if(Math.abs(polyArea(p))<200)return 'That shape encloses under 200 sq ft; check the numbers.';
- const w=ft2(Math.max(...p.map(q=>q[0]))),d=ft2(Math.max(...p.map(q=>q[1]))),pre=presetFor(s.lotMeta?.zoning,s.lotMeta?.form)||LDC.N['R-4'],o=s.lot&&keepSetbacks?s.lot:{front:pre[0],rear:pre[2],left:pre[1],right:pre[1]};
- s.lot={w,d,front:o.front,rear:o.rear,left:Math.min(o.left,w/3),right:Math.min(o.right,w/3),x:0,y:o.front,poly:p};
+ const w=ft2(Math.max(...p.map(q=>q[0]))),d=ft2(Math.max(...p.map(q=>q[1]))),pre=presetFor(s.lotMeta?.zoning,s.lotMeta?.form)||LDC.N['R-4'],o=s.lot&&keepSetbacks?s.lot:{front:pre[0],rear:pre[2],left:sidePair(pre)[0],right:sidePair(pre)[1]};
+ s.lot={w,d,front:o.front,rear:o.rear,left:Math.min(o.left,w*.45),right:Math.min(o.right,Math.max(0,w-Math.min(o.left,w*.45)-2)),x:0,y:o.front,poly:p};
  const M=lotMask(s.lot);if(!M.free){changed();return 'The setbacks leave no buildable area on that shape.'}
  const b=bestPlacement();if(b){s.lot.x=ft2(b[0]);s.lot.y=ft2(b[1])}saveLotInputs();changed();
  return 'Lot shape set: '+p.length+' corners, '+fmt(Math.abs(polyArea(p)))+' sq ft, '+w+' ft wide × '+d+' ft deep overall. Buildable area '+fmt(M.free)+' sq ft; largest clear rectangle '+M.rects[0].map(ft2).join(' × ')+' ft. '+(b?'House placed '+ft2(s.lot.y)+' ft back from the front line.'+porchNote():'The current house does not fit inside the setbacks.')}

@@ -1,0 +1,637 @@
+{
+  "title": "680677VR Traditional 3 Bedroom Ranch House Plan with Inviting Front Porch",
+  "brief": "Traditional 3 Bedroom Ranch House Plan with Inviting Front Porch — layout digitized from the published floor plan (±1 ft).",
+  "w": 28,
+  "d": 47,
+  "rooms": [
+    [
+      "Bath 2",
+      1
+    ],
+    [
+      "Bedroom 1",
+      1
+    ],
+    [
+      "Bedroom 3",
+      1
+    ],
+    [
+      "Closet",
+      1
+    ],
+    [
+      "Bath 1",
+      1
+    ],
+    [
+      "Bedroom 2",
+      1
+    ],
+    [
+      "Laundry",
+      1
+    ],
+    [
+      "Family room",
+      1
+    ],
+    [
+      "Kitchen",
+      1
+    ],
+    [
+      "Pantry",
+      1
+    ]
+  ],
+  "scheme": "across",
+  "spacing": 16,
+  "waste": 10,
+  "spec": "2×4",
+  "bids": {
+    "[\"Studio house\",36,24,[[\"Living room\",2],[\"Kitchen\",1],[\"Bedroom\",1.5],[\"Office\",1]],\"across\",\"2×4\",16,10]": [
+      [
+        "Supplier A",
+        "",
+        "",
+        ""
+      ],
+      [
+        "Supplier B",
+        "",
+        "",
+        ""
+      ],
+      [
+        "Supplier C",
+        "",
+        "",
+        ""
+      ]
+    ],
+    "[\"680677VR Traditional 3 Bedroom Ranch House Plan with Inviting Front Porch\",28,47,[[\"Bath 2\",1],[\"Bedroom 1\",1],[\"Bedroom 3\",1],[\"Closet\",1],[\"Bath 1\",1],[\"Bedroom 2\",1],[\"Laundry\",1],[\"Family room\",1],[\"Kitchen\",1],[\"Pantry\",1]],\"across\",\"2×4\",16,10]": [
+      [
+        "Supplier A",
+        "",
+        "",
+        ""
+      ],
+      [
+        "Supplier B",
+        "",
+        "",
+        ""
+      ],
+      [
+        "Supplier C",
+        "",
+        "",
+        ""
+      ]
+    ]
+  },
+  "lots": [
+    {
+      "id": "mxh63ztmmi8q",
+      "addr": "6807 Sylvania 4 Rd",
+      "zip": "40258",
+      "size": "60 × 270 ft",
+      "w": 60,
+      "d": 270,
+      "ask": "$35,000",
+      "sale": "$235,000",
+      "tag": "Fits a double-section",
+      "note": "LOJIC: 6807 SYLVANIA NO 4 RD, parcel 114100520271, R-1, Neighborhood form district. Lot is well under the R-1 minimum (40,000 sq ft, 150 ft wide), so it builds only as a nonconforming lot of record: confirm with Planning & Design. R-1 side yards leave about 30 ft of buildable width. Confirm sewer at the street.",
+      "z": "R-1",
+      "f": "N",
+      "source": "LOJIC 12/10/2026 · lot size from comparison sheet",
+      "created": "2026-12-03"
+    },
+    {
+      "id": "mxh63ztm3asw",
+      "addr": "7611 Virginia Ave",
+      "zip": "40258",
+      "size": "32 × 171 ft",
+      "w": 32,
+      "d": 171,
+      "ask": "$38,000",
+      "sale": "$255,000",
+      "tag": "Narrow · stick plan",
+      "note": "32 ft wide. A 28-ft double-section fails side yards. A narrow stick plan is the clean path.",
+      "z": "R-5",
+      "f": "N",
+      "source": "Lot comparison sheet · zoning assumed",
+      "created": "2026-12-03"
+    },
+    {
+      "id": "mxh63ztmw540",
+      "addr": "8209 Roseborough Rd",
+      "zip": "40228",
+      "size": "10,018 sq ft corner",
+      "w": 0,
+      "d": 0,
+      "area": 10018,
+      "ask": "$89,000",
+      "sale": "$360,000",
+      "tag": "Check",
+      "note": "Corner lot: both street faces count as front. Highest sale price; plan 1,550 to 1,700 sq ft.",
+      "z": "R-4",
+      "f": "N",
+      "source": "Lot comparison sheet · zoning assumed",
+      "created": "2026-12-03"
+    },
+    {
+      "id": "mxh63ztmx3or",
+      "addr": "1917 Riva Ridge Rd",
+      "zip": "40214",
+      "size": "1.38 ac",
+      "w": 0,
+      "d": 0,
+      "area": 60113,
+      "ask": "$39,000",
+      "sale": "$260,000",
+      "tag": "Room for any set",
+      "note": "Confirm sewer vs septic and driveway length. A possible lot split is not modeled.",
+      "z": "R-4",
+      "f": "N",
+      "source": "Lot comparison sheet · zoning assumed",
+      "created": "2026-12-03"
+    },
+    {
+      "id": "mxh63ztmmpua",
+      "addr": "525 Candlelight Ln",
+      "zip": "40214",
+      "size": "1.6 ac",
+      "w": 0,
+      "d": 0,
+      "area": 69696,
+      "ask": "$39,900",
+      "sale": "$260,000",
+      "tag": "Room for any set",
+      "note": "Confirm sewer vs septic and driveway length.",
+      "z": "R-4",
+      "f": "N",
+      "source": "Lot comparison sheet · zoning assumed",
+      "created": "2026-12-03"
+    },
+    {
+      "id": "mxh63ztmkkce",
+      "addr": "13512 N Blakely Ln",
+      "zip": "40272",
+      "size": "60 × 336 ft",
+      "w": 60,
+      "d": 336,
+      "ask": "$39,900",
+      "sale": "$260,000",
+      "tag": "Fits a double-section",
+      "note": "336 ft deep: confirm sewer and utility run length.",
+      "z": "R-4",
+      "f": "N",
+      "source": "Lot comparison sheet · zoning assumed",
+      "created": "2026-12-03"
+    },
+    {
+      "id": "mxh63ztm99kq",
+      "addr": "0 Sanders Ln",
+      "zip": "40216",
+      "size": "8,276 sq ft",
+      "w": 0,
+      "d": 0,
+      "area": 8276,
+      "ask": "$30,000",
+      "sale": "$245,000",
+      "tag": "Check",
+      "note": "Unaddressed lot. Confirm frontage width, street access and utilities before anything else.",
+      "z": "R-5",
+      "f": "N",
+      "source": "Lot comparison sheet · zoning assumed",
+      "created": "2026-12-03"
+    },
+    {
+      "id": "mxh63ztmlmb2",
+      "addr": "5312 Euclid Ave",
+      "zip": "40272",
+      "size": "0.46 ac",
+      "w": 0,
+      "d": 0,
+      "area": 20038,
+      "ask": "$45,000",
+      "sale": "$260,000",
+      "tag": "Fits either",
+      "note": "0.46 ac fits either build. Confirm sewer.",
+      "z": "R-4",
+      "f": "N",
+      "source": "Lot comparison sheet · zoning assumed",
+      "created": "2026-12-03"
+    },
+    {
+      "id": "mxh63ztmp5cc",
+      "addr": "8410 Arnoldtown Rd",
+      "zip": "40214",
+      "size": "2.04 ac",
+      "w": 0,
+      "d": 0,
+      "area": 88862,
+      "ask": "$39,000",
+      "sale": "$260,000",
+      "tag": "Room for any set",
+      "note": "Confirm sewer vs septic and driveway length.",
+      "z": "R-4",
+      "f": "N",
+      "source": "Lot comparison sheet · zoning assumed",
+      "created": "2026-12-03"
+    },
+    {
+      "id": "mxh63ztmq13z",
+      "addr": "6313 Utica Rd",
+      "zip": "40214",
+      "size": "9,583 sq ft irregular",
+      "w": 0,
+      "d": 0,
+      "area": 9583,
+      "ask": "$59,900",
+      "sale": "$275,000",
+      "tag": "R-4 · no mapped flood",
+      "note": "Woods of Iroquois Heights, no HOA. Seller paid $52,500 (2/2025). Check a 28 × 48 footprint against setbacks; sewer not stated.",
+      "z": "R-4",
+      "f": "N",
+      "source": "Lot Deal Packages doc · zoning and flood from LOJIC/FEMA",
+      "created": "2026-12-03"
+    },
+    {
+      "id": "mxh63ztm7s70",
+      "addr": "4128 Wilshire Ave",
+      "zip": "40216",
+      "size": "75 × 115 ft",
+      "w": 75,
+      "d": 115,
+      "ask": "no price yet",
+      "sale": "not scored",
+      "tag": "Fits either",
+      "note": "75 ft wide fits either. No asking or sale price yet.",
+      "z": "R-5",
+      "f": "N",
+      "source": "Lot comparison sheet · zoning assumed",
+      "created": "2026-12-03"
+    },
+    {
+      "id": "mxh63ztm7ml9",
+      "addr": "6943 Bardstown Rd",
+      "zip": "40291",
+      "size": "0.51 ac, two parcels with 6924 Holly Lake Ln",
+      "w": 0,
+      "d": 0,
+      "area": 22216,
+      "ask": "$125,000",
+      "sale": "$245,000 per unit",
+      "tag": "6 townhomes · 3 approved",
+      "note": "Listed together, MLS #1732585. Zoning R-6 is the listing claim; LOJIC not yet checked. Front 3 units approved by Metro.",
+      "z": "R-6",
+      "f": "N",
+      "source": "Lot Deal Packages doc · zoning reported by listing",
+      "created": "2026-12-03"
+    }
+  ],
+  "homes": [],
+  "chat": [
+    {
+      "who": "bot",
+      "text": "Lot assistant ready. Tell me a lot (\"60 x 150, R-5, traditional neighborhood\"), pick a saved lot, or type an address and press Pull from LOJIC. I answer from the lot and plan you have loaded and from your saved lot references."
+    },
+    {
+      "who": "bot",
+      "text": "Loaded 6807 Sylvania 4 Rd (40258, 60 × 270 ft). Lot 60 × 270 ft with R-1 setbacks preset (front 15, sides 15 and 30 (total 45), rear 25). Zoning R-1 is sourced. LOJIC: 6807 SYLVANIA NO 4 RD, parcel 114100520271, R-1, Neighborhood form district. Lot is well under the R-1 minimum (40,000 sq ft, 150 ft wide), so it builds only as a nonconforming lot of record: confirm with Planning & Design. R-1 side yards leave about 30 ft of buildable width. Confirm sewer at the street."
+    },
+    {
+      "who": "bot",
+      "text": "6807 SYLVANIA NO 4 RD, 40258. Parcel 114100520271. Zoning R-1 (DIXIE zone), Neighborhood form district. Parcel area 16,907 sq ft (0.39 ac), about 61.15 × 284.26 ft as a bounding rectangle (estimate; irregular lots are smaller inside). Overlay: none. Historic/preservation: none. Urban renewal: none. Flood: Not checked (FEMA service unreachable from this page). Open the FEMA map link.. Metro Council district 12, PLEASURE RIDGE PARK fire district. Press Apply parcel to lot to draw it as 61.15 × 284.26 ft with R-1 setbacks."
+    },
+    {
+      "who": "bot",
+      "text": "Lot drawn as 61.15 × 284.26 ft (bounding rectangle of parcel 114100520271) with front 15, sides 15 and 30 (total 45), rear 25 ft. Buildable rectangle 16.15 × 244.26 ft."
+    },
+    {
+      "who": "bot",
+      "text": "Lot shape set: 4 corners, 16,909 sq ft, 61.1 ft wide × 284.3 ft deep overall. Buildable area 3,767 sq ft; largest clear rectangle 15.5 × 236 ft. The current house does not fit inside the setbacks. Drawn from the real parcel outline, front at the end nearest the LOJIC address point; use Flip front in Lot & site if the street is at the other end."
+    },
+    {
+      "who": "bot",
+      "text": "Rendered 680677VR from its published floor plan: 28′ × 47′ conditioned footprint, 1,272 sf heated across 1 floor. Split bedrooms: bed 1 + bath 1 right rear, beds 2-3 + bath 2 left, family room across the front with the kitchen on the right. Rear 11 x 4 notch holds a 4 x 4 porch. Rooms: Bath 2 10.5x5 (53 sf); Bedroom 1 11x14 (154 sf); Bedroom 3 13x12 (156 sf); Closet 7x2.5 (18 sf); Closet 6x2.5 (15 sf); Bath 1 11x5.5 (61 sf); Bedroom 2 13x12 (156 sf); Laundry 6x8 (48 sf); Closet 5x8 (40 sf); Family room 17x15.5 (264 sf); Kitchen 11x12.5 (162 sf); Pantry 3x3 (9 sf). Drag a wall with the Select tool, or say \"add a closet to bedroom 2\", \"make the kitchen 2 ft wider\", \"mirror it\". This footprint does not fit anywhere inside the setbacks of this lot shape. Try Rotate house, a narrower plan, or a smaller footprint."
+    }
+  ],
+  "lotMeta": {
+    "address": "6807 SYLVANIA NO 4 RD",
+    "zip": "40258",
+    "zoning": "R-1",
+    "form": "N",
+    "source": "LOJIC Open Data (address point)",
+    "area": 16906.72,
+    "lotId": "mxh63ztmmi8q",
+    "ask": "$35,000",
+    "sale": "$235,000",
+    "fetched": "2026-12-10",
+    "flags": [],
+    "parcel": "114100520271",
+    "zoneName": "DIXIE",
+    "overlay": "",
+    "historic": "",
+    "urbanRenewal": "",
+    "neighborhood": "",
+    "municipality": "LOUISVILLE",
+    "council": 12,
+    "fire": "PLEASURE RIDGE PARK",
+    "lat": 38.15388719,
+    "lon": -85.8752041,
+    "addrPt": [
+      1173107.25,
+      242243.125
+    ],
+    "perimeter": 678.08,
+    "pin": null,
+    "estW": 61.15,
+    "estD": 284.26,
+    "rings": 1,
+    "poly": [
+      [
+        60.6,
+        6.7
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        278.2
+      ],
+      [
+        61.1,
+        284.3
+      ]
+    ],
+    "flood": "Not checked (FEMA service unreachable from this page). Open the FEMA map link.",
+    "home": "680677VR · Traditional 3 Bedroom Ranch House Plan with Inviting Front Porch"
+  },
+  "lot": {
+    "w": 61.1,
+    "d": 284.3,
+    "front": 15,
+    "rear": 25,
+    "left": 15,
+    "right": 30,
+    "x": 16.55,
+    "y": 19.93,
+    "poly": [
+      [
+        60.6,
+        6.7
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        278.2
+      ],
+      [
+        61.1,
+        284.3
+      ]
+    ]
+  },
+  "layout": {
+    "id": "680677VR",
+    "W": 28,
+    "D": 47,
+    "floor": 0,
+    "rot": 0,
+    "flipX": false,
+    "floors": [
+      {
+        "name": "Main floor",
+        "rooms": [
+          {
+            "n": "Bath 2",
+            "kind": "room",
+            "unit": "",
+            "rects": [
+              [
+                0,
+                0,
+                10.5,
+                5
+              ]
+            ]
+          },
+          {
+            "n": "Hall",
+            "kind": "hall",
+            "unit": "",
+            "rects": [
+              [
+                10.5,
+                0,
+                6.5,
+                5
+              ]
+            ]
+          },
+          {
+            "n": "Rear porch",
+            "kind": "porch",
+            "unit": "",
+            "rects": [
+              [
+                17,
+                0,
+                4,
+                4
+              ]
+            ]
+          },
+          {
+            "n": "Bedroom 1",
+            "kind": "room",
+            "unit": "",
+            "rects": [
+              [
+                17,
+                4,
+                11,
+                14
+              ]
+            ]
+          },
+          {
+            "n": "Bedroom 3",
+            "kind": "room",
+            "unit": "",
+            "rects": [
+              [
+                0,
+                5,
+                13,
+                12
+              ]
+            ]
+          },
+          {
+            "n": "Hall",
+            "kind": "hall",
+            "unit": "",
+            "rects": [
+              [
+                13,
+                5,
+                4,
+                26.5
+              ]
+            ]
+          },
+          {
+            "n": "Closet",
+            "kind": "room",
+            "unit": "",
+            "rects": [
+              [
+                0,
+                17,
+                7,
+                2.5
+              ]
+            ]
+          },
+          {
+            "n": "Closet",
+            "kind": "room",
+            "unit": "",
+            "rects": [
+              [
+                7,
+                17,
+                6,
+                2.5
+              ]
+            ]
+          },
+          {
+            "n": "Bath 1",
+            "kind": "room",
+            "unit": "",
+            "rects": [
+              [
+                17,
+                18,
+                11,
+                5.5
+              ]
+            ]
+          },
+          {
+            "n": "Bedroom 2",
+            "kind": "room",
+            "unit": "",
+            "rects": [
+              [
+                0,
+                19.5,
+                13,
+                12
+              ]
+            ]
+          },
+          {
+            "n": "Laundry",
+            "kind": "room",
+            "unit": "",
+            "rects": [
+              [
+                17,
+                23.5,
+                6,
+                8
+              ]
+            ]
+          },
+          {
+            "n": "Closet",
+            "kind": "room",
+            "unit": "",
+            "rects": [
+              [
+                23,
+                23.5,
+                5,
+                8
+              ]
+            ]
+          },
+          {
+            "n": "Family room",
+            "kind": "room",
+            "unit": "",
+            "rects": [
+              [
+                0,
+                31.5,
+                17,
+                15.5
+              ]
+            ]
+          },
+          {
+            "n": "Kitchen",
+            "kind": "room",
+            "unit": "",
+            "rects": [
+              [
+                17,
+                31.5,
+                11,
+                12.5
+              ],
+              [
+                17,
+                44,
+                8,
+                3
+              ]
+            ]
+          },
+          {
+            "n": "Pantry",
+            "kind": "room",
+            "unit": "",
+            "rects": [
+              [
+                25,
+                44,
+                3,
+                3
+              ]
+            ]
+          },
+          {
+            "n": "Front porch",
+            "kind": "porch",
+            "unit": "",
+            "rects": [
+              [
+                6,
+                47,
+                15,
+                6
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "units": 1,
+    "stories": 1,
+    "src": "digitized from published first-floor drawing, ±1 ft",
+    "notes": "Split bedrooms: bed 1 + bath 1 right rear, beds 2-3 + bath 2 left, family room across the front with the kitchen on the right. Rear 11 x 4 notch holds a 4 x 4 porch."
+  }
+}

@@ -25,9 +25,9 @@ with sync_playwright() as pw:
     # load a saved lot with dimensions
     p.click('#lsLots .lotcard:has-text("6807 Sylvania") .pick')
     assert p.input_value('#lot_w') == '60' and p.input_value('#lot_d') == '270'
-    assert p.input_value('#lot_left') == '5' and p.input_value('#lot_front') == '15' and p.input_value('#lot_rear') == '25'
+    assert p.input_value('#lot_left') == '15' and p.input_value('#lot_right') == '30' and p.input_value('#lot_front') == '15' and p.input_value('#lot_rear') == '25', 'R-1: 15 min each side, 45 total'
     assert 'Loaded 6807 Sylvania' in p.locator('#lsChat .msg.bot').last.inner_text()
-    assert p.locator('#lsHomes .fit:text-is("Fits")').count() >= 20
+    assert p.locator('#lsHomes .fit:text-is("Fits")').count() == 2, 'only the 15-ft-wide plans fit 61 ft of R-1 frontage'
     # only plans that fit filter
     fits = p.locator('#lsHomes .fit:text-is("Fits")').count()
     p.click('#lsFitOnly'); assert p.locator('#lsHomes .homecard').count() == fits and 'only plans that fit' in p.locator('#lsHomeCount').inner_text()
@@ -37,9 +37,9 @@ with sync_playwright() as pw:
     p.click('#lsHomes .homecard button[data-act=place]')
     assert p.input_value('#width') == '28' and p.input_value('#depth') == '47'
     assert not p.locator('#site').is_hidden(), 'Add to lot opens Lot & site'
-    assert 'fits' in p.locator('#fit').inner_text().lower()
+    assert 'crosses' in p.locator('#fit').inner_text().lower(), 'a 28-ft house does not fit R-1 side yards on a 60-ft lot'
     p.click('[data-page=lot]')
-    assert 'front setback' in p.locator('#lsChat .msg.bot').last.inner_text()
+    assert 'does not fit' in p.locator('#lsChat .msg.bot').last.inner_text()
     # chat sets lot, zoning and form
     p.fill('#lsInput', 'Lot is 40 x 120, zoned R-5, traditional neighborhood. Sewer at the street.'); p.click('#lsSend')
     last = p.locator('#lsChat .msg.bot').last.inner_text()
