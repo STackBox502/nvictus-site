@@ -120,9 +120,9 @@ function roomReport(){try{const g=geometry(s);return g.cells.map(c=>c.name+' '+r
 function renderHome(h,place){
  if(typeof getLayoutRaw==='function'&&getLayoutRaw(h.id)){renderLayoutHome(h,place);return}
  const w=ft2(h.w),d=ft2(h.d),rooms=programFor(h),name=h.id+' · '+h.name;
- const next={...s,w,d,rooms,title:(h.id+' '+h.name).slice(0,80),brief:h.name+' — '+rooms.length+' ground-floor rooms derived from '+(h.beds||'?')+' beds, '+(h.sq||'?')+' sq ft, '+(h.units>1?h.units+' units':'single family')+'.'};
+ const next={...s,w,d,rooms,title:s.title,brief:h.name+' — '+rooms.length+' ground-floor rooms derived from '+(h.beds||'?')+' beds, '+(h.sq||'?')+' sq ft, '+(h.units>1?h.units+' units':'single family')+'.'};
  if(!applyPlan(next,name))return;
- s.lotMeta.home=name;let msg='Rendered '+h.id+' as a '+w+' × '+d+' ft ground floor with '+rooms.length+' rooms: '+rooms.map(r=>r[0]).join(', ')+'. '+(parseInt(h.stories)>1?'Upper-floor bedrooms are not drawn (single-story engine); only one bedroom is placed downstairs. ':'')+'Room sizes: '+roomReport()+'. Say "bigger by 150 sq ft", "add a closet" or "remove the dining" to change it.';
+ s.lotMeta.home=name;if(typeof pjProject==='function')pjProject().plan=h.id;let msg='Rendered '+h.id+' as a '+w+' × '+d+' ft ground floor with '+rooms.length+' rooms: '+rooms.map(r=>r[0]).join(', ')+'. '+(parseInt(h.stories)>1?'Upper-floor bedrooms are not drawn (single-story engine); only one bedroom is placed downstairs. ':'')+'Room sizes: '+roomReport()+'. Say "bigger by 150 sq ft", "add a closet" or "remove the dining" to change it.';
  if(place&&s.lot){const l=s.lot,f=fitOf(w,d);l.x=Math.max(0,ft2(l.left+(l.w-l.left-l.right-w)/2));l.y=l.front;saveLotInputs();changed();msg+=' Placed at the front setback, centered between side yards: '+(f==='fits'?'it fits as published.':f==='turn'?'it fits only after a quarter turn; use Rotate house.':'it exceeds the buildable rectangle; try a narrower plan.');document.querySelector('[data-page=site]').click()}
  else{if(place)msg+=' Enter a lot or pick a saved lot and I will place it.';document.querySelector('[data-page=drawing]').click()}say('bot',msg);
 }

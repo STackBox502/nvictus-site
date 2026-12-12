@@ -206,7 +206,7 @@ async function pjBuild(){
 function renderProjectList(){
  const t=($('pjSearch').value||'').trim().toLowerCase();
  const list=projects.filter(p=>!t||[p.name,p.addr,p.plan].join(' ').toLowerCase().includes(t));
- $('pjList').innerHTML=list.map(p=>'<button type="button" class="pjitem'+(p.id===activeId?' on':'')+'" data-id="'+escapeHTML(p.id)+'"><b>'+escapeHTML(p.name)+'</b><span>'+escapeHTML([p.addr&&p.addr!==p.name?p.addr:'',p.plan].filter(Boolean).join(' · ')||'No lot or plan yet')+'</span><span class="minor">Saved '+new Date(p.updated).toLocaleString('en-US',{month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'})+'</span></button>').join('')||'<p class="minor">No projects match.</p>';
+ $('pjList').innerHTML=list.map(p=>'<div class="pjrow"><button type="button" class="pjitem'+(p.id===activeId?' on':'')+'" data-id="'+escapeHTML(p.id)+'"><b>'+escapeHTML(p.name)+'</b><span>'+escapeHTML([p.addr&&p.addr!==p.name?p.addr:'',p.plan].filter(Boolean).join(' · ')||'No lot or plan yet')+'</span><span class="minor">Saved '+new Date(p.updated).toLocaleString('en-US',{month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'})+'</span></button><button type="button" class="pjdel" data-del="'+escapeHTML(p.id)+'" aria-label="Delete '+escapeHTML(p.name)+'" title="Delete project"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v6M14 11v6"/></svg></button></div>').join('')||'<p class="minor">No projects match.</p>';
 }
 function renderProjects(){
  const P=pjProject(),m=s.lotMeta||{};renderProjectList();pjStoreNote();
@@ -225,7 +225,7 @@ const pjFields={pjName:v=>{s.title=v||'Untitled project';pjProject().name=s.titl
 for(const [id,fn] of Object.entries(pjFields))$(id).addEventListener('input',e=>{fn(e.target.value.trim?e.target.value:e.target.value);persist()});
 $('pjZoning').innerHTML='<option value="">— unknown —</option>'+ZONES.map(z=>'<option>'+escapeHTML(z)+'</option>').join('');
 $('pjLot').onchange=e=>{const l=s.lots.find(x=>x.id===e.target.value);if(l)pjUseLot(l);else{pjProject().lotId='';persist()}};
-$('pjList').onclick=e=>{const b=e.target.closest('.pjitem');if(b)pjOpen(b.dataset.id)};
+$('pjList').onclick=e=>{const d=e.target.closest('.pjdel');if(d){pjDelete(d.dataset.del);return}const b=e.target.closest('.pjitem');if(b)pjOpen(b.dataset.id)};
 $('pjSearch').oninput=renderProjectList;
 $('pjNew').onclick=pjNew;$('pjDup').onclick=pjDuplicate;$('pjRestart').onclick=pjRestartPlan;$('pjClear').onclick=pjClear;$('pjDelete').onclick=()=>pjDelete();
 $('pjFill').onclick=pjFill;$('pjBuild').onclick=pjBuild;

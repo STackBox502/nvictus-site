@@ -29,6 +29,6 @@ with sync_playwright() as pw:
     names = p.evaluate('s.rooms.map(r=>r[0])'); assert 'Mudroom' not in names and len(names) == n + 1
     assert p.locator('.roomrow').count() == n + 1, 'room editor stays in sync'
     p.fill('#drawAsk', 'what would you change?'); p.click('#drawAskBtn'); assert 'Suggestions' in last() or 'Nothing obvious' in last()
-    p.reload(); assert p.evaluate('s.w') == 30 and 'Clayton' in p.locator('#heading').inner_text()
+    p.reload(); assert p.evaluate('s.w') == 30 and 'Clayton' in p.evaluate('s.lotMeta.home||""')
     assert not errors, errors
     print('PASS generator render: custom home program, metrics, resize by sq ft / target / width, add/remove rooms, suggestions, persistence')

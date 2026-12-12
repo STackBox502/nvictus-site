@@ -90,6 +90,7 @@ body.pmlock{overflow:hidden}
 .cinewrap iframe{width:100%;height:min(72vh,700px);border:0;border-radius:10px;background:#111}
 textarea#upText{width:100%}
 @media (max-width:760px){.figrow b{font-size:16px}.dealrank .nums{gap:7px}}
+.pjrow{display:flex;gap:6px;align-items:stretch}.pjrow .pjitem{flex:1;min-width:0}.pjdel{padding:0 10px;font-size:13px;color:#7a3a28;align-self:stretch;display:flex;align-items:center}.pjdel svg{width:15px;height:15px;min-height:0;max-height:none}.pjdel:hover{background:#f3ded7}
 </style>
 <header><strong><i>▧</i>Planmill</strong><a id="offline" href="index.html" download="Planmill.html">Download offline app ↓</a></header>
 <main><div class="top"><div><div class="minor">PROJECT WORKSPACE</div><h1 id="heading"></h1></div><div class="inline actions"><button class="primary" id="global3">Open 3D</button><button id="save">Save project</button><label class="file" style="margin:0">Open project<input type="file" id="open" accept=".json"></label><button id="cad">Export DXF</button><button id="pjRefs">Saved references</button><button id="printTop">Print drawing set</button><button id="lsInstall" hidden>Install as app</button><span class="minor" id="lsSaved" role="status"></span></div></div>
@@ -810,9 +811,9 @@ function roomReport(){try{const g=geometry(s);return g.cells.map(c=>c.name+' '+r
 function renderHome(h,place){
  if(typeof getLayoutRaw==='function'&&getLayoutRaw(h.id)){renderLayoutHome(h,place);return}
  const w=ft2(h.w),d=ft2(h.d),rooms=programFor(h),name=h.id+' · '+h.name;
- const next={...s,w,d,rooms,title:(h.id+' '+h.name).slice(0,80),brief:h.name+' — '+rooms.length+' ground-floor rooms derived from '+(h.beds||'?')+' beds, '+(h.sq||'?')+' sq ft, '+(h.units>1?h.units+' units':'single family')+'.'};
+ const next={...s,w,d,rooms,title:s.title,brief:h.name+' — '+rooms.length+' ground-floor rooms derived from '+(h.beds||'?')+' beds, '+(h.sq||'?')+' sq ft, '+(h.units>1?h.units+' units':'single family')+'.'};
  if(!applyPlan(next,name))return;
- s.lotMeta.home=name;let msg='Rendered '+h.id+' as a '+w+' × '+d+' ft ground floor with '+rooms.length+' rooms: '+rooms.map(r=>r[0]).join(', ')+'. '+(parseInt(h.stories)>1?'Upper-floor bedrooms are not drawn (single-story engine); only one bedroom is placed downstairs. ':'')+'Room sizes: '+roomReport()+'. Say "bigger by 150 sq ft", "add a closet" or "remove the dining" to change it.';
+ s.lotMeta.home=name;if(typeof pjProject==='function')pjProject().plan=h.id;let msg='Rendered '+h.id+' as a '+w+' × '+d+' ft ground floor with '+rooms.length+' rooms: '+rooms.map(r=>r[0]).join(', ')+'. '+(parseInt(h.stories)>1?'Upper-floor bedrooms are not drawn (single-story engine); only one bedroom is placed downstairs. ':'')+'Room sizes: '+roomReport()+'. Say "bigger by 150 sq ft", "add a closet" or "remove the dining" to change it.';
  if(place&&s.lot){const l=s.lot,f=fitOf(w,d);l.x=Math.max(0,ft2(l.left+(l.w-l.left-l.right-w)/2));l.y=l.front;saveLotInputs();changed();msg+=' Placed at the front setback, centered between side yards: '+(f==='fits'?'it fits as published.':f==='turn'?'it fits only after a quarter turn; use Rotate house.':'it exceeds the buildable rectangle; try a narrower plan.');document.querySelector('[data-page=site]').click()}
  else{if(place)msg+=' Enter a lot or pick a saved lot and I will place it.';document.querySelector('[data-page=drawing]').click()}say('bot',msg);
 }
@@ -1353,9 +1354,9 @@ function exitLayout(){if(!s.layout)return 'The simple generator is already activ
 // ---------- loading a saved home ----------
 function renderLayoutHome(h,place){
  const raw=getLayoutRaw(h.id);const L=expandLayout(raw),name=h.id+' · '+h.name;
- const next={...s,w:L.W,d:L.D,layout:L,rooms:summaryRooms(L),title:(h.id+' '+h.name).slice(0,80),scheme:'across',brief:h.name+' — layout '+(raw.expanded?'saved from an edited plan':'digitized from the published floor plan (±1 ft)')+'.'};
+ const next={...s,w:L.W,d:L.D,layout:L,rooms:summaryRooms(L),title:s.title,scheme:'across',brief:h.name+' — layout '+(raw.expanded?'saved from an edited plan':'digitized from the published floor plan (±1 ft)')+'.'};
  if(!valid(next)){say('bot','Could not load the layout for '+h.id+'.');return}
- s=next;firstPoint=null;s.lotMeta.home=name;controls();
+ s=next;firstPoint=null;s.lotMeta.home=name;if(typeof pjProject==='function')pjProject().plan=h.id;controls();
  const A=layoutAreas(L),tot=A.reduce((a,f)=>a+f.cond,0);
  let msg='Rendered '+h.id+' from its '+(raw.expanded?'saved':'published')+' floor plan: '+dim(L.W)+' × '+dim(L.D)+' conditioned footprint, '+fmt(tot)+' sf heated across '+L.floors.length+' floor'+(L.floors.length>1?'s ('+L.floors.map(f=>f.name).join(', ')+')':'')+'. '+(raw.notes||'')+' Rooms: '+roomReport()+'. Drag a wall with the Select tool, or say "add a closet to bedroom 2", "make the kitchen 2 ft wider", "mirror it".';
  if(place&&s.lot){msg+=' '+placeBest();document.querySelector('[data-page=site]').click()}else{if(place)msg+=' Enter a lot or pick a saved lot and I will place it.';changed();document.querySelector('[data-page=drawing]').click()}
@@ -1693,7 +1694,7 @@ async function pjBuild(){
 function renderProjectList(){
  const t=($('pjSearch').value||'').trim().toLowerCase();
  const list=projects.filter(p=>!t||[p.name,p.addr,p.plan].join(' ').toLowerCase().includes(t));
- $('pjList').innerHTML=list.map(p=>'<button type="button" class="pjitem'+(p.id===activeId?' on':'')+'" data-id="'+escapeHTML(p.id)+'"><b>'+escapeHTML(p.name)+'</b><span>'+escapeHTML([p.addr&&p.addr!==p.name?p.addr:'',p.plan].filter(Boolean).join(' · ')||'No lot or plan yet')+'</span><span class="minor">Saved '+new Date(p.updated).toLocaleString('en-US',{month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'})+'</span></button>').join('')||'<p class="minor">No projects match.</p>';
+ $('pjList').innerHTML=list.map(p=>'<div class="pjrow"><button type="button" class="pjitem'+(p.id===activeId?' on':'')+'" data-id="'+escapeHTML(p.id)+'"><b>'+escapeHTML(p.name)+'</b><span>'+escapeHTML([p.addr&&p.addr!==p.name?p.addr:'',p.plan].filter(Boolean).join(' · ')||'No lot or plan yet')+'</span><span class="minor">Saved '+new Date(p.updated).toLocaleString('en-US',{month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'})+'</span></button><button type="button" class="pjdel" data-del="'+escapeHTML(p.id)+'" aria-label="Delete '+escapeHTML(p.name)+'" title="Delete project"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v6M14 11v6"/></svg></button></div>').join('')||'<p class="minor">No projects match.</p>';
 }
 function renderProjects(){
  const P=pjProject(),m=s.lotMeta||{};renderProjectList();pjStoreNote();
@@ -1712,7 +1713,7 @@ const pjFields={pjName:v=>{s.title=v||'Untitled project';pjProject().name=s.titl
 for(const [id,fn] of Object.entries(pjFields))$(id).addEventListener('input',e=>{fn(e.target.value.trim?e.target.value:e.target.value);persist()});
 $('pjZoning').innerHTML='<option value="">— unknown —</option>'+ZONES.map(z=>'<option>'+escapeHTML(z)+'</option>').join('');
 $('pjLot').onchange=e=>{const l=s.lots.find(x=>x.id===e.target.value);if(l)pjUseLot(l);else{pjProject().lotId='';persist()}};
-$('pjList').onclick=e=>{const b=e.target.closest('.pjitem');if(b)pjOpen(b.dataset.id)};
+$('pjList').onclick=e=>{const d=e.target.closest('.pjdel');if(d){pjDelete(d.dataset.del);return}const b=e.target.closest('.pjitem');if(b)pjOpen(b.dataset.id)};
 $('pjSearch').oninput=renderProjectList;
 $('pjNew').onclick=pjNew;$('pjDup').onclick=pjDuplicate;$('pjRestart').onclick=pjRestartPlan;$('pjClear').onclick=pjClear;$('pjDelete').onclick=()=>pjDelete();
 $('pjFill').onclick=pjFill;$('pjBuild').onclick=pjBuild;

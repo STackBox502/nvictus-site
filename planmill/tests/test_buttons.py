@@ -24,7 +24,7 @@ with sync_playwright() as pw:
             btn = p.locator(f'#{tab} button').nth(i)
             if btn.count() == 0 or not btn.is_visible() or not btn.is_enabled(): continue
             bid = btn.get_attribute('id') or ''
-            if bid in skip or btn.get_attribute('data-act') in ('del', 'delhome'): continue
+            if bid in skip or btn.get_attribute('data-act') in ('del', 'delhome') or btn.get_attribute('data-del') or btn.get_attribute('data-undo'): continue
             label = (btn.inner_text() or bid)[:40]
             before = len(errors)
             try:

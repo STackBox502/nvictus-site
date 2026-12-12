@@ -229,9 +229,9 @@ function exitLayout(){if(!s.layout)return 'The simple generator is already activ
 // ---------- loading a saved home ----------
 function renderLayoutHome(h,place){
  const raw=getLayoutRaw(h.id);const L=expandLayout(raw),name=h.id+' · '+h.name;
- const next={...s,w:L.W,d:L.D,layout:L,rooms:summaryRooms(L),title:(h.id+' '+h.name).slice(0,80),scheme:'across',brief:h.name+' — layout '+(raw.expanded?'saved from an edited plan':'digitized from the published floor plan (±1 ft)')+'.'};
+ const next={...s,w:L.W,d:L.D,layout:L,rooms:summaryRooms(L),title:s.title,scheme:'across',brief:h.name+' — layout '+(raw.expanded?'saved from an edited plan':'digitized from the published floor plan (±1 ft)')+'.'};
  if(!valid(next)){say('bot','Could not load the layout for '+h.id+'.');return}
- s=next;firstPoint=null;s.lotMeta.home=name;controls();
+ s=next;firstPoint=null;s.lotMeta.home=name;if(typeof pjProject==='function')pjProject().plan=h.id;controls();
  const A=layoutAreas(L),tot=A.reduce((a,f)=>a+f.cond,0);
  let msg='Rendered '+h.id+' from its '+(raw.expanded?'saved':'published')+' floor plan: '+dim(L.W)+' × '+dim(L.D)+' conditioned footprint, '+fmt(tot)+' sf heated across '+L.floors.length+' floor'+(L.floors.length>1?'s ('+L.floors.map(f=>f.name).join(', ')+')':'')+'. '+(raw.notes||'')+' Rooms: '+roomReport()+'. Drag a wall with the Select tool, or say "add a closet to bedroom 2", "make the kitchen 2 ft wider", "mirror it".';
  if(place&&s.lot){msg+=' '+placeBest();document.querySelector('[data-page=site]').click()}else{if(place)msg+=' Enter a lot or pick a saved lot and I will place it.';changed();document.querySelector('[data-page=drawing]').click()}

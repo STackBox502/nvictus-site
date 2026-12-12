@@ -89,3 +89,4 @@ body.pmlock{overflow:hidden}
 .cinewrap iframe{width:100%;height:min(72vh,700px);border:0;border-radius:10px;background:#111}
 textarea#upText{width:100%}
 @media (max-width:760px){.figrow b{font-size:16px}.dealrank .nums{gap:7px}}
+.pjrow{display:flex;gap:6px;align-items:stretch}.pjrow .pjitem{flex:1;min-width:0}.pjdel{padding:0 10px;font-size:13px;color:#7a3a28;align-self:stretch;display:flex;align-items:center}.pjdel svg{width:15px;height:15px;min-height:0;max-height:none}.pjdel:hover{background:#f3ded7}
