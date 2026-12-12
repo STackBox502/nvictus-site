@@ -11,7 +11,7 @@ function segDist(x,y,a,b){const dx=b[0]-a[0],dy=b[1]-a[1],L=dx*dx+dy*dy;let t=L?
 function lotEdges(l){const p=lotPoly(l),ccw=polyArea(p)>0;return p.map((a,i)=>{const b=p[(i+1)%p.length],dx=b[0]-a[0],dy=b[1]-a[1],n=Math.hypot(dx,dy)||1;let nx=(ccw?dy:-dy)/n,ny=(ccw?-dx:dx)/n;const side=ny< -.6?'front':ny>.6?'rear':nx<0?'left':'right';return {a,b,side,sb:l[side]||0,len:n}})}
 function lotMask(l){
  const key=JSON.stringify([l.w,l.d,l.front,l.rear,l.left,l.right,l.poly||0]);if(maskCache?.key===key)return maskCache;
- const p=lotPoly(l),E=lotEdges(l),r=MASK_RES,nx=Math.max(1,Math.ceil(l.w/r)),ny=Math.max(1,Math.ceil(l.d/r)),m=new Uint8Array(nx*ny);
+ const p=lotPoly(l),E=lotEdges(l),r=Math.max(MASK_RES,Math.sqrt(l.w*l.d/2000000)),nx=Math.max(1,Math.ceil(l.w/r)),ny=Math.max(1,Math.ceil(l.d/r)),m=new Uint8Array(nx*ny);
  for(let j=0;j<ny;j++){const y=(j+.5)*r;for(let i=0;i<nx;i++){const x=(i+.5)*r;if(!inPoly(x,y,p))continue;let ok=1;for(const e of E)if(segDist(x,y,e.a,e.b)<e.sb-1e-6){ok=0;break}m[j*nx+i]=ok}}
  // Summed-area table of blocked cells for O(1) rectangle checks.
  const S=new Int32Array((nx+1)*(ny+1));for(let j=0;j<ny;j++){let row=0;for(let i=0;i<nx;i++){row+=m[j*nx+i]?0:1;S[(j+1)*(nx+1)+i+1]=S[j*(nx+1)+i+1]+row}}
@@ -27,17 +27,29 @@ function rectFree(M,x,y,w,h){const r=M.r,i0=Math.ceil(x/r-.5-1e-6),i1=Math.floor
  if(i0<0||j0<0||i1>=M.nx||j1>=M.ny)return false;if(i1<i0||j1<j0)return true;const W=M.nx+1;return M.S[(j1+1)*W+i1+1]-M.S[j0*W+i1+1]-M.S[(j1+1)*W+i0]+M.S[j0*W+i0]===0}
 function maskFits(M,w,d){return M.rects.some(([W,D])=>W>=w-1e-6&&D>=d-1e-6)}
 // House pieces in lot coordinates relative to the house origin (l.x, l.y). The plan's front is its bottom edge.
-function housePieces(){if(!s.layout)return {cond:[[0,0,s.w,s.d]],porch:[]};let cells;try{cells=geometry(s).cells}catch{return {cond:[[0,0,s.w,s.d]],porch:[]}}
- const flip=y=>s.d-y;const cond=[],porch=[];for(const c of cells){const q=[c.x,flip(c.y+c.h),c.w,c.h];(c.porch?porch:cond).push(q)}
- return {cond:cond.length?cond:[[0,0,s.w,s.d]],porch}}
+function housePieces(){return piecesFor(s)}
+function piecesFor(v){
+ if(!v.layout)return {cond:[[0,0,v.w,v.d]],porch:[]};
+ const cells=geometry({...v,layout:{...v.layout,floor:0}}).cells,cond=[],porch=[];
+ for(const c of cells)(c.porch?porch:cond).push([c.x,v.d-c.y-c.h,c.w,c.h]);
+ return {cond:cond.length?cond:[[0,0,v.w,v.d]],porch}
+}
+// Test the union of both possible porch locations without editing the measured
+// floor layout, exported CAD coordinates, or takeoff runs.
+function clearancePorches(v,porch){
+ if(!ranchPlan(v,true))return porch;
+ const [x,z,w,h]=layoutXf(v).rect([6,47,15.5,6]);
+ const [px,pz]=layoutXf(v).rect([6,47,15,6]);
+ return porch.map(p=>Math.abs(p[0]-px)<.01&&Math.abs(v.d-p[1]-p[3]-pz)<.01?[x,v.d-z-h,w,h]:p)
+}
 function placementOK(M,x0,y0,P){return P.cond.every(([x,y,w,h])=>rectFree(M,x0+x,y0+y,w,h))}
-function bestPlacement(){const l=s.lot;if(!l)return null;const M=lotMask(l),P=housePieces(),r=M.r;
+function bestPlacement(v=s){const l=v.lot;if(!l)return null;const M=lotMask(l),P=piecesFor(v),r=M.r;
  let minX=0,minY=0;for(const [x,y] of P.cond){minX=Math.min(minX,x);minY=Math.min(minY,y)}
  for(let y0=-minY;y0<=l.d;y0+=r){const ok=[];for(let x0=-minX;x0<=l.w;x0+=r)if(placementOK(M,x0,y0,P))ok.push(x0);if(ok.length)return [ok[Math.floor(ok.length/2)],y0]}
  return null}
 function placeBest(){const l=s.lot;if(!l)return 'No lot drawn yet.';const b=bestPlacement();if(!b)return 'This footprint does not fit anywhere inside the setbacks'+(l.poly?' of this lot shape':'')+'. Try Rotate house, a narrower plan, or a smaller footprint.';
  l.x=ft2(b[0]);l.y=ft2(b[1]);saveLotInputs();changed();return 'Placed the house as close to the front setback as it fits: '+ft2(l.x)+' ft from the left line, '+ft2(l.y)+' ft back from the front line.'+porchNote()}
-function porchNote(){const l=s.lot;if(!l)return '';const P=housePieces();if(!P.porch.length)return '';const M=lotMask(l),out=P.porch.filter(([x,y,w,h])=>!rectFree(M,l.x+x,l.y+y,w,h));return out.length?' '+out.length+' porch/deck area(s) sit inside a setback. Unenclosed porches may be allowed to encroach; confirm the LDC encroachment rule before relying on it.':''}
+function porchNote(){const l=s.lot;if(!l)return '';const P=housePieces();if(!P.porch.length)return '';const M=lotMask(l),out=clearancePorches(s,P.porch).filter(([x,y,w,h])=>!rectFree(M,l.x+x,l.y+y,w,h));return out.length?' '+out.length+' porch/deck area(s) sit inside a setback. Unenclosed porches may be allowed to encroach; confirm the LDC encroachment rule before relying on it.':''}
 function houseFits(){const l=s.lot;if(!l)return null;return placementOK(lotMask(l),l.x,l.y,housePieces())}
 // Parcel polygon from LOJIC rings (state plane feet): turned so the narrow side is the frontage, front at y = 0.
 // fp: the address point in the same coordinates. LOJIC address points sit near the street, so the end nearer to it is the front.

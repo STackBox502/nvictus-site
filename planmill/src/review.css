@@ -1,0 +1,22 @@
+.stCompare{width:100%;background:#e3eee7;color:#1f4a3b;border-color:#c5d6cb}
+.stReview{margin:7px 0 14px}.stProjection,.bidGuard{color:#76431e;background:#fff0dc;border-left:3px solid #cb834a;padding:10px 12px;font-size:13px;line-height:1.5;margin:12px 0}.stProjection summary{cursor:pointer;margin-top:5px;text-decoration:underline}
+dialog.stProof{width:min(1200px,96vw);max-height:96dvh}
+.proofBody{padding:15px 22px 22px;overflow:auto}
+.proofNav,.proofControls,.proofActions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}
+.proofPair{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:relative}
+.proofPair figure{min-width:0;margin:0;border:1px solid #deded4;background:white;overflow:hidden;border-radius:11px}
+.proofPair figcaption{padding:9px 14px;background:#eff0e9;font-size:12px;font-weight:bold}
+.proofPair figure div{aspect-ratio:2;position:relative;overflow:hidden}
+.proofPair img{position:absolute;object-fit:contain;width:100%;height:100%;max-width:none;inset:0}
+.proofPair.over{display:block;width:min(100%,86vh);margin:auto}
+.proofPair.over figure:last-child{position:absolute;inset:0;background:none}
+.proofPair.over figure:last-child figcaption{visibility:hidden}
+.proofBody label{display:block;font-size:13px;margin:10px 0}
+.proofBody label input{display:block;width:100%;margin:6px 0;cursor:text}
+.proofControls select{width:min(100%,320px)}.proofControls input{width:135px;accent-color:#234b40}
+.proofStatus{font-size:13px;color:#914718}
+@media(max-width:700px){.proofPair{grid-template-columns:1fr}.proofBody{padding:8px 12px}.pmStudio.stProof .stTop h2{font-size:21px}.proofNav button{flex:1}.proofBody button{padding:7px 8px}.proofNav{margin:2px 0 10px}.stFinishes{gap:2px}}
+
+.stSheet{grid-column:1/-1;grid-row:3}.stEnd{bottom:-14px}
+
+.savedElevation{display:block;max-width:100%;height:52vh;object-fit:contain;margin:auto}.roofHold{padding:6%;max-width:740px;margin:auto;line-height:1.55}@media print{.savedElevation{flex:1;height:0;min-height:0}}

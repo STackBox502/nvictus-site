@@ -49,6 +49,9 @@ function dealState(p){ // metrics for any project card (active uses live s)
 function moneyInput(k,label,v){return '<div><label for="dl_'+k+'">'+label+(k==='months'?'':' ($)')+'</label><input id="dl_'+k+'" inputmode="decimal" placeholder="Unknown" value="'+escapeHTML(v??'')+'"></div>'}
 function renderDeal(){
  const d=deal(),m=s.lotMeta||{},r=dealCalc(s);
+ if(!$('dlDesign')){const n=document.createElement('p');n.id='dlDesign';n.className='bidGuard';$('dlGaps').after(n)}
+ const rev=bidRevision(s);
+ $('dlDesign').textContent=bidNotice(s)+(Object.values(d.sel).some(id=>d.quotes[id]&&d.quotes[id][3]!==rev)?' Selected bid needs review. Forecast retains the selected price.':'');
  $('dlTitle').textContent=s.title+' · deal & budget';
  $('dlFigures').innerHTML=[['Total cost',musd(r.total)],['Cash invested',musd(r.cash)],['Net profit',musd(r.profit)],['Return on cost',mpct(r.roi)],['Return on cash',mpct(r.coc)]].map(([l,v])=>'<div><span>'+l+'</span><b>'+v+'</b></div>').join('');
  $('dlGaps').textContent=r.missing.length?'Check '+r.missing.join(' · '):'All inputs covered. Figures above are the full resale case.';
@@ -61,7 +64,7 @@ function renderDeal(){
   const l=r.lines[id],qs=Object.entries(d.quotes).filter(([,q])=>q[0]===id);
   return '<article class="scopecard" data-id="'+escapeHTML(id)+'"><div class="bar"><b>'+escapeHTML(d.scopes[id])+'</b><span>'+musd(l.amt)+' · '+escapeHTML(l.src)+'</span></div>'
   +'<div class="inline"><label>Scope<input data-k="name" value="'+escapeHTML(d.scopes[id])+'"></label><label>Estimate ($)<input data-k="est" inputmode="decimal" placeholder="Unknown" value="'+escapeHTML(d.est[id]??'')+'"></label><label>Final actual ($)<input data-k="act" inputmode="decimal" placeholder="Unknown" value="'+escapeHTML(d.act[id]??'')+'"></label><button data-act="delscope">Remove</button></div>'
-  +qs.map(([qid,q])=>'<div class="quote" data-q="'+escapeHTML(qid)+'"><span>'+escapeHTML(q[1])+'</span><b>'+musd(q[2])+'</b><button data-act="pick" aria-pressed="'+(d.sel[id]===qid)+'">'+(d.sel[id]===qid?'Deselect':'Select quote')+'</button><button data-act="delq" aria-label="Remove quote">✕</button></div>').join('')
+  +qs.map(([qid,q])=>'<div class="quote" data-q="'+escapeHTML(qid)+'"><span>'+escapeHTML(q[1])+(q[3]===rev?'':q[3]?' · Design changed':' · Revision unknown')+'</span><b>'+musd(q[2])+'</b><button data-act="pick" aria-pressed="'+(d.sel[id]===qid)+'">'+(d.sel[id]===qid?'Deselect':'Select quote')+'</button><button data-act="delq" aria-label="Remove quote">✕</button></div>').join('')
   +'<div class="inline bid"><label>Contractor<input data-k="co" placeholder="Oak Builders"></label><label>Quote ($)<input data-k="bid" inputmode="decimal"></label><button data-act="addq">Add quote</button></div></article>';
  }).join('')||'<p class="minor">No scopes yet. Add the work lines that make up the build or rehab.</p>';
  $('dlComplete').checked=!!d.complete;
@@ -90,7 +93,7 @@ $('dlComplete').onchange=e=>{deal().complete=e.target.checked;persist();renderDe
 $('dlScopes').addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;const card=b.closest('.scopecard');if(!card)return;const id=card.dataset.id,d=deal();
  if(b.dataset.act==='delscope'){pmConfirm('Remove scope','Remove “'+d.scopes[id]+'” and its bids from this budget?','Remove').then(ok=>{if(!ok)return;delete d.scopes[id];delete d.est[id];delete d.act[id];delete d.sel[id];for(const q in d.quotes)if(d.quotes[q][0]===id)delete d.quotes[q];persist();renderDeal()});return}
- if(b.dataset.act==='addq'){const co=card.querySelector('[data-k=co]').value.trim(),amt=mny(card.querySelector('[data-k=bid]').value);if(!co||amt==null){$('dlGaps').textContent='A quote needs a contractor name and an amount.';return}d.quotes[uid()]=[id,co,amt];persist();renderDeal();return}
+ if(b.dataset.act==='addq'){const co=card.querySelector('[data-k=co]').value.trim(),amt=mny(card.querySelector('[data-k=bid]').value);if(!co||amt==null){$('dlGaps').textContent='A quote needs a contractor name and an amount.';return}d.quotes[uid()]=[id,co,amt,bidRevision(s)];persist();renderDeal();return}
  const q=b.closest('.quote');if(!q)return;const qid=q.dataset.q;
  if(b.dataset.act==='pick'){d.sel[id]=d.sel[id]===qid?undefined:qid;if(!d.sel[id])delete d.sel[id];persist();renderDeal()}
  if(b.dataset.act==='delq'){if(d.sel[id]===qid)delete d.sel[id];delete d.quotes[qid];persist();renderDeal()}
@@ -147,9 +150,9 @@ function briefMatch(item){
  const a=normAddr(item.address),pid=item.parcel||'';
  const hits=projects.filter(p=>{let st;try{st=p.id===activeId?s:JSON.parse(p.state)}catch{return false}
   const pp=(st.lotMeta?.parcel||'').toUpperCase();
-  if(pid&&pp&&pid===pp)return true;
+  if(pid&&pp)return pid===pp;
   if(!a)return false;
-  return [st.lotMeta?.address,st.title,p.name].some(x=>{const n=normAddr(x);return n&&(n.startsWith(a)||a.startsWith(n))})});
+  return normAddr(st.lotMeta?.address||st.title||p.name)===a});
  return hits.length===1?hits[0].id:null;
 }
 function applyBrief(d){
@@ -161,6 +164,7 @@ function applyBrief(d){
   if(item.unparsed&&!Object.keys(item.values).length){ev.pending.push({line:item.line,why:'Unparsed text'});continue}
   let pid=briefMatch(item);
   if(!pid){
+   if(projects.some(p=>{const v=p.id===activeId?s:pjMeta(p);return (item.address&&normAddr(v.lotMeta?.address||v.title)===normAddr(item.address))||(item.parcel&&item.parcel===v.lotMeta?.parcel)})){ev.pending.push({line:item.line,why:'Ambiguous property or conflicting parcel'});continue}
    if(!item.address){ev.pending.push({line:item.line,why:'No address or parcel matched a project'});continue}
    const name=item.address.replace(/\b\w/g,c=>c.toUpperCase());
    const v=blankState(name);v.lotMeta={address:name,zip:'',zoning:'',form:'N',source:d.src||'Daily update',parcel:item.parcel||''};deal(v);
@@ -176,7 +180,7 @@ function applyBrief(d){
    else if(k==='quote'||k==='estimate'||k==='actual'){
     const [scope,co,amt]=v;let sid=Object.keys(D.scopes).find(i=>D.scopes[i].toLowerCase()===scope.toLowerCase());
     if(!sid){sid=uid();D.scopes[sid]=scope;D.complete=false;log(pid,nm,['scope'],null,scope,'New scope')}
-    if(k==='quote'){const dup=Object.values(D.quotes).some(q=>q[0]===sid&&q[1]===(co||'Unspecified')&&q[2]===amt);if(!dup){D.quotes[uid()]=[sid,co||'Unspecified',amt];log(pid,nm,['quote',sid],null,(co||'Unspecified')+' '+musd(amt),'Quote · '+scope)}}
+    if(k==='quote'){const dup=Object.values(D.quotes).some(q=>q[0]===sid&&q[1]===(co||'Unspecified')&&q[2]===amt);if(!dup){D.quotes[uid()]=[sid,co||'Unspecified',amt,bidRevision(st)];log(pid,nm,['quote',sid],null,(co||'Unspecified')+' '+musd(amt),'Quote · '+scope)}}
     else{const map=k==='estimate'?D.est:D.act;const old=map[sid]??null;if(old!==amt)log(pid,nm,[k,sid],old,amt,(k==='estimate'?'Estimate':'Final actual')+' · '+scope);map[sid]=amt}
    }
    else if(k==='comp'||k==='note'||k==='recommendation'){
@@ -296,16 +300,16 @@ $('flTable').onclick=async e=>{
  const p=pjCreate(name,v);p.addr=name;activeId=p.id;pjSaveLocal();s=v;lsState();pjProject();pjFlush();pjApply(s);
  document.querySelector('[data-page=projects]').click();
  $('pjFillMsg').textContent='Project started from the inventory. Pulling the parcel and zoning from LOJIC…';
- try{await lookup(name);if(s.lotMeta.estW){applyParcel();pjProject().lotW=s.lotMeta.estW;pjProject().lotD=s.lotMeta.estD;persist()}$('pjFillMsg').textContent='LOJIC record loaded: '+(s.lotMeta.zoning||'zoning unknown')+' · press Build it once you pick a plan.'}
+ try{if(!await lookup(name))return;if(s.lotMeta.estW){applyParcel();pjProject().lotW=s.lotMeta.estW;pjProject().lotD=s.lotMeta.estD;persist()}$('pjFillMsg').textContent='LOJIC record loaded: '+(s.lotMeta.zoning||'zoning unknown')+' · press Build it once you pick a plan.'}
  catch{$('pjFillMsg').textContent='Created the project; the LOJIC address lookup did not answer. Press Pull lot from LOJIC to retry.'}
  renderProjects();
 };
 
 /* ---------- Cottage Duplex study (2303 W Chestnut) ---------- */
-function studyFor(){const a=(s.lotMeta?.address||'')+' '+(s.title||'');return /2303\s*w\.?(est)?\s*chestnut/i.test(a)?{name:'Cottage Duplex',plan:'52401WM',img:'cottage/assets/duplex-1-street.jpg',page:'cottage/index.html',sub:'Two homes · 992 heated sq ft · 32′ × 33′ envelope · your saved site study'}:null}
+function studyFor(){return String(s.lotMeta?.parcel||'').toUpperCase()==='001C01000000'?{name:'Cottage Duplex',plan:'52401WM',img:'cottage/assets/duplex-1-street.jpg',page:'cottage/index.html',sub:'Two homes · 992 heated sq ft · 32′ × 33′ envelope · your saved site study'}:null}
 function renderStudy(){
  const el=$('pjStudy'),st=studyFor();if(!el)return;el.hidden=!st;if(!st)return;
- el.innerHTML='<img alt="Cottage Duplex street elevation" src="'+st.img+'"><div><small>Design study · '+st.plan+'</small><b>'+st.name+'</b><span class="minor">'+st.sub+'</span><button class="primary" id="pjStudyOpen">View 3D model</button></div>';
+ el.innerHTML='<img alt="Cottage Duplex street elevation" src="'+st.img+'"><div><small>Design study · '+st.plan+'</small><b>'+st.name+'</b><span class="minor">'+st.sub+'</span><button class="primary" id="pjStudyOpen">Original Cottage study</button></div>';
  el.querySelector('img').onerror=()=>{el.querySelector('img').remove()};
  $('pjStudyOpen').onclick=()=>{
   if(location.protocol==='file:'){pmOpen('Cottage Duplex',Object.assign(document.createElement('p'),{textContent:'The 3D study needs the app to be served (Start Planmill on localhost, or open Planmill in Claude). The single downloaded file cannot load it.'}),[pmBtn('Close',true,()=>pmClose(null))]);return}

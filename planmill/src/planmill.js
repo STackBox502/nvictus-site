@@ -52,15 +52,15 @@ function materials(){const l=usingTrace()?traceLen(s.refs[s.take]):lengths(),tot
  return [[s.spec+' × 8 ft field stud',baseStud,Math.ceil(baseStud*(100+s.waste)/100)],[s.spec+' × 16 ft plate',Math.ceil(plate),Math.ceil(plate*(100+s.waste)/100)]];}
 function key(){if(usingTrace())return JSON.stringify([s.title,s.take,s.refs[s.take].name,traceLen(s.refs[s.take]),s.spec,s.spacing,s.waste]);return JSON.stringify([s.title,s.w,s.d,s.rooms,s.scheme,s.spec,s.spacing,s.waste,...edits(s).filter(e=>e.kind==="Wall").map(e=>e.coords)])}
 function currentBids(){const k=key();return s.bids[k]??=[['Supplier A','','',''],['Supplier B','','',''],['Supplier C','','','']]}
-function renderBids(){const bids=currentBids(),m=materials();$('bids').innerHTML='<thead><tr><th>Quote line</th>'+bids.map((b,i)=>'<th><input aria-label="Supplier '+(i+1)+' name" data-i="'+i+'" data-j="0" value="'+escapeHTML(b[0])+'"></th>').join('')+'</tr></thead><tbody>'+[m[0][0]+' · per piece',m[1][0]+' · per piece','Delivery + quoted tax ($)'].map((name,j)=>'<tr><td>'+name+'</td>'+bids.map((b,i)=>'<td><input aria-label="'+escapeHTML(b[0]+' '+name)+'" type="number" min="0" step=".01" data-i="'+i+'" data-j="'+(j+1)+'" value="'+escapeHTML(b[j+1])+'"></td>').join('')+'</tr>').join('')+'<tr><th>Delivered total</th>'+bids.map((b,i)=>'<td id="total'+i+'"></td>').join('')+'</tr></tbody>';totals()}
+function renderBids(){document.querySelectorAll('.bidGuard').forEach(n=>n.textContent=bidNotice(s)+(s.bidRevisions?.[key()]&&s.bidRevisions[key()]!==bidRevision(s)?' Drawing changed. Reconfirm unit prices.':''));const bids=currentBids(),m=materials();$('bids').innerHTML='<thead><tr><th>Quote line</th>'+bids.map((b,i)=>'<th><input aria-label="Supplier '+(i+1)+' name" data-i="'+i+'" data-j="0" value="'+escapeHTML(b[0])+'"></th>').join('')+'</tr></thead><tbody>'+[m[0][0]+' · per piece',m[1][0]+' · per piece','Delivery + quoted tax ($)'].map((name,j)=>'<tr><td>'+name+'</td>'+bids.map((b,i)=>'<td><input aria-label="'+escapeHTML(b[0]+' '+name)+'" type="number" min="0" step=".01" data-i="'+i+'" data-j="'+(j+1)+'" value="'+escapeHTML(b[j+1])+'"></td>').join('')+'</tr>').join('')+'<tr><th>Delivered total</th>'+bids.map((b,i)=>'<td id="total'+i+'"></td>').join('')+'</tr></tbody>';totals()}
 function totals(){const m=materials();currentBids().forEach((b,i)=>{$('total'+i).textContent=b.slice(1).every(n=>n!==''&&Number.isFinite(+n)&&+n>=0)?money(b[1]*m[0][2]+b[2]*m[1][2]+Number(b[3])):'Incomplete'})}
-$('bids').oninput=e=>{const el=e.target;if(!el.dataset.i)return;currentBids()[+el.dataset.i][+el.dataset.j]=el.value;totals();persist()};
+$('bids').oninput=e=>{const el=e.target;if(!el.dataset.i)return;currentBids()[+el.dataset.i][+el.dataset.j]=el.value; (s.bidRevisions??={})[key()]=bidRevision(s);totals();persist()};
 function persist(){try{localStorage.setItem('planmill-v1',JSON.stringify(s))}catch{$('notice').textContent='Browser storage unavailable. Use Save project to keep changes.'}}
 function render(){document.title=s.title+' · Planmill';$('heading').textContent=s.title;renderPlan();$('bom').innerHTML=materials().map(([n,b,q])=>'<tr><td>'+n+'</td><td>'+b+'</td><td><b>'+q+'</b></td><td>pieces</td></tr>').join('');$('basis').textContent='Studs per wall run = round up (length in inches ÷ spacing) + 1. Plates = three times total wall length ÷ 16 ft. Quote quantities include '+s.waste+'% waste before final rounding.';$('scope').textContent=scope;renderBids();refreshExtensions()}
 function row(name='',weight=1){const r=document.createElement('div');r.className='roomrow';r.innerHTML='<input aria-label="Room name" maxlength="32"><input aria-label="Relative room size" type="number" min=".25" max="10" step=".25"><button title="Move room up" aria-label="Move room up">↑</button><button title="Remove room" aria-label="Remove room">×</button>';r.children[0].value=name;r.children[1].value=weight;r.children[2].onclick=()=>{if(r.previousElementSibling)r.parentElement.insertBefore(r,r.previousElementSibling)};r.lastChild.onclick=()=>r.remove();$('rooms').append(r)}
 function controls(){restoreExtras();for(const [id,k] of [['width','w'],['depth','d'],['titleField','title'],['scheme','scheme'],['brief','brief']])$(id).value=s[k];$('rooms').replaceChildren();s.rooms.forEach(r=>row(...r));$('settings').innerHTML='';for(const [k,label,choices] of [['spec','Nominal lumber',['2×4','2×6']],['spacing','Stud spacing (in)',[16,24]],['waste','Waste (%)',[...new Set([0,5,10,15,20,s.waste])].sort((a,b)=>a-b)]]){const lab=document.createElement('label');lab.textContent=label;const sel=document.createElement('select');sel.innerHTML=choices.map(x=>'<option>'+x+'</option>').join('');sel.value=s[k];sel.onchange=()=>{s[k]=k==='spec'?sel.value:+sel.value;render();persist()};lab.append(sel);$('settings').append(lab)}}
 $('add').onclick=()=>{if($('rooms').children.length<20)row()};
-$('generate').onclick=()=>{try{const next={...s,title:$('titleField').value.trim(),w:+$('width').value,d:+$('depth').value,rooms:[...$('rooms').children].map(r=>[r.children[0].value.trim(),+r.children[1].value]),brief:$('brief').value,scheme:$('scheme').value};if(!valid(next))throw Error('Use a project name, 8–200 ft dimensions and 1–20 named rooms with weights from 0.25 to 10.');geometry(next);firstPoint=null;s=next;render();persist();$('err').textContent='';$('notice').textContent='Drawing and quantities updated.'}catch(e){$('err').textContent=e.message}};
+$('generate').onclick=()=>{try{const next={...s,title:$('titleField').value.trim(),w:+$('width').value,d:+$('depth').value,rooms:[...$('rooms').children].map(r=>[r.children[0].value.trim(),+r.children[1].value]),brief:$('brief').value,scheme:$('scheme').value};if(!valid(next))throw Error('Use a project name, 8–200 ft dimensions and 1–20 named rooms with weights from 0.25 to 10.');geometry(next);firstPoint=null;s=next;if(s.project)s.project.drawn=true;render();persist();$('err').textContent='';$('notice').textContent='Drawing and quantities updated.'}catch(e){$('err').textContent=e.message}};
 $('read').onclick=()=>{const t=$('brief').value.toLowerCase(),foot=t.match(/(\d+(?:\.\d+)?)\s*(?:feet|ft|′|')?\s*(?:x|×|by)\s*(\d+(?:\.\d+)?)/),names=[],words={a:1,an:1,one:1,two:2,three:3,four:4,five:5,six:6};const re=/\b(?:(\d+|a|an|one|two|three|four|five|six)[ -]+)?(living room|great room|family room|dining room|primary bedroom|bedroom|bathroom|bath|kitchen|office|garage|workshop|studio|laundry room|mudroom|pantry|closet|guest room|storage room|playroom)s?\b/g;
  for(const m of t.matchAll(re)){const count=words[m[1]]??Number(m[1]??1);if(count<1||names.length+count>20){$('err').textContent='Use 1–20 rooms per floor.';return}let n=m[2][0].toUpperCase()+m[2].slice(1);for(let i=0;i<count;i++)names.push([n+(count>1?' '+(i+1):''),/living|great|family|garage|workshop/.test(m[2])?2:/bath|pantry|closet/.test(m[2])?.6:1]);}
  if(!foot&&!names.length){$('err').textContent='Enter a footprint such as 36 × 24 ft or list room names. You can also enter custom rooms below.';return}
@@ -70,7 +70,7 @@ document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>{document.quer
 function download(name,content,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 $('save').onclick=()=>download(s.title+'.json',JSON.stringify(s,null,2),'application/json');
 $('cad').onclick=()=>{
- const g=geometry(s),pairs=[];
+ const g=geometry(s),pairs=[];if(ranchPlan(s,true))ranchOpenings(s,g);
  const pair=(code,value)=>pairs.push(code,String(value));
  const point=(x,y)=>g.flip?[y*12,(s.d-x)*12]:[x*12,(s.d-y)*12];
  function line(layer,a,b){pair(0,'LINE');pair(8,layer);pair(10,a[0]);pair(20,a[1]);pair(30,0);pair(11,b[0]);pair(21,b[1]);pair(31,0)}
@@ -82,8 +82,8 @@ $('cad').onclick=()=>{
  pair(0,'ENDSEC');pair(0,'EOF');download(s.title+' - centerlines inches.dxf',pairs.join('\r\n')+'\r\n','application/dxf')
 };
 function check(v){if(!valid(v)||!v.bids||Array.isArray(v.bids)||typeof v.bids!=='object'||!Object.values(v.bids).every(bs=>Array.isArray(bs)&&bs.length===3&&bs.every(b=>Array.isArray(b)&&b.length===4&&b.every(x=>typeof x==='string'))))throw Error();validateExtras(v);geometry(v);return v}
-$('open').onchange=async e=>{try{const v=check(JSON.parse(await e.target.files[0].text()));s=v;controls();render();persist();$('notice').textContent='Project opened.'}catch{$('notice').textContent='Could not open that project. Choose a valid Planmill JSON file.'}e.target.value=''};
-document.querySelectorAll('.rfq').forEach(b=>b.onclick=()=>{const rows=[['Project',s.title],['Scope','Preliminary wall framing only'],(usingTrace()?['Traced sheet',s.refs[s.take].name]:['Generated footprint (ft)',s.w,s.d]),['Stud spacing (in)',s.spacing,'Waste (%)',s.waste],['Material','Pieces requested','Unit price USD','Species / grade / treatment','Available quantity','Substitution / notes'],...materials().map(([n,,q])=>[n,q,'','','','']),['Delivery charge USD'],['Tax USD'],['Lead time'],['Quote valid through'],['Supplier / contact'],['Estimator assumptions',scope]];const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"').join(',')).join('\r\n');download(s.title+' - lumber RFQ.csv','\uFEFF'+csv,'text/csv;charset=utf-8')});
+$('open').onchange=async e=>{try{const v=check(JSON.parse(await e.target.files[0].text()));attachImported(v)}catch{$('notice').textContent='Could not open that project. Choose a valid Planmill JSON file.'}e.target.value=''};
+document.querySelectorAll('.rfq').forEach(b=>b.onclick=()=>{const hold=holdTakeoff(s),rows=[['Project',s.title],['Scope','Preliminary wall framing only'],...bidRows(s),(usingTrace()?['Traced sheet',s.refs[s.take].name]:['Generated footprint (ft)',s.w,s.d]),...(hold?[]:[['Stud spacing (in)',s.spacing,'Waste (%)',s.waste]]),['Material','Pieces requested','Unit price USD','Species / grade / treatment','Available quantity','Substitution / notes'],...(hold?[[planKey(s)==='680677VR'?'Exterior framing 2×6':'Exterior framing','Independent takeoff required'],['Interior framing','Confirm stock and quantities by sheet']]:materials().map(([n,,q])=>[n,q,'','','',''])),['Delivery charge USD'],['Tax USD'],['Lead time'],['Quote valid through'],['Supplier / contact'],['Estimator assumptions',hold?'No app quantities supplied. Confirm all sizes, lengths and counts from current drawings.':scope]];const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/^\s*[=+@-]/,"'$&").replaceAll('"','""')+'"').join(',')).join('\r\n');download(s.title+' - lumber RFQ.csv','\uFEFF'+csv,'text/csv;charset=utf-8')});
 const lotNames={w:'Lot width',d:'Lot depth',front:'Front setback',rear:'Rear setback',left:'Left setback',right:'Right setback',x:'House from left',y:'House from front'};
 for(const [k,n] of Object.entries(lotNames))$('lotFields').insertAdjacentHTML('beforeend','<label>'+n+' (ft)<input required type="number" min="'+('wd'.includes(k)?'.01':'0')+'" max="100000" step="any" id="lot_'+k+'"></label>');
 const num=n=>Number(n.toFixed(2));
@@ -98,7 +98,7 @@ function siteSheet(){
  svg+=yard2D(scale);const outside=yardItems().filter(i=>i.x+i.w>l.w||i.y+i.d>l.d).length;return {svg,msg:(ok?'Footprint fits the entered setbacks.':'Footprint crosses an entered setback or lot boundary.')+' Lot '+num(l.w*l.d).toLocaleString()+' ft² · '+num(l.w*l.d/43560)+' acres · footprint coverage '+num(100*s.w*s.d/(l.w*l.d))+'%. Rear grade '+num(s.yard?.rise||0)+' ft relative to front.'+(outside?' '+outside+' exterior object(s) extend beyond the revised lot.':'')}
 }
 function drawSite(){const a=siteSheet();$('siteSvg').setAttribute('viewBox','0 0 680 380');$('siteSvg').innerHTML=a.svg;$('fit').textContent=a.msg;refreshYard()}
-$('parcel').onsubmit=e=>{e.preventDefault();const l=Object.fromEntries(Object.keys(lotNames).map(k=>[k,+$('lot_'+k).value]));if(l.left+l.right>=l.w||l.front+l.rear>=l.d){$('lotError').textContent='Setbacks must leave some buildable area.';return}$('lotError').textContent='';s.lot=l;render();persist()};
+$('parcel').onsubmit=e=>{e.preventDefault();const l=Object.fromEntries(Object.keys(lotNames).map(k=>[k,+$('lot_'+k).value]));if(l.left+l.right>=l.w||l.front+l.rear>=l.d){$('lotError').textContent='Setbacks must leave some buildable area.';return}if(s.lot?.poly){if(l.w!==s.lot.w||l.d!==s.lot.d){$('lotError').textContent='Clear the irregular outline before changing its dimensions.';return}l.poly=s.lot.poly}$('lotError').textContent='';s.lot=l;saveLotInputs();render();persist()};
 let selected=0,activeWall=0,mode='',start=null,which=0,queue=[],doc=null,docName='',busy=false;
 const ref=()=>s.refs?.[selected];
 const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
@@ -150,27 +150,10 @@ $('keep').onclick=async()=>{if(!doc||busy)return;let pages=new Set();for(const t
  busy=true;$('keep').disabled=$('skip').disabled=true;try{for(const n of pages){$('feedback').textContent='Reading page '+n+'…';const p=await doc.getPage(n),v=p.getViewport({scale:1}),view=p.getViewport({scale:2200/Math.max(v.width,v.height)}),c=document.createElement('canvas');c.width=Math.ceil(view.width);c.height=Math.ceil(view.height);await p.render({canvasContext:c.getContext('2d'),viewport:view}).promise;appendRef(docName+' · p. '+n,c);p.cleanup()}changed();await finishDoc()}catch(e){changed();$('feedback').textContent='Page import stopped. '+e.message;busy=false;$('keep').disabled=$('skip').disabled=false}};
 function sheet(title,id,content,caption){return '<article class="plate"><div class="plateHead"><strong>'+escapeHTML(s.title)+'</strong><span>RESIDENTIAL CONCEPT STUDY</span></div>'+content+'<footer><div><b>'+escapeHTML(title)+'</b><p>'+escapeHTML(caption)+'</p></div><strong>'+escapeHTML(id)+'</strong></footer></article>'}
 const diagram=(v,body)=>'<svg viewBox="'+v+'" role="img">'+body+'</svg>';
-function envelope(){
- const height=8,pitch=6,rise=s.d*pitch/24,scale=Math.min(265/s.w,265/s.d,125/(height+rise));
- const g=geometry(s),world=(x,y)=>g.flip?[y,x]:[x,y];
- let marks=g.windows.map(([x,y,X,Y])=>[world(x,y),world(X,Y),3,4]);
- for(const [x,y,dx,dy] of g.doors)marks.push([world(x,y),world(x+3*dx,y+3*dy),0,6.67]);
- let svg='';
- for(const [i,face] of ['Front','Right','Rear','Left'].entries()){
- const side=i%2,w=side?s.d:s.w,mid=i%2?490:170,ground=i<2?157:335,x=mid-w*scale/2,top=ground-height*scale,peak=top-rise*scale;
- svg+=rect(x,top,w*scale,height*scale,'fill="#f2f2e9" stroke="#30463a"')+(side?'<path d="M '+x+' '+top+' L '+mid+' '+peak+' L '+(x+w*scale)+' '+top+' Z" fill="#e3e9da" stroke="#30463a"/>':rect(x,peak,w*scale,rise*scale,'fill="#e3e9da" stroke="#30463a"'))+label(mid,ground+21,face+' elevation · '+dim(w));
- for(const [a,b,sill,h] of marks){const axis=side?0:1,edge=[s.d,s.w,0,0][i];if(a[axis]!==edge||b[axis]!==edge)continue;const u=a[1-axis],v=b[1-axis],start=i===0||i===3?Math.min(u,v):w-Math.max(u,v);svg+=rect(x+start*scale,ground-(sill+h)*scale,Math.abs(u-v)*scale,h*scale,'fill="#fff" stroke="#496256"')}
- }return diagram('0 0 660 365',svg)
-}
-function roofSheet(){
- const k=Math.min(320/s.w,228/s.d),w=s.w*k,d=s.d*k,x=200-w/2,y=155-d/2,sec=Math.min(210/s.d,155/(8+s.d/4)),span=s.d*sec,eave=262-8*sec,peak=eave-s.d*sec/4;
- return diagram('0 0 680 360',rect(x,y,w,d,'fill="#edf1e7" stroke="#354b3e" stroke-width="2"')+'<path d="M '+x+' 155 h '+w+'" stroke="#354b3e" stroke-dasharray="8 3"/>'+label(200,148,'Ridge')+label(200,305,'Roof plan · '+dim(s.w)+' × '+dim(s.d))+'<path d="M '+(520-span/2)+' 262 V '+eave+' L 520 '+peak+' L '+(520+span/2)+' '+eave+' V 262 Z" fill="#f1f0e7" stroke="#354b3e" stroke-width="2"/>'+label(520,305,'Cross section · '+dim(s.d)) +label(520,330,'8 ft wall · 6:12 gable'))
-}
 function buildBook(){const sheets=[];
  if(s.lot)sheets.push(sheet('Site plan','C–101',diagram('0 0 680 380',siteSheet().svg),siteSheet().msg+' Dashed outline shows entered setbacks.'));
  sheets.push(sheet('Ground floor','A–101',diagram('0 0 800 540',$('plan').innerHTML),'Centerline dimensions · '+s.rooms.length+' rooms · '+num(s.w*s.d)+' ft² gross footprint.'));
- sheets.push(sheet('Exterior elevations','A–201',envelope(),'Concept assumptions: 8 ft walls, 6:12 gable, front at bottom of generated plan. Window and door heights are illustrative.'));
- sheets.push(sheet('Roof plan and building section','A–301',roofSheet(),'Schematic envelope. Roof outline follows the wall footprint. Structural members, overhangs and foundations require project-specific design.'));
+ referenceSheets(sheets);
  (s.refs||[]).forEach((r,i)=>{if(!r.lines.length&&!r.notes)return;sheets.push(sheet('Reference revision · '+r.name,'R–'+String(i+1).padStart(3,'0'),diagram('0 0 '+r.w+' '+r.h,traceSVG(r,true,false)),(r.notes||'Traced wall study.')+' · '+r.lines.length+' traced wall runs · '+dim(traceLen(r).reduce((a,b)=>a+b,0))+' total.'))});
  $('book').innerHTML=sheets.join('')
 }
@@ -178,7 +161,7 @@ $('printSet').onclick=()=>window.print();
 function refreshExtensions(){drawStudio();showStudy();drawSite();showRef();buildBook();const list=s.refs||[],sel=$('quantitySource');sel.innerHTML='<option value="-1">Generated ground floor</option>'+list.map((r,i)=>r.ft&&r.lines.length?'<option value="'+i+'">'+escapeHTML(r.name)+' · traced walls</option>':'').join('');sel.value=usingTrace()?s.take:-1;$('bidSource').textContent='Quantity source · '+sel.selectedOptions[0].textContent}
 function usingTrace(){const r=s.refs?.[s.take];return !!(r?.ft&&r.lines?.length)}
 $('quantitySource').onchange=e=>{s.take=+e.target.value;changed()};
-function restoreExtras(){firstPoint=null;selected=0;activeWall=0;start=null;mode='';for(const k in lotNames)$('lot_'+k).value=s.lot?.[k]??''}
+function restoreExtras(){firstPoint=null;selected=0;activeWall=0;start=null;mode='';for(const k in lotNames)$('lot_'+k).value=s.lot?.[k]??(k==='w'?s.project?.lotW:k==='d'?s.project?.lotD:s.project?.setbacks?.[k])??''}
 function validateExtras(v){validateStudio(v);validateYard(v);
  const okPt=(p,r)=>Array.isArray(p)&&p.length===2&&p.every((x,i)=>Number.isFinite(x)&&x>=0&&x<=(i?r.h:r.w));
  if(v.lot&&(!Object.keys(lotNames).every(k=>Number.isFinite(v.lot[k])&&v.lot[k]>=0&&v.lot[k]<=100000)||v.lot.left+v.lot.right>=v.lot.w||v.lot.front+v.lot.rear>=v.lot.d))throw Error();
@@ -190,8 +173,35 @@ const furniture={Sofa:[7,3,2,'#98ad95'],Armchair:[3,3,2.5,'#a3b39c'],'Coffee tab
 const furnitureSize=k=>{const [w,d,h,,z=0,shape='rect',top]=furniture[k];return {w,d,h,z,shape,top}};
 const finishes={Oak:'#dbc29e',Slate:'#aebabe',Limestone:'#e4dfcf'};
 let firstPoint=null,angle=.72,roof=false,view3=false;
-const layoutId=v=>JSON.stringify([v.w,v.d,v.scheme,v.rooms]);
-const edits=v=>v.studio?.[layoutId(v)]||[];
+const legacyLayoutId=v=>JSON.stringify([v.w,v.d,v.scheme,v.rooms]);
+// Store placed objects in the source floor frame. Derive their on-screen pose on every view.
+const layoutId=v=>v.layout?JSON.stringify(['floor',v.layout.id,v.layout.floor||0,...(v.layout.rot%2?[v.d,v.w]:[v.w,v.d])]):legacyLayoutId(v);
+function editFrame(v,e,invert=false){
+ if(!v.layout||!e.coords)return e;
+ const {k,pt}=layoutXf(v),m=!!v.layout.flipX;
+ if(!k&&!m)return e;
+ const [ox,oy]=pt(0,0),a=[1,0,-1,0][k],b=[0,1,0,-1][k],sign=m?-1:1;
+ const vec=(x,y)=>invert?[sign*(a*x+b*y),-b*x+a*y]:[sign*a*x-b*y,sign*b*x+a*y];
+ const point=(x,y)=>invert?vec(x-ox,y-oy):vec(x,y).map((n,i)=>n+(i?oy:ox));
+ const [x,y,u,w,side]=e.coords,coords=point(x,y);
+ if(e.kind==='Door'){
+   const [dx,dy]=vec(u,w);
+   if(dx<0||dy<0)return {...e,coords:[coords[0]+dx*3,coords[1]+dy*3,-dx,-dy,side*sign]};
+   coords.push(dx,dy,side*sign)
+ }else if(e.kind==='Window'||e.kind==='Wall'){
+   const [X,Y]=point(u,w);return {...e,coords:[Math.min(coords[0],X),Math.min(coords[1],Y),Math.max(coords[0],X),Math.max(coords[1],Y)]}
+ }else return {...e,coords,turn:k%2?!e.turn:e.turn};
+ return {...e,coords}
+}
+function storedEdits(v){
+ const found=v.studio?.[layoutId(v)];if(found)return found;
+ if(!v.layout||v.layout.floor)return [];
+ const legacy=v.layout.rot%2?{...v,w:v.d,d:v.w}:v;
+ const current=v.studio?.[legacyLayoutId(v)];
+ return current?.map(e=>editFrame(v,e,true))||v.studio?.[legacyLayoutId(legacy)]||[]
+}
+const edits=v=>storedEdits(v).map(e=>editFrame(v,e));
+function mutableEdits(v){v.studio??={};return v.studio[layoutId(v)]??=structuredClone(storedEdits(v))}
 function updateGeometry(v,g){
  g.solids=[];g.palette={};
  for(const e of edits(v)){
@@ -203,7 +213,7 @@ function updateGeometry(v,g){
  }
  return g;
 }
-function commit(item){s.studio??={};(s.studio[layoutId(s)]??=[]).push(item);render();persist()}
+function commit(item){mutableEdits(s).push(editFrame(s,item,true));render();persist()}
 function resetTool(){firstPoint=null;$('editHint').textContent=({'Wall':'Click two points for a horizontal or vertical partition.','Door':'Click a wall at the center of a new 3 ft doorway.','Window':'Click an exterior wall at the center of a new 3 ft window.','Finish':'Choose a finish, then click a room.','Sofa':'Click a room to place a 7 × 3 ft sofa.','Bed':'Click a room to place a queen bed.','Dining table':'Click a room to place a 5 × 3 ft table.'})[$('pen').value]||(Object.hasOwn(furniture,$('pen').value)?'Click a room to place a '+furniture[$('pen').value][0]+' × '+furniture[$('pen').value][1]+' ft '+$('pen').value.toLowerCase()+'.':'Select a drawing tool to edit the plan.');$('finishPick').hidden=$('pen').value!=='Finish';$('turnItem').hidden=!Object.hasOwn(furniture,$('pen').value)}
 function overlay2(g,pos){
  let svg='';
@@ -214,8 +224,8 @@ function overlay2(g,pos){
  if(firstPoint){const p=pos(...firstPoint);svg+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="4" fill="#c64c24"/>'}return svg
 }
 function place(e){
- const kind=$('pen').value;if(kind==='Select')return;
- const g=geometry(s),p=new DOMPoint(e.clientX,e.clientY).matrixTransform($('plan').getScreenCTM().inverse()),scale=Math.min(620/s.w,385/s.d);
+ const kind=$('pen').value;if(kind==='Select'||kind==='Move wall')return;
+ const g=geometry(s);if(ranchPlan(s,true))ranchOpenings(s,g);const p=new DOMPoint(e.clientX,e.clientY).matrixTransform($('plan').getScreenCTM().inverse()),scale=Math.min(620/s.w,385/s.d);
  let x=(p.x-(800-s.w*scale)/2)/scale,y=(p.y-(540-s.d*scale)/2)/scale;if(g.flip)[x,y]=[y,x];if(x<-.25||x>g.W+.25||y<-.25||y>g.D+.25)return;x=Math.max(0,Math.min(g.W,x));y=Math.max(0,Math.min(g.D,y));
  const hint=t=>$('editHint').textContent=t;
  const room=g.cells.findIndex(c=>x>=c.x&&x<=c.x+c.w&&y>=c.y&&y<=c.y+c.h);
@@ -230,7 +240,7 @@ function place(e){
  const horizontal=y===b;
  if(g.segments.some(([u,v,U,V])=>horizontal?v===b&&V===b&&Math.min(Math.max(a,x),Math.max(u,U))>Math.max(Math.min(a,x),Math.min(u,U)):u===a&&U===a&&Math.min(Math.max(b,y),Math.max(v,V))>Math.max(Math.min(b,y),Math.min(v,V))))return hint('That partition overlaps an existing wall. Choose another endpoint.');
  firstPoint=null;commit({kind,coords:[a,b,x,y]});resetTool();return}
- const hits=g.segments.map(([a,b,A,B],i)=>{const hor=b===B,lo=Math.min(hor?a:b,hor?A:B),hi=Math.max(hor?a:b,hor?A:B),t=hor?x:y;return {hor,a,b,lo,hi,t,i,gap:Math.abs(hor?y-b:x-a)}}).filter(l=>l.gap<1.4&&l.t>=l.lo&&l.t<=l.hi&&(kind!=='Window'||l.i<4)).sort((a,b)=>a.gap-b.gap);
+ const hits=g.segments.map(([a,b,A,B],i)=>{const hor=b===B,lo=Math.min(hor?a:b,hor?A:B),hi=Math.max(hor?a:b,hor?A:B),t=hor?x:y;return {hor,a,b,lo,hi,t,i,gap:Math.abs(hor?y-b:x-a)}}).filter(l=>l.gap<1.4&&l.t>=l.lo&&l.t<=l.hi&&(kind!=='Window'||(g.types?g.types[l.i]==='ext':l.i<4))).sort((a,b)=>a.gap-b.gap);
  const wall=hits[0];if(!wall||wall.hi-wall.lo<3.5)return hint('Choose a wall with room for a 3 ft opening.');
  const {hor,a,b,t,lo,hi}=wall,at=Math.min(hi-3.25,Math.max(lo+.25,t-1.5)),X=hor?at:a,Y=hor?b:at;
  const openings=[...g.windows,...g.doors.map(([x,y,dx,dy])=>[x,y,x+dx*3,y+dy*3])];
@@ -267,7 +277,7 @@ $('modelTab').onclick=()=>setView(true);$('planTab').onclick=()=>setView(false);
 $('orbit').oninput=e=>{angle=+e.target.value*Math.PI/180;drawStudio()};
 $('shellView').onchange=e=>{roof=e.target.value==='Exterior';drawStudio()};
 $('pen').onchange=()=>{resetTool();renderPlan()};$('plan').addEventListener('click',place);
-$('undoEdit').onclick=()=>{edits(s).pop();resetTool();render();persist()};
+$('undoEdit').onclick=()=>{mutableEdits(s).pop();resetTool();render();persist()};
 $('modelSave').onclick=()=>download(s.title+' - model.svg','<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 540">'+modelSVG()+'</svg>','image/svg+xml');
 function validateStudio(v){if(v.studio===undefined)return;if(!v.studio||Array.isArray(v.studio)||typeof v.studio!=='object')throw Error();
  for(const list of Object.values(v.studio)){if(!Array.isArray(list)||!list.every(e=>{if(!e)return false;if(e.kind==='Finish')return Number.isInteger(e.room)&&Object.hasOwn(finishes,e.value);let n=Object.hasOwn(furniture,e.kind)?2:{Door:5,Window:4,Wall:4}[e.kind];return n&&Array.isArray(e.coords)&&e.coords.length===n&&e.coords.every(Number.isFinite)}))throw Error()}}
@@ -294,7 +304,7 @@ function landscape(polys,project){
  const pt=(x,y,z=0)=>[x-l.x,s.d+l.y-y,y*grade-pad+z];
  function add(coords,color,stroke='#6b7868'){polys.push({points:coords.map(project),color,stroke})}
  const plot=(x,y,w,d,z=0)=>[[x,y],[x+w,y],[x+w,y+d],[x,y+d]].map(([a,b])=>pt(a,b,z));
- add(plot(0,0,l.w,l.d),'#cedac2');add(plot(l.left,l.front,l.w-l.left-l.right,l.d-l.front-l.rear,.025),'#dfe7d2');
+ add(lotPoly(l).map(([x,y])=>pt(x,y)),'#cedac2');for(const q of maskRuns(lotMask(l)))add(plot(...q,.025),'#dfe7d2','#dfe7d2');
  for(const i of yardItems()){
  const p=plot(i.x,i.y,i.w,i.d,.06);
  const H=yardHeight[i.kind],sh=yardShape[i.kind];
@@ -312,7 +322,7 @@ function refreshYard(){
  if(site3){$('siteSvg').setAttribute('viewBox','0 0 800 540');$('siteSvg').innerHTML=modelSVG(true)}
  $('siteSvg').style.cursor=site3?'grab':'crosshair';
 }
-function saveLotInputs(){for(const k of Object.keys(lotNames))$('lot_'+k).value=s.lot[k]}
+function saveLotInputs(){if(s.project){s.project.lotW=s.lot.w;s.project.lotD=s.lot.d}for(const k of Object.keys(lotNames))$('lot_'+k).value=s.lot[k]}
 $('sampleLot').onclick=()=>{s.lot={w:Math.max(60,s.w+20),d:Math.max(100,s.d+40),left:5,right:5,front:20,rear:10,x:10,y:20};saveLotInputs();changed()};
 $('siteMode').onclick=()=>{if(!s.lot){$('fit').textContent='Enter your lot or choose the example parcel first.';return}site3=!site3;drawSite()};
 $('global3').onclick=()=>{if(s.lot){document.querySelector('[data-page=site]').click();site3=true;drawSite()}else{document.querySelector('[data-page=drawing]').click();setView(true)}};
@@ -351,6 +361,5 @@ function siteCAD(){
 $('siteCad').onclick=siteCAD;
 $('siteImage').onclick=()=>download(s.title+' - site 3D.svg','<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 540">'+modelSVG(true)+'</svg>','image/svg+xml');
 
-try{const stored=localStorage.getItem('planmill-v1');if(stored)s=check(JSON.parse(stored))}catch{}
-if(location.protocol==='file:')$('offline').href=location.href;
-controls();render();
+if(location.protocol==='file:')$('notice').textContent='Start Planmill locally for the 3D studio and reference library.';
+// The first draw runs after the layout engine and project hooks are installed.

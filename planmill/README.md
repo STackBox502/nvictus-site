@@ -1,3 +1,7 @@
+# Planmill Studio
+
+Use [the local studio guide](STUDIO.md) for this release. Run Start-Planmill.cmd to open port 8797. The following notes describe the upstream version and its original test suite.
+
 # Planmill
 
 Open index.html in a current desktop browser to start. The app and its PDF reader are bundled for offline use. The 39 publisher reference links open external websites.

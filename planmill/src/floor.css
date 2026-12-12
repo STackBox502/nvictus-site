@@ -1,0 +1,57 @@
+#pendingPlan{grid-column:1/-1}
+#drawing.hasPlan .sheet{order:0}
+#drawing.hasPlan #plan{height:clamp(555px,77vh,920px);max-height:none;cursor:pointer;touch-action:pan-y}
+#drawing.hasPlan #plan [data-room]:hover{fill:#cbe3d7}
+#drawing.hasPlan #plan text{pointer-events:none}
+#drawing.hasPlan #plan[data-tool="Move wall"]{cursor:move;touch-action:none}
+#drawing.hasPlan .sheet .bar,#drawing.hasPlan .draftTools{padding:10px 14px}
+#drawing.hasPlan .draftTools button{font-size:12px;padding:7px 10px}
+#drawing.hasPlan .sheet .bar{gap:6px;flex-wrap:wrap}
+#drawing.hasPlan #floorBar{background:#fffefa}
+#drawing.hasPlan #editBar{font-size:12px}
+#drawing.hasPlan #editBar label{flex:1}
+#drawing.hasPlan aside{padding:16px}
+#drawing.hasPlan #planIdentity h2,#drawing.hasPlan #layoutPanel h2{font-size:24px;line-height:1.1;margin:5px 0}
+.fpDirection{color:#205b49;font-size:13px;margin:8px 0 14px}
+#drawing.hasPlan #footprintPanel,#layoutPanel:not([hidden]){border-top:1px solid #dce2d9;padding-top:14px;margin-top:14px}
+#drawing.hasPlan #titleField,#drawing.hasPlan label[for=titleField]{display:none}
+#drawing.hasPlan #footprintPanel summary{font-size:13px}
+#drawing.hasPlan #footprintPanel details{margin:0}
+#drawing.hasPlan #scaleHelp,#drawing.hasPlan .minor{margin:6px 0;line-height:1.45}
+.fpRows{display:grid;gap:2px;max-height:378px;overflow:auto}
+.fpRows button{display:flex;align-items:center;justify-content:space-between;text-align:left;gap:6px;width:100%;border:0;border-bottom:1px solid #e3e7dd;padding:10px 8px;font-size:13px;border-radius:3px}
+.fpRows button:hover,.fpRows button:focus-visible{background:#e0eee5}
+.fpRows span{overflow-wrap:anywhere}
+.fpRows b{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+.fpCaution{border-left:3px solid #ba8047;background:#fff2de;font:13px/1.5 'DM Sans',sans-serif;padding:10px 14px;color:#73431c}
+dialog.floorProof{width:min(1150px,97vw);max-height:95dvh}
+.fpCompare{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:14px;overflow:auto}
+.fpCompare>div{min-width:0;text-align:center;background:white;border:1px solid #e2e3d7;border-radius:9px;padding:10px}
+.fpCompare b{font-size:13px}
+.fpCompare svg,.fpImage img{display:block;object-fit:contain;max-height:none;width:100%;height:67vh;min-height:0;margin-top:10px}
+.floorProof .fpCaution{margin:0;flex-shrink:0}
+dialog.fpEditor{width:min(440px,94vw);max-height:95dvh;overflow:auto}
+.fpEditBody{padding:20px}.fpEditBody input,.fpEditBody select{display:block;width:100%;margin-top:6px}
+.fpEditBody input{cursor:text}.fpEditBody label{display:block;margin:10px 0;font-size:13px}.fpEditBody button{width:100%}
+@media(max-width:860px){
+ #drawing.hasPlan{grid-template-columns:minmax(0,1fr)}
+ #drawing.hasPlan .sheet{order:-1}
+ #drawing.hasPlan #plan{height:clamp(410px,136vw,650px)}
+ #drawing.hasPlan .sheet .bar .pill{display:none}
+ #drawing.hasPlan .draftTools,#drawing.hasPlan .sheet .bar{padding:8px;gap:5px}
+ #drawing.hasPlan .draftTools button{padding:7px}
+ #drawing.hasPlan #editBar select{max-width:136px}
+ .fpCompare{grid-template-columns:1fr;padding:8px}
+ .fpCompare svg,.fpImage img{height:55vh}
+}
+
+#drawing.hasPlan .paper{overflow:auto;display:block}
+#drawing.hasPlan .paper.fpZoom #plan{width:180%;height:1280px;max-height:none}
+#drawing.hasPlan .paper.fpZoom{max-height:78vh}
+#drawing.hasPlan .paper.fpZoom #plan.landscapePlan{height:auto;min-height:600px}
+@media(max-width:860px){
+ #drawing.hasPlan #plan.landscapePlan{height:clamp(240px,65vw,450px);min-height:0}
+ #drawing.hasPlan .paper.fpZoom #plan{width:210%;height:1120px}
+ #drawing.hasPlan .paper.fpZoom #plan.landscapePlan{width:275%;min-height:530px}
+ #drawing.hasPlan .stats{display:grid;grid-template-columns:1fr 1fr}
+}

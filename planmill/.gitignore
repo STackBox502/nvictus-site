@@ -1,0 +1,9 @@
+plans/
+private/
+__pycache__/
+node_modules/
+*.log
+*.sqlite*
+.env*
+/Planmill Studio.exe
+/build/

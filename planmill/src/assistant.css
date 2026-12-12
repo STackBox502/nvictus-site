@@ -1,0 +1,46 @@
+.layout.lotstudio{grid-template-columns:minmax(0,1fr)}
+.pjform,.pjlist{min-width:0}
+.projectChat{margin:18px 0 14px;padding:16px;background:#f4f7f1;border:1px solid #cddacb;border-radius:14px;color:#163b33}
+.pcHead,.pcQuick,.pcStatus,.pcActions,.pcCompose>div{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.pcHead{margin-bottom:10px}
+.pcHead label{font-size:16px;margin:0;letter-spacing:-.24px}
+.pcHead .minor{font-size:12px}
+.pcHead #lsClear{margin-left:auto;border:0;background:none;text-decoration:underline;font-size:12px;padding:5px}
+.projectChat .chatlog{min-height:0;max-height:310px;padding:0 3px;overscroll-behavior:contain}
+.projectChat .chatlog:empty,.pcStatus:has(span:empty):has(button[hidden]),#pcResults:empty{display:none}
+.projectChat .msg{font-size:14px;line-height:1.55;padding:10px 13px;overflow-wrap:anywhere;flex-shrink:0}
+.projectChat .msg.me{background:#205045;color:white;border-bottom-right-radius:2px}
+.projectChat .msg.bot{background:#fff;border-color:#d8e0d6;align-self:flex-start;border-bottom-left-radius:2px}
+.pcQuick{margin:10px 0}
+.pcQuick button,.pcActions button,#pcUndo,#pcResults>button{font-size:12px;padding:7px 10px;min-height:33px;background:#fff;border-color:#bbcfc1}
+.pcQuick button{border-radius:30px}
+.projectChat button:hover:not(.primary){background:#e4eddf}
+.pcCompose{background:white;border:1px solid #adbfac;border-radius:10px;overflow:hidden}
+.pcCompose:focus-within{border-color:#256250;box-shadow:0 0 0 3px #25625018}
+.pcCompose #pjDetails{display:block;background:none;font:inherit;font-size:15px;line-height:1.5;width:100%;padding:11px 13px 4px;margin:0;min-height:68px;border:0;outline:none;box-shadow:none;resize:vertical}
+.pcCompose>div{padding:7px 9px 9px 13px;justify-content:space-between}
+.pcCompose span{font-size:12px;line-height:1.4;color:#50665e;flex:1 1 140px}
+.pcCompose button{padding:9px 16px;border-radius:8px}
+.pcStatus{margin-top:9px;justify-content:space-between}
+#pcResults{display:grid;gap:8px;margin:10px 0;max-height:340px;overflow:auto;overscroll-behavior:contain}
+.pcRow{font-size:14px;line-height:1.5;padding:12px 14px;border:1px solid #d3dece;background:#fff;border-radius:9px;overflow-wrap:anywhere}
+.pcRow img{float:right;width:clamp(94px,21%,156px);height:98px;object-fit:cover;border-radius:6px;margin:0 0 5px 10px}
+.pcRow strong{display:block;margin-bottom:2px}
+.pcRow>div:not(.pcActions){font-weight:500;margin-top:5px}
+#pcResults:not(:empty)~.pcQuick{margin-top:14px}
+.projectChat:has(#pcResults:not(:empty)) .chatlog{max-height:180px}
+.pcRow:first-child{border-color:#98b09f}
+.pcRow small{display:block;font-size:12px;color:#50665e}
+.pcRow .pcFlag{color:#874515}
+.pcActions{margin-top:8px}
+@media(max-width:700px){
+ .pcRow img{width:72px;height:57px}
+ .projectChat{padding:11px}
+ .pcHead{gap:5px 10px}
+ .pcHead .minor{order:3;flex-basis:100%}
+ .pcQuick{gap:5px}
+ .pcQuick button{padding:8px}
+ .pcCompose #pjDetails{font-size:16px}
+ .pcCompose>div{padding-left:10px}
+ .projectChat .chatlog{max-height:240px}
+}

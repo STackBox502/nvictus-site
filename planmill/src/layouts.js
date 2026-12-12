@@ -108,19 +108,24 @@ const _geometry=geometry;geometry=function(v){return v.layout?layoutGeometry(v):
 const ROLE_FILL={open:'#f6efd8',bed:'#eef2e2',bath:'#e2eef0',closet:'#ece6d8',pantry:'#ece6d8',laundry:'#e7ebe0',hall:'#faf7ec',stairs:'#f1ebdc',garage:'#e3e3de',porch:'#d3e7ed',room:'#f2eedf'};
 const ABBR=[[/walk-in|wic/i,'WIC'],[/linen/i,'LIN'],[/closet/i,'CLO'],[/pantry/i,'PAN'],[/laundry/i,'LAU'],[/powder/i,'PDR'],[/water heater/i,'WH'],[/mechanical|furnace/i,'MECH'],[/coat/i,'CT'],[/storage/i,'STOR'],[/utility/i,'UTL'],[/bath/i,'BA']];
 function planSVG(v,overlay){
- const g=geometry(v),scale=Math.min(620/v.w,385/v.d),ox=(800-v.w*scale)/2,oy=(540-v.d*scale)/2;
+ const g=geometry(v);
+ if(ranchPlan(v,true))ranchOpenings(v,g);
+ const scale=Math.min(620/v.w,385/v.d),ox=(800-v.w*scale)/2,oy=(540-v.d*scale)/2;
  const P=(x,y)=>[ox+x*scale,oy+y*scale],ln=(a,b,st)=>'<line x1="'+r2(a[0])+'" y1="'+r2(a[1])+'" x2="'+r2(b[0])+'" y2="'+r2(b[1])+'" '+st+'/>';
  const tx=(x,y,t,size,fill='#2b3a31',w='normal')=>'<text x="'+r2(x)+'" y="'+r2(y)+'" text-anchor="middle" font-family="Arial,sans-serif" font-weight="'+w+'" font-size="'+r2(size)+'" fill="'+fill+'">'+escapeHTML(t)+'</text>';
  let svg='<title>'+escapeHTML(v.title)+' · '+escapeHTML(g.floorName)+'</title>',labels='';
  let minX=1/0,minY=1/0,maxX=-1/0,maxY=-1/0;
  g.cells.forEach((c,i)=>{const [x,y]=P(c.x,c.y),w=c.w*scale,h=c.h*scale;minX=Math.min(minX,x);minY=Math.min(minY,y);maxX=Math.max(maxX,x+w);maxY=Math.max(maxY,y+h);
-  svg+='<rect x="'+r2(x)+'" y="'+r2(y)+'" width="'+r2(w)+'" height="'+r2(h)+'" fill="'+(g.palette[i]||ROLE_FILL[c.role]||'#f2eedf')+'"'+(c.porch?' stroke="#6f9aa6" stroke-width="1"':'')+'/>';
+  svg+='<rect data-room="'+c.room+'" x="'+r2(x)+'" y="'+r2(y)+'" width="'+r2(w)+'" height="'+r2(h)+'" fill="'+(g.palette[i]||ROLE_FILL[c.role]||'#f2eedf')+'"'+(c.porch?' stroke="#6f9aa6" stroke-width="1"':'')+'/>';
   if(c.kind==='stairs'){const across=c.w>c.h;const n=Math.floor((across?c.w:c.h)/.9);for(let k=1;k<n;k++){const t=k*.9;svg+=across?ln(P(c.x+t,c.y),P(c.x+t,c.y+c.h),'stroke="#b9ae92" stroke-width="1"'):ln(P(c.x,c.y+t),P(c.x+c.w,c.y+t),'stroke="#b9ae92" stroke-width="1"')}}
   if(!c.label)return;const room=g.rooms[c.room],full=c.name.toUpperCase(),cx=x+w/2,cy=y+h/2;
   let size=Math.min(13,(w-6)/Math.max(3,full.length*.64),h/3.3),name=full;
-  if(size<6.5){const ab=ABBR.find(([rx])=>rx.test(c.name));if(ab){name=ab[1];size=Math.min(11,(w-3)/Math.max(2,name.length*.68),h/2.2)}}
+  if(size<6.5){const ab=ABBR.find(([rx])=>rx.test(c.name));if(ab){name=ab[1];size=Math.min(10,(w-3)/Math.max(2,name.length*.68),h/2.2)}}
+  if(size<4.5&&c.porch){name='PORCH';size=Math.min(w/4,h/2)}
   if(size<4.5||c.kind==='stairs'&&size<7)return;
-  const sizeLine=!c.hall&&size>=6.5&&h>=26&&w>=40,dimText=dim(c.w)+' × '+dim(c.h);
+  if(c.role==='laundry'&&w<65){name='LNDRY';size=8}
+  if(c.role==='closet'&&w<52){name='CLO';size=8}
+  const sizeLine=room.rs.length===1&&!c.hall&&size>=6.5&&h>=26&&w>=40,dimText=dim(c.w)+' × '+dim(c.h);
   labels+=tx(cx,cy+(sizeLine?-2:size/3),name,size,'#2b3a31','bold');
   if(sizeLine)labels+=tx(cx,cy+Math.min(13,size)+1,c.porch?dimText:dimText,Math.min(10.5,(w-6)/Math.max(6,dimText.length*.55)),'#556358')});
  for(const l of g.openLines)svg+=ln(P(l[0],l[1]),P(l[2],l[3]),'stroke="#c3b997" stroke-width="1" stroke-dasharray="4 3"');
@@ -142,7 +147,7 @@ renderPlan=function(){
  if(!s.layout){_renderPlan();return}
  const r=planSVG(s,true),L=s.layout;$('plan').setAttribute('viewBox',r.vb);$('plan').innerHTML=r.svg;
  const A=layoutAreas(L),tot=A.reduce((a,f)=>a+f.cond,0),cur=A[L.floor||0];
- $('metrics').innerHTML=[[fmt(cur.cond)+' ft²',L.floors.length>1?cur.name+' conditioned':'Conditioned'],[fmt(tot)+' ft²','All floors'],[fmt(cur.porch)+' ft²','Porch / deck'],[dim(lengths().reduce((a,b)=>a+b,0)),'Wall centerlines, all floors']].map(([v,l])=>'<div><b>'+v+'</b><small>'+l+'</small></div>').join('');
+ $('metrics').innerHTML=[[fmt(cur.cond)+' ft²',L.floors.length>1?cur.name+' conditioned':'Conditioned'],[fmt(tot)+' ft²','All floors'],[fmt(cur.porch)+' ft²','Porch / deck'],[dim(lengths().reduce((a,b)=>a+b,0)),'Estimated wall runs, all floors']].map(([v,l])=>'<div><b>'+v+'</b><small>'+l+'</small></div>').join('');
 }
 const _lengths=lengths;lengths=function(){if(!s.layout)return _lengths();const L=s.layout;return L.floors.flatMap((f,i)=>geometry({...s,layout:{...L,floor:i},rooms:summaryRooms(L,i)}).segments.map(([x,y,X,Y])=>Math.hypot(X-x,Y-y)))};
 // ---------- room bookkeeping ----------
@@ -236,9 +241,12 @@ function renderLayoutHome(h,place){
  let msg='Rendered '+h.id+' from its '+(raw.expanded?'saved':'published')+' floor plan: '+dim(L.W)+' × '+dim(L.D)+' conditioned footprint, '+fmt(tot)+' sf heated across '+L.floors.length+' floor'+(L.floors.length>1?'s ('+L.floors.map(f=>f.name).join(', ')+')':'')+'. '+(raw.notes||'')+' Rooms: '+roomReport()+'. Drag a wall with the Select tool, or say "add a closet to bedroom 2", "make the kitchen 2 ft wider", "mirror it".';
  if(place&&s.lot){msg+=' '+placeBest();document.querySelector('[data-page=site]').click()}else{if(place)msg+=' Enter a lot or pick a saved lot and I will place it.';changed();document.querySelector('[data-page=drawing]').click()}
  say('bot',msg)}
-function saveLayoutAsHome(name){if(!s.layout)return 'Render a saved home first, then save your edited version.';bakeLayout();const L=JSON.parse(JSON.stringify(s.layout));L.floor=0;
+function saveLayoutAsHome(name){if(!s.layout)return 'Render a saved home first, then save your edited version.';
+ const L=structuredClone(s.layout),xf=layoutXf(s);
+ for(const floor of L.floors)for(const room of floor.rooms)room.rects=room.rects.map(xf.rect);
+ L.W=s.w;L.D=s.d;L.floor=0;L.rot=0;L.flipX=false;
  const id=('MY-'+(name||s.layout.id).replace(/[^A-Za-z0-9]+/g,'-').toUpperCase()).slice(0,24),A=layoutAreas(L).reduce((a,f)=>a+f.cond,0),beds=L.floors.flatMap(f=>f.rooms).filter(r=>roleOf(r)==='bed'&&r.unit!=='B').length;
- s.customLayouts??={};s.customLayouts[id]={id,expanded:L,notes:'Edited from '+L.id+'.'};
+ s.customLayouts??={};L.id=id;s.customLayouts[id]={id,expanded:L,notes:'Edited from '+L.id+'.'};
  s.homes=s.homes.filter(h=>h.id!==id);s.homes.push({id,name:(name||'Edited '+L.id).slice(0,60),w:L.W,d:L.D,sq:fmt(A),beds:String(beds),stories:String(L.floors.length),units:L.units,note:'Edited from '+L.id+' in Planmill',mine:true});
  changed();return 'Saved as '+id+' in Saved homes ('+dim(L.W)+' × '+dim(L.D)+', '+fmt(A)+' sf). Render it any time from the Lot studio.'}
 function importLayoutJSON(text){let raw;try{raw=JSON.parse(text)}catch{return 'That is not valid JSON.'}const list=Array.isArray(raw)?raw:[raw];let n=0;
@@ -266,19 +274,27 @@ suggestions=function(){if(!s.layout)return _suggestions();const out=[],info=room
  return out.length?'Review of '+(s.layout.floors[s.layout.floor||0].name)+': '+out.join(' '):'Nothing obvious to fix on '+s.layout.floors[s.layout.floor||0].name+': rooms clear the IRC minimums, every bedroom has an outside wall and a closet, and there is a bath and laundry.'};
 // ---------- site plan with real footprint and irregular lots ----------
 const _siteSheet=siteSheet;
-siteSheet=function(){const l=s.lot;if(!l||(!l.poly&&!s.layout))return _siteSheet();
+siteSheet=function(){const l=s.lot;if(!l)return _siteSheet();
  const k=yardScale(),a=75,b=327,P=(x,y)=>[a+x*k,b-y*k],M=lotMask(l),poly=lotPoly(l);
  const path=pts=>'M '+pts.map(p=>P(...p).map(r2).join(' ')).join(' L ')+' Z';
  let svg='<path d="'+path(poly)+'" fill="#eff2e6" stroke="#254735" stroke-width="2"/>';
  let runs='';for(let j=0;j<M.ny;j++){let i=0;while(i<M.nx){if(!M.m[j*M.nx+i]){i++;continue}let e=i;while(e<M.nx&&M.m[j*M.nx+e])e++;const [x,y]=P(i*M.r,(j+1)*M.r);runs+='M '+r2(x)+' '+r2(y)+' h '+r2((e-i)*M.r*k)+' v '+r2(M.r*k)+' h '+r2(-(e-i)*M.r*k)+' Z ';i=e}}
  svg+='<path d="'+runs+'" fill="#dfe8cf" stroke="none"/>';
  for(const e of M.edges){const [x,y]=P(...e.a),[X,Y]=P(...e.b);svg+='<text x="'+r2((x+X)/2)+'" y="'+r2((y+Y)/2-4)+'" font-size="9" text-anchor="middle" fill="#5e6e58">'+dim(e.len)+(e.sb?' · '+e.side+' '+e.sb+'′':'')+'</text>'}
+ if(typeof currentFootprintFor==='function'&&!currentFootprintFor(s)){
+  svg+=yard2D(k);return {svg,msg:'Lot only · '+fmt(Math.abs(polyArea(poly)))+' ft². Select a home to check its placement.'}
+ }
  const H=housePieces(),fits=placementOK(M,l.x,l.y,H);
- for(const [x,y,w,h] of H.porch){const [px,py]=P(l.x+x,l.y+y+h);svg+='<rect x="'+r2(px)+'" y="'+r2(py)+'" width="'+r2(w*k)+'" height="'+r2(h*k)+'" fill="#d3e7ed" stroke="#6f9aa6"/>'}
+ for(const [x,y,w,h] of clearancePorches(s,H.porch)){const [px,py]=P(l.x+x,l.y+y+h);svg+='<rect x="'+r2(px)+'" y="'+r2(py)+'" width="'+r2(w*k)+'" height="'+r2(h*k)+'" fill="#d3e7ed" stroke="#6f9aa6"/>'}
  for(const [x,y,w,h] of H.cond){const [px,py]=P(l.x+x,l.y+y+h);svg+='<rect x="'+r2(px)+'" y="'+r2(py)+'" width="'+r2(w*k)+'" height="'+r2(h*k)+'" fill="'+(fits?'#bfd0b0':'#f0bfb0')+'" stroke="#294e3a" stroke-width=".8"/>'}
  svg+=label(a+l.w*k/2,b+22,'Front · '+(l.poly?'street side':dim(l.w)))+(l.poly?'':label(a+l.w*k/2,b-l.d*k-10,'Lot depth '+dim(l.d)));
+ const projection=projectionStudy(s);
+ if(projection.envelope){
+   const [x,y,w,h]=projection.envelope,[px,py]=P(x,y+h);
+   svg+='<rect x="'+px+'" y="'+py+'" width="'+w*k+'" height="'+h*k+'" fill="none" stroke="'+(projection.eavePass?'#104950':'#ce4b14')+'" stroke-width="2" stroke-dasharray="5 3"/>'
+ }
  svg+=yard2D(k);const area=Math.abs(polyArea(poly));
- return {svg,msg:(fits?'Footprint fits the entered setbacks.':'Footprint crosses an entered setback or lot line.')+' Lot '+fmt(area)+' ft² · '+ft2(area/43560)+' acres'+(l.poly?' · irregular, '+poly.length+' corners':'')+' · buildable '+fmt(M.free)+' ft² · largest clear rectangle '+M.rects[0]?.map(ft2).join(' × ')+' ft · footprint coverage '+ft2(100*H.cond.reduce((t,q)=>t+q[2]*q[3],0)/area)+'%.'+porchNote()+' Shaded green is buildable.'}};
+ return {svg,msg:(fits?'Footprint fits the entered setbacks.':'Footprint crosses an entered setback or lot line.')+' Lot '+fmt(area)+' ft² · '+ft2(area/43560)+' acres'+(l.poly?' · irregular, '+poly.length+' corners':'')+' · buildable '+fmt(M.free)+' ft² · largest clear rectangle '+M.rects[0]?.map(ft2).join(' × ')+' ft · footprint coverage '+ft2(100*H.cond.reduce((t,q)=>t+q[2]*q[3],0)/area)+'%.'+porchNote()+' '+projection.label+(ranchPlan(s)?' Shaded porch includes both positions, 6 in apart. Verify against plans.':'')+' Green shows the setback check only. Rear grade '+num(s.yard?.rise||0)+' ft relative to front.'}};
 const _fitOf=fitOf;fitOf=function(w,d){const l=s.lot;if(!l||!l.poly)return _fitOf(w,d);const M=lotMask(l);return maskFits(M,w,d)?'fits':maskFits(M,d,w)?'turn':'no'};
 const _buildable=buildable;buildable=function(){const l=s.lot;if(!l||!l.poly)return _buildable();return lotMask(l).rects[0]?.map(ft2)||[0,0]};
 const _siteCAD=siteCAD;siteCAD=function(){if(!s.lot||(!s.lot.poly&&!s.layout))return _siteCAD();const l=s.lot,data=[],group=(...v)=>data.push(...v),line=(layer,p,q)=>group(0,'LINE',8,layer,10,p[0]*12,20,p[1]*12,30,0,11,q[0]*12,21,q[1]*12,31,0),loop=(layer,pts)=>pts.forEach((p,i)=>line(layer,p,pts[(i+1)%pts.length]));
@@ -292,34 +308,45 @@ $('centerHome').onclick=()=>{const m=placeBest();$('fit').textContent=m};
 const _buildBook=buildBook;
 buildBook=function(){if(!s.layout)return _buildBook();const L=s.layout,sheets=[];
  if(s.lot)sheets.push(sheet('Site plan','C–101',diagram('0 0 680 380',siteSheet().svg),siteSheet().msg));
- const A=layoutAreas(L);L.floors.forEach((f,i)=>{const r=planSVG({...s,layout:{...L,floor:i},rooms:summaryRooms(L,i)},false);sheets.push(sheet(f.name,'A–10'+(i+1),diagram(r.vb,r.svg),'Plan '+L.id+' · '+fmt(A[i].cond)+' ft² conditioned'+(A[i].porch?' · '+fmt(A[i].porch)+' ft² porch/deck':'')+(A[i].garage?' · '+fmt(A[i].garage)+' ft² garage':'')+' · '+(getLayoutRaw(L.id)?.src||'layout edited in Planmill')+'.'))});
- sheets.push(sheet('Exterior elevations','A–201',envelope(),'Concept massing from the overall footprint: 8 ft walls, 6:12 gable, front at bottom of plan. Window and door heights are illustrative.'));
- sheets.push(sheet('Roof plan and building section','A–301',roofSheet(),'Schematic envelope over the overall footprint. Structural members, overhangs and foundations require project-specific design.'));
+ const A=layoutAreas(L);L.floors.forEach((f,i)=>{const r=planSVG({...s,layout:{...L,floor:i},rooms:summaryRooms(L,i)},false);sheets.push(sheet(f.name,'A–10'+(i+1),diagram(r.vb,r.svg),'Plan '+L.id+' · '+fmt(A[i].cond)+' ft² conditioned'+(A[i].porch?' · '+fmt(A[i].porch)+' ft² porch/deck':'')+(A[i].garage?' · '+fmt(A[i].garage)+' ft² garage':'')+' · Concept openings and swings. Verify schedule · '+(getLayoutRaw(L.id)?.src||'layout edited in Planmill')+'.'))});
+ referenceSheets(sheets);
  (s.refs||[]).forEach((r,i)=>{if(!r.lines.length&&!r.notes)return;sheets.push(sheet('Reference revision · '+r.name,'R–'+String(i+1).padStart(3,'0'),diagram('0 0 '+r.w+' '+r.h,traceSVG(r,true,false)),(r.notes||'Traced wall study.')+' · '+r.lines.length+' traced wall runs.'))});
  $('book').innerHTML=sheets.join('')};
 // ---------- wall dragging (Select tool) ----------
 let wallDrag=null;
 function planFeet(e){const p=new DOMPoint(e.clientX,e.clientY).matrixTransform($('plan').getScreenCTM().inverse()),scale=Math.min(620/s.w,385/s.d);return [(p.x-(800-s.w*scale)/2)/scale,(p.y-(540-s.d*scale)/2)/scale,scale]}
-$('plan').addEventListener('pointerdown',e=>{if(!s.layout||$('pen').value!=='Select')return;const [x,y,scale]=planFeet(e),g=geometry(s),tol=9/scale;let best=null;
+$('plan').addEventListener('pointerdown',e=>{if(!s.layout||$('pen').value!=='Move wall')return;const [x,y,scale]=planFeet(e),g=geometry(s),tol=9/scale;let best=null;
  g.segments.forEach(([a,b,A,B],i)=>{if(i>=g.types.length)return;const v=a===A,d=v?Math.abs(x-a):Math.abs(y-b),inRange=v?y>=Math.min(b,B)-.2&&y<=Math.max(b,B)+.2:x>=Math.min(a,A)-.2&&x<=Math.max(a,A)+.2;if(inRange&&d<tol&&(!best||d<best.d))best={d,o:v?'v':'h',c:v?a:b,lo:v?Math.min(b,B):Math.min(a,A),hi:v?Math.max(b,B):Math.max(a,A),t:g.types[i]}});
- if(!best)return;e.preventDefault();$('plan').setPointerCapture(e.pointerId);bakeLayout();const m=$('plan').getScreenCTM();wallDrag={...best,x,y,cx:e.clientX,cy:e.clientY,fpp:1/(scale*m.a),base:JSON.stringify(s.layout.floors),W:s.w,D:s.d,lot:s.lot?{x:s.lot.x,y:s.lot.y}:null,applied:0};$('editHint').textContent='Dragging '+(best.t==='ext'?'outside':'interior')+' wall. Release to keep it.'});
+ if(!best)return;
+ if(edits(s).some(item=>item.kind!=='Finish')){$('editHint').textContent='Review or remove placed items before moving this wall.';return}
+ if(best.t==='ext'||!sharedLine(s,best)){
+  $('editHint').textContent='Use Footprint to change exterior dimensions. Drag a shared interior wall here.';return
+ }
+ e.preventDefault();$('plan').setPointerCapture(e.pointerId);const before=structuredClone(s.layout);const m=$('plan').getScreenCTM();wallDrag={...best,before,x,y,cx:e.clientX,cy:e.clientY,fpp:1/(scale*m.a),W:s.w,D:s.d,lot:s.lot?{x:s.lot.x,y:s.lot.y}:null,applied:0};$('editHint').textContent='Dragging '+(best.t==='ext'?'outside':'interior')+' wall. Release to keep it.'});
 $('plan').addEventListener('pointermove',e=>{if(!wallDrag)return;const raw=(wallDrag.o==='v'?e.clientX-wallDrag.cx:e.clientY-wallDrag.cy)*wallDrag.fpp,delta=Math.round(raw*4)/4;if(delta===wallDrag.want)return;wallDrag.want=delta;
- const L=s.layout;L.floors=JSON.parse(wallDrag.base);L.W=wallDrag.W;L.D=wallDrag.D;s.w=wallDrag.W;s.d=wallDrag.D;if(wallDrag.lot){s.lot.x=wallDrag.lot.x;s.lot.y=wallDrag.lot.y}
- wallDrag.applied=moveWall(L,L.floor||0,wallDrag.o,wallDrag.c,wallDrag.lo,wallDrag.hi,delta);normalizeLayout();renderPlan();$('editHint').textContent='Wall moved '+(wallDrag.applied>0?'+':'')+wallDrag.applied+' ft'+(Math.abs(wallDrag.applied)<Math.abs(delta)-.01?' (limit: next room at its minimum)':'')+'. Footprint '+dim(s.w)+' × '+dim(s.d)+'.'});
-function endDrag(){if(!wallDrag)return;const d=wallDrag.applied;wallDrag=null;if(Math.abs(d)>.01){s.rooms=summaryRooms(s.layout);controls();changed();$('editHint').textContent='Wall moved '+Math.abs(d)+' ft. Undo by dragging it back. Room sizes: '+roomReport()+'.'}else{renderPlan()}}
+ s.layout=structuredClone(wallDrag.before);
+ const next=tryWall(s,wallDrag,delta);
+ wallDrag.applied=next?delta:0;
+ if(next)s.layout=next;
+ renderPlan();$('editHint').textContent=next?'Shared wall moved '+dim(Math.abs(delta))+'. Release to apply.':'Wall unchanged. Check adjacent rooms.'
+});
+function endDrag(e){
+ if(!wallDrag)return;
+ const drag=wallDrag;wallDrag=null;
+ if(e.type==='pointercancel'||!drag.applied||!valid(s)){
+   s.layout=drag.before;s.w=drag.W;s.d=drag.D;if(drag.lot)Object.assign(s.lot,drag.lot);
+   renderPlan();$('editHint').textContent='Wall unchanged.';return
+ }
+ const prev={layout:drag.before,w:drag.W,d:drag.D,lot:drag.lot};
+ s.rooms=summaryRooms(s.layout);rememberFloor(prev);controls();changed();
+ $('editHint').textContent='Moved '+dim(Math.abs(drag.applied))+'. Review the shared wall and lot fit.'
+}
 $('plan').addEventListener('pointerup',endDrag);$('plan').addEventListener('pointercancel',endDrag);
 // ---------- panel ----------
-function renderLayoutPanel(){const on=!!s.layout,L=s.layout;$('genPanel').hidden=on;$('layoutPanel').hidden=!on;$('floorBar').hidden=!on;
- const head=document.querySelector('#drawing .bar b');if(head)head.textContent=on?L.floors[L.floor||0].name:'Ground floor';
- if(!on){$('layoutPanel').innerHTML='';$('floorBar').innerHTML='';return}
- $('floorBar').innerHTML=(L.floors.length>1?L.floors.map((f,i)=>'<button data-floor="'+i+'" aria-pressed="'+(i===(L.floor||0))+'">'+escapeHTML(f.name)+'</button>').join(''):'')+'<button data-lay="mirror">Mirror</button><button data-lay="rotate">Rotate 90°</button><button data-lay="best"'+(s.lot?'':' disabled')+'>Best spot on lot</button><button data-lay="save">Save as my plan</button><small>Select tool: drag any wall to move it.</small>';
- const info=roomInfo().filter(o=>o.r.kind!=='porch'&&o.r.kind!=='stairs'),A=layoutAreas(L);
- $('layoutPanel').innerHTML='<p class="minor"><b>'+escapeHTML(L.id)+'</b> · '+escapeHTML(getLayoutRaw(L.id)?.src||'edited layout')+'. '+escapeHTML(L.notes||'')+'</p><div class="tablewrap"><table class="areas"><tr><th>Room</th><th>Size</th><th>ft²</th></tr>'+info.map(o=>'<tr><td>'+escapeHTML(o.r.n)+(L.units>1&&o.r.unit?' <small>'+o.r.unit+'</small>':'')+'</td><td>'+dim(o.main.w)+' × '+dim(o.main.h)+'</td><td>'+Math.round(o.area)+'</td></tr>').join('')+A.map(f=>'<tr class="tot"><td>'+escapeHTML(f.name)+'</td><td>conditioned'+(f.porch?' · porch '+fmt(f.porch):'')+(f.garage?' · garage '+fmt(f.garage):'')+'</td><td>'+fmt(f.cond)+'</td></tr>').join('')+'</table></div><p class="minor note">Ask: “add a closet to bedroom 2”, “remove the dining”, “make the kitchen 2 ft wider”, “rename bedroom 3 to office”, “add an office on the rear”, “second floor”. Sizes are scaled from the published drawing (±1 ft); confirm with the plan seller’s construction set.</p><button id="toGenerator">Use the simple generator instead</button>';
- $('toGenerator').onclick=()=>say('bot',exitLayout())}
 $('floorBar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.floor!==undefined){setFloor(+b.dataset.floor);return}const a=b.dataset.lay;let m='';
  if(a==='mirror')m=mirrorLayout();if(a==='rotate'){rotateHouse();return}if(a==='best')m=placeBest();if(a==='save'){pmPrompt('Save as my plan','Name for this plan','Edited '+s.layout.id).then(n=>{if(n)say('bot',saveLayoutAsHome(n))});return}if(m)say('bot',m)});
 const _rotateHouse=rotateHouse;rotateHouse=function(){if(!s.layout)return _rotateHouse();const L=s.layout;L.rot=((L.rot||0)+1)%4;const w=s.d,d=s.w;s.w=w;s.d=d;$('width').value=w;$('depth').value=d;s.rooms=summaryRooms(L);changed();say('bot','House turned a quarter: '+dim(w)+' × '+dim(d)+'. The front now faces the '+frontSide(L.rot)+' of the drawing.'+(s.lot?' Lot fit: '+(houseFits()?'fits':'crosses a setback; try "find the best spot"')+'.':''))};
-const _refreshL=refreshExtensions;refreshExtensions=function(){_refreshL();renderLayoutPanel();renderShapeBox()};
+const _refreshL=refreshExtensions;refreshExtensions=function(){_refreshL();renderShapeBox()};
 // ---------- lot shape panel ----------
 function renderShapeBox(){const l=s.lot,m=s.lotMeta||{};if(!$('polyInput'))return;if(document.activeElement!==$('polyInput'))$('polyInput').value=l?.poly?l.poly.map(p=>p.join(',')).join(' '):'';$('polyParcel').hidden=!m.poly;$('polyClear').disabled=!l?.poly}
 $('polyApply').onclick=()=>{const pts=$('polyInput').value.trim().split(/\s+/).map(t=>t.split(',').map(Number)).filter(p=>p.length===2&&p.every(Number.isFinite));$('polyMsg').textContent=pts.length>=3?setLotShape(pts):'Enter at least three x,y corners separated by spaces.'};

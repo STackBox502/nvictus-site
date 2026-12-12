@@ -11,7 +11,7 @@ const LDC={
 const ZONES=Object.keys(LDC.N);
 const FORMS={N:'Neighborhood',TN:'Traditional Neighborhood',TNZD:'Traditional Neighborhood Zoning District',VC:'Village Center',TMC:'Traditional Marketplace Corridor',TW:'Traditional Workplace',SMC:'Suburban Marketplace Corridor',SW:'Suburban Workplace',RC:'Regional Center',TC:'Town Center',C:'Campus',D:'Downtown',CFD:'Campus'};
 const formName=f=>FORMS[f]||f||'unknown';
-const presetFor=(z,f)=>(LDC[f]||LDC.N)[z]||null;
+const presetFor=(z,f)=>LDC[f]?.[z]||null;
 // Table 5.3.1 sets a minimum each side and a total for R-E to R-3; the larger yard goes on the right until a survey says which side.
 const sidePair=p=>{const tot=+((String(p[5]||'').match(/total ([\d.]+)/)||[])[1]||0);return [p[1],Math.max(p[1],ft2(tot-p[1]))]};
 const normZone=z=>{if(!z)return '';z=String(z).toUpperCase().replace(/\s+/g,'');if(/^[RU][A-Z0-9]/.test(z)&&!z.includes('-'))z=z[0]+'-'+z.slice(1);return z};
@@ -37,14 +37,14 @@ const ft2=n=>Number(n.toFixed(2));
 function lsState(){
  if(!Array.isArray(s.lots))s.lots=SEED_LOTS.map(l=>({id:uid(),...l,created:'2026-12-03'}));
  if(!Array.isArray(s.homes))s.homes=[];
- if(!Array.isArray(s.chat))s.chat=[{who:'bot',text:'Lot assistant ready. Tell me a lot ("60 x 150, R-5, traditional neighborhood"), pick a saved lot, or type an address and press Pull from LOJIC. I answer from the lot and plan you have loaded and from your saved lot references.'}];
- if(!s.lotMeta||typeof s.lotMeta!=='object')s.lotMeta={address:'',zip:'',zoning:'',form:'N',source:''};
+ if(!Array.isArray(s.chat))s.chat=[];
+  if(!s.lotMeta||typeof s.lotMeta!=='object')s.lotMeta={address:'',zip:'',zoning:'',form:'',source:''};
 }
 function lsValidate(v){
  const str=x=>typeof x==='string'&&x.length<=4000,numOk=x=>Number.isFinite(x)&&x>=0&&x<=1e9;
  if(v.lots!==undefined&&!(Array.isArray(v.lots)&&v.lots.length<=500&&v.lots.every(l=>l&&str(l.addr)&&numOk(l.w||0)&&numOk(l.d||0))))delete v.lots;
  if(v.homes!==undefined&&!(Array.isArray(v.homes)&&v.homes.length<=500&&v.homes.every(h=>h&&str(h.name)&&numOk(h.w)&&numOk(h.d))))delete v.homes;
- if(v.chat!==undefined&&!(Array.isArray(v.chat)&&v.chat.length<=200&&v.chat.every(m=>m&&['me','bot'].includes(m.who)&&str(m.text))))delete v.chat;
+ if(v.chat!==undefined&&!(Array.isArray(v.chat)&&v.chat.length<=200&&v.chat.every(m=>m&&['me','bot'].includes(m.who)&&typeof m.text==='string'&&m.text.length<=12000)))delete v.chat;
  if(v.lotMeta!==undefined&&(typeof v.lotMeta!=='object'||v.lotMeta===null))delete v.lotMeta;
 }
 // All homes: catalog studies plus the ones Chris adds.
@@ -54,7 +54,7 @@ const FIT_TEXT={fits:'Fits',turn:'Fits turned',no:'Too big',unknown:'Enter lot'}
 function buildable(){const l=s.lot;return l?[ft2(l.w-l.left-l.right),ft2(l.d-l.front-l.rear)]:null}
 // ---------- lot actions ----------
 function applyLot(w,d,front,side,rear,hx,hy){
- if(!(w>0&&d>0))return false;
+ if(!(w>0&&d>0&&w<=100000&&d<=100000))return false;
  const [sl,sr]=Array.isArray(side)?side:[side,side],l={w:ft2(w),d:ft2(d),front:ft2(front),rear:ft2(rear),left:ft2(sl),right:ft2(sr),x:0,y:0};
  if(l.left+l.right>=l.w||l.front+l.rear>=l.d)return false;
  l.x=hx!==undefined?hx:Math.max(0,ft2(l.left+(l.w-l.left-l.right-s.w)/2));l.y=hy!==undefined?hy:l.front;
@@ -62,26 +62,18 @@ function applyLot(w,d,front,side,rear,hx,hy){
 }
 function presetSetbacks(){const p=presetFor(s.lotMeta.zoning,s.lotMeta.form)||LDC.N['R-4'];return p}
 function applyPresetToLot(){const p=presetSetbacks();if(!s.lot){say('bot','Enter lot width and depth first, or pick a saved lot.');return}const l=s.lot;l.front=p[0];l.left=p[1];l.right=sidePair(p)[1];l.rear=p[2];if(l.left+l.right>=l.w||l.front+l.rear>=l.d){say('bot','Those setbacks leave no buildable area on a '+l.w+' × '+l.d+' lot.');return}saveLotInputs();changed();say('bot','Setbacks set from the LDC table for '+(s.lotMeta.zoning||'R-4')+' in the '+formName(s.lotMeta.form)+' form district: front '+p[0]+', sides '+(sidePair(p)[1]>p[1]?p[1]+' and '+sidePair(p)[1]+' (total '+(p[1]+sidePair(p)[1])+')':p[1])+', rear '+p[2]+' ft.')}
-function loadSavedLot(l){
- s.lotMeta={...s.lotMeta,address:l.addr,zip:l.zip||'',zoning:l.z||'',form:l.f||'N',source:l.source||'',area:l.area||(l.w&&l.d?l.w*l.d:undefined),lotId:l.id,ask:l.ask,sale:l.sale};
- const p=presetFor(l.z,l.f)||LDC.N['R-4'];let msg='Loaded '+l.addr+' ('+(l.zip||'')+', '+l.size+'). ';
- if(l.w&&l.d){applyLot(l.w,l.d,p[0],sidePair(p),p[2]);msg+='Lot '+l.w+' × '+l.d+' ft with '+l.z+' setbacks preset (front '+p[0]+', sides '+(sidePair(p)[1]>p[1]?p[1]+' and '+sidePair(p)[1]+' (total '+(p[1]+sidePair(p)[1])+')':p[1])+', rear '+p[2]+'). '}
- else if(l.area){const guess=guessDims(l.area);applyLot(guess[0],guess[1],p[0],sidePair(p),p[2]);msg+='No width and depth recorded; drawn as an estimated '+guess[0]+' × '+guess[1]+' ft rectangle from '+fmt(l.area)+' sq ft. Pull the parcel from LOJIC for the real shape. '}
- msg+='Zoning '+(l.z||'unknown')+' is '+(/LOJIC/.test(l.source||'')?'sourced':'an assumption')+'. '+l.note;
- changed();say('bot',msg);
-}
-function guessDims(area){const w=Math.round(Math.sqrt(area/1.6)/5)*5||50;return [w,ft2(area/w)]}
+function loadSavedLot(l){selectLot(l);say('bot',$('notice').textContent)}
 function saveCurrentLot(){
  if(!s.lot){say('bot','There is no lot to save yet.');return}
  const m=s.lotMeta,l=s.lot,addr=m.address||('Lot '+l.w+' × '+l.d);
- const entry={id:uid(),addr,zip:m.zip||'',size:l.w+' × '+l.d+' ft',w:l.w,d:l.d,area:ft2(l.w*l.d),ask:m.ask||'',sale:m.sale||'',tag:m.zoning?m.zoning+' · '+formName(m.form):'',note:m.notes||'',z:m.zoning||'',f:m.form||'N',source:m.source||'entered by hand',created:new Date().toISOString().slice(0,10),parcel:m.parcel,flood:m.flood,overlay:m.overlay};
+ const entry={id:uid(),addr,zip:m.zip||'',size:l.w+' × '+l.d+' ft',w:l.w,d:l.d,shape:structuredClone(l),area:ft2(Math.abs(polyArea(lotPoly(l)))),ask:m.ask||'',sale:m.sale||'',tag:m.zoning?m.zoning+' · '+formName(m.form):'',note:m.notes||'',z:m.zoning||'',f:m.form||'',source:m.source||'entered by hand',created:new Date().toISOString().slice(0,10),parcel:m.parcel,flood:m.flood,overlay:m.overlay};
  const i=s.lots.findIndex(x=>x.addr.toLowerCase()===addr.toLowerCase());if(i>=0){entry.id=s.lots[i].id;s.lots[i]={...s.lots[i],...entry};say('bot','Updated '+addr+' in Saved lots.')}else{s.lots.unshift(entry);say('bot','Saved '+addr+' to Saved lots.')}
- m.lotId=entry.id;changed();
+ m.lotId=entry.id;pjProject().lotId=entry.id;changed();
 }
 // ---------- home actions ----------
 function useHome(h,place){
  const w=ft2(h.w),d=ft2(h.d);if(!(w>=8&&w<=200&&d>=8&&d<=200)){say('bot',h.name+' is '+w+' × '+d+' ft, outside the 8–200 ft drawing range.');return}
- const next={...s,w,d,title:s.title};
+ const next={...s,w,d,layout:undefined,title:s.title};pjProject().plan=h.id;
  try{geometry(next)}catch{say('bot','That footprint cannot hold the current room list; reduce rooms first.');return}
  s=next;$('width').value=w;$('depth').value=d;s.lotMeta.home=h.id+' · '+h.name;
  let msg='Footprint set to '+h.id+': '+w+' × '+d+' ft. The floor plan now draws at this size.';
@@ -120,7 +112,7 @@ function roomReport(){try{const g=geometry(s);return g.cells.map(c=>c.name+' '+r
 function renderHome(h,place){
  if(typeof getLayoutRaw==='function'&&getLayoutRaw(h.id)){renderLayoutHome(h,place);return}
  const w=ft2(h.w),d=ft2(h.d),rooms=programFor(h),name=h.id+' · '+h.name;
- const next={...s,w,d,rooms,title:s.title,brief:h.name+' — '+rooms.length+' ground-floor rooms derived from '+(h.beds||'?')+' beds, '+(h.sq||'?')+' sq ft, '+(h.units>1?h.units+' units':'single family')+'.'};
+ const next={...s,w,d,layout:undefined,rooms,title:s.title,brief:h.name+' — '+rooms.length+' ground-floor rooms derived from '+(h.beds||'?')+' beds, '+(h.sq||'?')+' sq ft, '+(h.units>1?h.units+' units':'single family')+'.'};
  if(!applyPlan(next,name))return;
  s.lotMeta.home=name;if(typeof pjProject==='function')pjProject().plan=h.id;let msg='Rendered '+h.id+' as a '+w+' × '+d+' ft ground floor with '+rooms.length+' rooms: '+rooms.map(r=>r[0]).join(', ')+'. '+(parseInt(h.stories)>1?'Upper-floor bedrooms are not drawn (single-story engine); only one bedroom is placed downstairs. ':'')+'Room sizes: '+roomReport()+'. Say "bigger by 150 sq ft", "add a closet" or "remove the dining" to change it.';
  if(place&&s.lot){const l=s.lot,f=fitOf(w,d);l.x=Math.max(0,ft2(l.left+(l.w-l.left-l.right-w)/2));l.y=l.front;saveLotInputs();changed();msg+=' Placed at the front setback, centered between side yards: '+(f==='fits'?'it fits as published.':f==='turn'?'it fits only after a quarter turn; use Rotate house.':'it exceeds the buildable rectangle; try a narrower plan.');document.querySelector('[data-page=site]').click()}
@@ -174,6 +166,7 @@ function boundingDims(rings){
 }
 async function lookup(addressText){
  const q=normAddress(addressText);if(!q){setLookup('Type an address first.');return}
+ routeProperty(addressText);const token=++lookupGeneration,owner=activeId,meta=s.lotMeta,prior=meta.address;const validLookup=()=>owner===activeId&&token===lookupGeneration&&meta===s.lotMeta&&prior===meta.address;let loaded=false;
  setLookup('Searching LOJIC for '+q+'…');$('lsPull').disabled=true;
  const rec={address:addressText.trim(),fetched:new Date().toISOString().slice(0,10),source:'LOJIC Open Data (address point)',flags:[]};
  try{
@@ -182,20 +175,21 @@ async function lookup(addressText){
   // LOJIC writes numbered roads as "SYLVANIA NO 4 RD"; people write "Sylvania 4 Rd". Retry with NO, then on house number + first street word.
   if(!a.features?.length){const q2=q.replace(/^(\d+[A-Z]?\s+.+?)\s+(\d+)\s+(RD|ST|LN|AVE|DR|PIKE|CT|WAY)\b/,'$1 NO $2 $3');if(q2!==q)a=await find("FULL_ADDRESS LIKE '"+q2+"%'")}
   if(!a.features?.length){const m=q.match(/^(\d+[A-Z]?)\s+([A-Z]+)/);if(m){const b=await find("FULL_ADDRESS LIKE '"+m[1]+' '+m[2]+"%'");const want=q.replace(/^\S+\s+/,'').split(/\s+/);const hits=(b.features||[]).filter(f=>want.every(w=>f.attributes.FULL_ADDRESS.split(/\s+/).includes(w)));if(hits.length===1)a={features:hits};else if(b.features?.length)throw Object.assign(Error('No exact match for "'+q+'". LOJIC has: '+b.features.slice(0,6).map(f=>f.attributes.FULL_ADDRESS).join('; ')+'. Type one of those.'),{soft:true})}}
-  const f=a.features?.[0];if(!f)throw Object.assign(Error('No LOJIC address point matched "'+q+'". Try the house number and street name only, e.g. 6313 Utica Rd.'),{soft:true});
+  const exact=a.features?.filter(it=>propertyKey(it.attributes.FULL_ADDRESS)===propertyKey(addressText));if(exact?.length)a.features=exact;const f=a.features?.[0];if(!f)throw Object.assign(Error('No LOJIC address point matched "'+q+'". Try the house number and street name only, e.g. 6313 Utica Rd.'),{soft:true});
   const t=f.attributes;Object.assign(rec,{address:t.FULL_ADDRESS,zip:t.ZIPCODE,parcel:t.PARCELID,zoning:normZone(t.ZONING_CODE),zoneName:t.ZONE_NAME,form:(t.DISTRICT_ABBR||'').trim()||'N',overlay:(t.OVERLAYS_NAME||'').trim(),historic:((t.HISTDIST_NAME||'').trim()+' '+(t.PRESDIST_NAME||'').trim()).trim(),urbanRenewal:(t.URBRENEW_NAME||'').trim(),neighborhood:(t.NH_NAME||'').trim(),municipality:t.MUNI_NAME,council:t.COUNDIST,fire:t.FIREDIST,lat:t.LATITUDE,lon:t.LONGITUDE});if(Number.isFinite(f.geometry?.x))rec.addrPt=[f.geometry.x,f.geometry.y];
-  if(a.features.length>1)rec.flags.push(a.features.length+' address points matched; showing '+t.FULL_ADDRESS+'.');
+  if(a.features.length>1&&!a.features.every(o=>o.attributes.PARCELID===t.PARCELID))throw Object.assign(Error('Multiple parcels matched. Enter the full address.'),{soft:true});if(a.features.length>1)rec.flags.push(a.features.length+' address points matched; showing '+t.FULL_ADDRESS+'.');
   try{const p=await arc('OpenDataPVA',1,{where:"PARCELID='"+t.PARCELID+"'",outFields:'PARCELID,PIN,SHAPE.AREA,SHAPE.LEN',returnGeometry:'true',outSR:'2246'});const pf=p.features?.[0];if(pf){rec.area=ft2(pf.attributes['SHAPE.AREA']||pf.attributes.SHAPE_AREA||0);rec.perimeter=ft2(pf.attributes['SHAPE.LEN']||pf.attributes.SHAPE_LEN||0);rec.pin=pf.attributes.PIN;const dims=pf.geometry?.rings?boundingDims(pf.geometry.rings):null;if(dims){rec.estW=dims[0];rec.estD=dims[1];rec.rings=pf.geometry.rings.length;try{rec.poly=parcelPoly(pf.geometry.rings,rec.addrPt)}catch{}}}else rec.flags.push('Parcel polygon not found for parcel '+t.PARCELID+'.')}catch(e){rec.flags.push('Parcel layer unavailable ('+e.message+').')}
   try{const fl=await Promise.race([fetchJSON('https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28/query?'+new URLSearchParams({f:'json',geometry:t.LONGITUDE+','+t.LATITUDE,geometryType:'esriGeometryPoint',inSR:'4326',spatialRel:'esriSpatialRelIntersects',outFields:'FLD_ZONE,ZONE_SUBTY,SFHA_TF',returnGeometry:'false'})),new Promise((_,rej)=>setTimeout(()=>rej(Error('timeout')),8000))]);const z=fl.features?.[0]?.attributes;rec.flood=z?(z.FLD_ZONE+(z.ZONE_SUBTY?' · '+z.ZONE_SUBTY:'')+(z.SFHA_TF==='T'?' · special flood hazard area':'')):'No NFHL flood zone polygon at this point'}catch(e){rec.flood='Not checked (FEMA service unreachable from this page). Open the FEMA map link.'}
+  if(!validLookup())return false;if(meta.parcel&&rec.parcel!==meta.parcel)throw Object.assign(Error('Parcel differs from saved project. Check the address.'),{soft:true});loaded=true;
   s.lotMeta={...s.lotMeta,...rec,ask:s.lotMeta.ask,sale:s.lotMeta.sale,notes:s.lotMeta.notes};changed();
   setLookup('LOJIC record loaded for '+rec.address+'.');
   say('bot',lotRecordText(rec)+(rec.estW?' Press Apply parcel to lot to draw it as '+rec.estW+' × '+rec.estD+' ft with '+(rec.zoning||'R-4')+' setbacks.':' No parcel dimensions came back, so enter width and depth by hand.'));
  }catch(e){
-  const soft=e.soft;s.lotMeta={...s.lotMeta,address:addressText.trim()};persist();
+  if(!validLookup())return false;const soft=e.soft;s.lotMeta={...s.lotMeta,address:addressText.trim()};persist();
   setLookup(soft?e.message:'Could not reach LOJIC from this page ('+e.message+'). Open LOJIC Online or the PVA search below, then type the zoning, form district, width and depth here.');
   if(!soft)say('bot','LOJIC did not answer from this page. That usually means the browser blocked the cross-site request. Use the LOJIC Online link, read zoning, form district and parcel size there, and tell me: "lot is 70 x 137, R-4, neighborhood form".');
  }
- $('lsPull').disabled=false;renderLotStudio();
+ $('lsPull').disabled=false;renderLotStudio();return loaded;
 }
 function lotRecordText(m){
  const parts=[m.address+(m.zip?', '+m.zip:'')+'.'];
@@ -218,10 +212,10 @@ function nextSteps(){const m=s.lotMeta;return 'For '+(m.address||'this lot')+': 
 function lotSummary(){const l=s.lot,m=s.lotMeta;if(!l)return 'No lot loaded.';const b=buildable();return (m.address||'Current lot')+': '+l.w+' × '+l.d+' ft ('+fmt(l.w*l.d)+' sq ft), setbacks front '+l.front+' / sides '+l.left+' & '+l.right+' / rear '+l.rear+', buildable '+b[0]+' × '+b[1]+' ft. House '+s.w+' × '+s.d+' ft at '+l.x+' ft from left, '+l.y+' ft from front: '+(fitOf(s.w,s.d)==='fits'?'fits.':'does not fit as placed.')+(m.ask?' Ask '+m.ask+'.':'')+(m.sale?' Your est. sale '+m.sale+'.':'')}
 function findLots(t){return s.lots.filter(l=>{const k=l.addr.toLowerCase();return k.split(' ').some(w=>w.length>3&&t.includes(w))})}
 function reply(text){
- const t=text.toLowerCase(),out=[];const m=s.lotMeta;
+ const t=text.toLowerCase(),out=[];let m=s.lotMeta;
  const dims=t.match(/(\d+(?:\.\d+)?)\s*(?:ft|feet|')?\s*(?:x|×|by)\s*(\d+(?:\.\d+)?)/);const z=t.match(/\b(r-?\s?[1-8][ab]?|u-?n)\b/i);const tn=/traditional/.test(t);const nb=/suburban|neighborhood form|\bnf\b|neighbourhood form/.test(t)&&!tn;
  const addrM=text.match(/\b(\d{1,6}\s+[A-Za-z0-9 .'-]+?(?:\s(?:Rd|Road|Ave|Avenue|Ln|Lane|Dr|Drive|St|Street|Ct|Court|Blvd|Pl|Cir|Pkwy|Way|Ter|Hwy|Trl|Pike)\b\.?))/i);
- const lotsHit=findLots(t);
+ const lotsHit=findLots(t);if(lotsHit.length&&/load|open|use|switch|show|pull up|go to/.test(t)){const matches=addrM?lotsHit.filter(l=>propertyKey(l.addr)===propertyKey(addrM[1])):lotsHit;if(matches.length!==1)return 'Use the full saved address to select one lot.';loadSavedLot(matches[0]);return null}if(addrM&&!lotsHit.length){routeProperty(addrM[1].trim());m=s.lotMeta}
  let patch=false;
  if(z){const code=normZone(z[1]);if(LDC.N[code]){m.zoning=code;patch=true;out.push('Zoning set to '+code+'.')}}
  if(tn){m.form='TN';patch=true;out.push('Form district set to Traditional Neighborhood.')}else if(nb){m.form='N';patch=true;out.push('Form district set to Neighborhood.')}
@@ -230,9 +224,8 @@ function reply(text){
  else if(patch&&s.lot){const p=presetFor(m.zoning,m.form);if(p){const l=s.lot;l.front=p[0];l.left=p[1];l.right=sidePair(p)[1];l.rear=p[2];saveLotInputs();out.push('Setbacks refreshed from the LDC table: front '+p[0]+', sides '+(sidePair(p)[1]>p[1]?p[1]+' and '+sidePair(p)[1]+' (total '+(p[1]+sidePair(p)[1])+')':p[1])+', rear '+p[2]+' ft.')}}
  if(/sewer|septic/.test(t)){m.notes=((m.notes||'')+' '+text).trim();patch=true;out.push(/no sewer|septic/.test(t)?'Noted: septic. Budget $7,000 to $15,000 of extra site cost (estimate) and confirm the health department perc requirement.':'Noted: sewer at the street. Confirm the MSD tap fee and any capacity charge before closing.')}
  if(addrM&&!lotsHit.length){m.address=addrM[1].trim();$('lsAddress').value=m.address;patch=true;out.push('Address set to '+m.address+'. Press Pull from LOJIC, or say "look it up".')}
- if(/look it up|pull|lojic|fetch/.test(t)&&(m.address||$('lsAddress').value)){out.push('Pulling '+(m.address||$('lsAddress').value)+' from LOJIC…');setTimeout(()=>lookup(m.address||$('lsAddress').value),50)}
- if(lotsHit.length&&/load|open|use|switch|show|pull up|go to/.test(t)){loadSavedLot(lotsHit[0]);return out.length?out.join(' '):null}
- else if(lotsHit.length){const l=lotsHit[0];out.push(l.addr+' ('+l.zip+'): '+l.size+', ask '+l.ask+', est. sale '+l.sale+'. '+l.note+' Say "load '+l.addr+'" to work on it.')}
+ if(/look it up|pull|lojic|fetch/.test(t)&&(m.address||$('lsAddress').value)){out.push('Pulling '+(m.address||$('lsAddress').value)+' from LOJIC…');setTimeout(()=>{if(m===s.lotMeta)lookup(m.address||$('lsAddress').value)},50)}
+ if(lotsHit.length){const l=lotsHit[0];out.push(l.addr+' ('+l.zip+'): '+l.size+', ask '+l.ask+', est. sale '+l.sale+'. '+l.note+' Say "load '+l.addr+'" to work on it.')}
  const grow=t.match(/(bigger|larger|grow|increase|expand|add)\D{0,20}?(\d[\d,]*)\s*(?:sq\.?\s?ft|sf|square)/),shrink=t.match(/(smaller|shrink|reduce|decrease|cut|take off|remove)\D{0,20}?(\d[\d,]*)\s*(?:sq\.?\s?ft|sf|square)/),target=t.match(/(?:make it|to|footprint of|total)\s*(\d[\d,]*)\s*(?:sq\.?\s?ft|sf|square)/),wd=t.match(/\b(width|depth)\s*(?:to|of|=)?\s*(\d+(?:\.\d+)?)/);
  if(!dims&&(grow||shrink||target||wd)){const o=wd?{[wd[1]]:+wd[2]}:target&&!grow&&!shrink?{target:+target[1].replace(/,/g,'')}:{delta:(grow?1:-1)*+(grow||shrink)[2].replace(/,/g,'')};const r=resizeFootprint(o);if(r)out.push(r);return out.join(' ')||null}
  const renderM=t.match(/\b(render|draw|build|generate)\b/);const homeHit=allHomes().find(h=>t.includes(h.id.toLowerCase()))||(renderM?allHomes().find(h=>h.mine&&t.includes(h.name.toLowerCase().slice(0,12))):null);
@@ -248,7 +241,7 @@ function reply(text){
  if(/verify|next step|what next|check list|checklist|confirm what/.test(t))out.push(nextSteps());
  if(/summary|status|where are we|current lot/.test(t))out.push(lotSummary());
  if(/compare|rank|best lot|cheapest/.test(t)&&!lotsHit.length){const priced=s.lots.filter(l=>/\$\d/.test(l.ask)).map(l=>({l,n:+l.ask.replace(/[^\d]/g,'')})).sort((a,b)=>a.n-b.n);out.push('Cheapest saved lots by asking price: '+priced.slice(0,5).map(x=>x.l.addr+' '+x.l.ask).join('; ')+'. Price and spread math lives in your Clayton vs Stick sheet and the Deal Analyzer.')}
- if(/save/.test(t)&&/lot/.test(t)){saveCurrentLot();return out.length?out.join(' '):null}
+ if(/\bsave\b/.test(t)&&/lot/.test(t)){saveCurrentLot();return out.length?out.join(' '):null}
  if(/rotate|turn the house/.test(t)){rotateHouse();return out.length?out.join(' '):null}
  if(/center/.test(t)&&s.lot){$('centerHome').click();out.push('House centered inside the setbacks.')}
  if(patch)changed();
@@ -294,7 +287,7 @@ async function askClaude(text){
  for(const m of s.chat.slice(-14))if(!m.live)turns.push({role:m.who==='me'?'user':'assistant',content:m.text});
  if(turns[turns.length-1].role!=='user')turns.push({role:'user',content:text});
  const live={who:'bot',text:'Thinking…',live:true};s.chat.push(live);renderChat();
- chatCtl=new AbortController();$('lsStop').hidden=false;$('lsSend').disabled=true;
+ chatCtl=new AbortController();$('lsStop').hidden=false;$('pjFill').disabled=true;
  const opts={...modelOpts(),signal:chatCtl.signal,tools:TOOLS,onText:({text})=>{live.text=text;renderChat()}};
  try{let r;try{r=await sampleFn(turns,opts)}catch(e1){if(e1?.code!=='tools_unavailable')throw e1;delete opts.tools;opts.cache=false;r=await sampleFn(turns,opts)}live.text=r.text+(r.truncated?' [cut short]':'');delete live.live;$('lsModelNote').textContent='Answered by '+(r.modelApplied||r.modelTierApplied+' tier');persist();renderChat()}
  catch(e){const code=e?.code||'upstream_error';if(e?.text){live.text=e.text;delete live.live}else s.chat.splice(s.chat.indexOf(live),1);
@@ -303,7 +296,7 @@ async function askClaude(text){
   else if(code==='rate_limited'){say('bot','Claude is rate-limited right now'+(e.reason==='usage_limit'?' (your usage limit)':'')+'. Try again in a bit, or keep going with the built-in rules: '+reply(text))}
   else{say('bot','Claude call failed ('+code+'). Built-in answer: '+reply(text))}
  }
- finally{chatCtl=null;$('lsStop').hidden=true;$('lsSend').disabled=false}
+ finally{chatCtl=null;$('lsStop').hidden=true;$('pjFill').disabled=false}
 }
 $('lsStop').onclick=()=>chatCtl?.abort();
 $('lsModel').onchange=e=>{localStorage.setItem(MODEL_KEY,e.target.value);$('lsModelNote').textContent=''};
@@ -329,22 +322,22 @@ function renderHomes(){
  $('lsHomes').innerHTML=homes.map(h=>{const f=fitOf(h.w,h.d),k=Math.min(100/Math.max(h.w,h.d),60/Math.min(h.w,h.d)),pw=h.w*k,ph=h.d*k;return '<div class="homecard'+(s.lotMeta.home===h.id+' · '+h.name?' on':'')+'" data-id="'+escapeHTML(h.id)+'"><div class="bar"><span class="mono">'+escapeHTML(h.id)+'</span>'+tagHTML(f)+'</div>'+((typeof layoutThumb==='function'&&layoutThumb(h.id))||'<svg viewBox="0 0 120 80" width="120" height="80" aria-hidden="true"><rect x="'+(60-pw/2)+'" y="'+(40-ph/2)+'" width="'+pw+'" height="'+ph+'" fill="#e1ead6" stroke="#294e3a" stroke-width="1.5"/></svg>')+'<b>'+escapeHTML(h.name)+'</b><span>'+dim(h.w)+' × '+dim(h.d)+' · '+escapeHTML(h.sq||'?')+' sq ft · '+escapeHTML(h.beds||'?')+' bd · '+escapeHTML(h.stories||'?')+' story · '+(h.units>1?h.units+' units':'single family')+'</span><span class="minor">'+escapeHTML(h.note||'')+'</span><div class="inline"><button class="primary" data-act="render">Render plan</button><button data-act="place">Add to lot</button><button data-act="use">Footprint only</button>'+((typeof galleryFor==='function'&&galleryFor(h.id).length)?'<button data-act="gallery">Drawings ('+galleryFor(h.id).length+')</button>':'')+'<button data-act="project">Use in project</button>'+(h.mine?'<button data-act="delhome">Remove</button>':'')+'</div></div>'}).join('')||'<p class="minor">No homes match.</p>';
 }
 function renderIntake(){
- const m=s.lotMeta;$('lsAddress').value=m.address||'';$('lsZoning').value=ZONES.includes(m.zoning)?m.zoning:'';$('lsForm').value=['N','TN'].includes(m.form)?m.form:'other';
+ const m=s.lotMeta;$('lsAddress').value=m.address||'';$('lsZoning').value=ZONES.includes(m.zoning)?m.zoning:'';$('lsForm').value=['N','TN'].includes(m.form)?m.form:m.form?'other':'';
  const p=presetFor(m.zoning,m.form);$('lsPreset').innerHTML=p?'<b>LDC preset · '+escapeHTML(m.zoning)+' · '+escapeHTML(formName(m.form))+':</b> front '+p[0]+' ft · sides '+(sidePair(p)[1]>p[1]?p[1]+' and '+sidePair(p)[1]+' (total '+(p[1]+sidePair(p)[1])+')':p[1])+' ft each · rear '+p[2]+' ft · min lot '+fmt(p[3])+' sq ft · min width '+p[4]+' ft. '+escapeHTML(p[5]||''):'<b>No LDC preset</b> for '+escapeHTML(m.zoning||'this zoning')+' in the '+escapeHTML(formName(m.form))+' form district. Enter setbacks by hand in Lot &amp; site.';
  const rows=[];if(m.parcel){rows.push(['Parcel',m.parcel+(m.pin?' · PIN '+m.pin:'')]);rows.push(['Zoning',(m.zoning||'?')+(m.zoneName?' · '+m.zoneName:'')]);rows.push(['Form district',formName(m.form)]);rows.push(['Parcel area',m.area?fmt(m.area)+' sq ft · '+ft2(m.area/43560)+' ac':'—']);rows.push(['Bounding rectangle',m.estW?m.estW+' × '+m.estD+' ft (estimate)':'—']);rows.push(['Overlay',m.overlay||'none']);rows.push(['Historic / preservation',m.historic||'none']);rows.push(['Urban renewal',m.urbanRenewal||'none']);rows.push(['Flood',m.flood||'not checked']);rows.push(['Council · fire',(m.council||'?')+' · '+(m.fire||'?')]);rows.push(['Fetched',m.fetched+' · '+m.source])}
  else if(m.lotId){rows.push(['Source',m.source||'saved lot']);if(m.area)rows.push(['Recorded area',fmt(m.area)+' sq ft'])}
  $('lsRecord').innerHTML=rows.length?'<table>'+rows.map(r=>'<tr><th>'+escapeHTML(r[0])+'</th><td>'+escapeHTML(r[1])+'</td></tr>').join('')+'</table>':'<p class="minor">No Louisville record loaded. Type an address and press Pull from LOJIC. Nothing leaves your browser except the address query to LOJIC and the flood check to FEMA.</p>';
  $('lsApplyParcel').hidden=!m.estW;
  const links=[];const a=encodeURIComponent(m.address||'');links.push('<a target="_blank" rel="noopener" href="https://www.lojic.org/lojic-online">LOJIC Online map ↗</a>');links.push('<a target="_blank" rel="noopener" href="https://jeffersonpva.ky.gov/property-search/">Jefferson PVA search ↗</a>');links.push('<a target="_blank" rel="noopener" href="https://msc.fema.gov/portal/search?AddressQuery='+a+'">FEMA flood map ↗</a>');links.push('<a target="_blank" rel="noopener" href="https://codelibrary.amlegal.com/codes/louisvillemetro/latest/loukyldc/0-0-0-5529">LDC setback tables ↗</a>');if(m.lat)links.push('<a target="_blank" rel="noopener" href="https://www.google.com/maps/@?api=1&map_action=map&basemap=satellite&center='+m.lat+','+m.lon+'&zoom=19">Satellite view ↗</a>');$('lsLinks').innerHTML=links.join(' · ');
- const l=s.lot;$('lsLotLine').textContent=l?'Lot in Lot & site: '+l.w+' × '+l.d+' ft · setbacks '+l.front+'/'+l.left+'/'+l.right+'/'+l.rear+' · buildable '+buildable().join(' × ')+' ft · house '+s.w+' × '+s.d+' ft '+(fitOf(s.w,s.d)==='fits'?'fits':'does not fit as placed'):'No lot drawn yet. Pick a saved lot, apply a parcel, or type "lot is 60 x 150" in the assistant.';
+ const l=s.lot;$('lsLotLine').textContent=l?'Lot in Lot & site: '+l.w+' × '+l.d+' ft · setbacks '+l.front+'/'+l.left+'/'+l.right+'/'+l.rear+' · buildable '+buildable().join(' × ')+' ft · house '+s.w+' × '+s.d+' ft '+(fitOf(s.w,s.d)==='fits'?'fits':'does not fit as placed'):'No lot drawn yet. Pick a saved lot, apply a parcel, or type "lot is 60 x 150" in Projects.';
 }
-function renderChat(){const box=$('lsChat');box.innerHTML=s.chat.map(m=>'<div class="msg '+m.who+'">'+escapeHTML(m.text)+'</div>').join('');box.scrollTop=box.scrollHeight;const last=[...s.chat].reverse().find(m=>m.who==='bot');$('drawReply').textContent=last?last.text:'';$('drawReply').hidden=!last}
+function renderChat(){const box=$('lsChat');box.innerHTML=s.chat.filter(m=>!m.text.startsWith('Lot assistant ready.')).map(m=>'<div class="msg '+m.who+'">'+escapeHTML(m.text)+'</div>').join('');$('lsClear').hidden=!box.childElementCount;box.scrollTop=box.scrollHeight;const last=[...s.chat].reverse().find(m=>m.who==='bot');$('drawReply').textContent=last?last.text:'';$('drawReply').hidden=!last}
 function renderLotStudio(){lsState();renderIntake();renderLots();renderHomes();renderChat()}
 // ---------- wiring ----------
 $('lsZoning').innerHTML='<option value="">Zoning…</option>'+ZONES.map(z=>'<option>'+z+'</option>').join('');
 $('lsZoning').onchange=e=>{s.lotMeta.zoning=e.target.value;changed()};
 $('lsForm').onchange=e=>{s.lotMeta.form=e.target.value==='other'?(s.lotMeta.form&&!['N','TN'].includes(s.lotMeta.form)?s.lotMeta.form:'SMC'):e.target.value;changed()};
-$('lsAddress').onchange=e=>{s.lotMeta.address=e.target.value.trim();persist()};
+$('lsAddress').onchange=e=>{editAddress(e.target.value)};
 $('lsAddress').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();lookup($('lsAddress').value)}};
 $('lsPull').onclick=()=>lookup($('lsAddress').value);
 $('lsApplyParcel').onclick=applyParcel;
@@ -355,13 +348,9 @@ $('lsLots').onclick=e=>{const b=e.target.closest('button');if(!b)return;const ca
 $('lsHomes').onclick=e=>{const b=e.target.closest('button');if(!b)return;const card=b.closest('.homecard'),h=allHomes().find(x=>x.id===card.dataset.id);if(!h)return;if(b.dataset.act==='delhome'){s.homes=s.homes.filter(x=>x.id!==h.id);changed();return}if(b.dataset.act==='use')useHome(h,false);else renderHome(h,b.dataset.act==='place')};
 $('lsSearch').oninput=e=>{homeFilter=e.target.value;renderHomes()};
 $('lsFitOnly').onclick=()=>{fitOnly=!fitOnly;$('lsFitOnly').setAttribute('aria-pressed',fitOnly);renderHomes()};
-$('lsAddHome').onsubmit=e=>{e.preventDefault();const f=e.target,h={id:f.hid.value.trim()||'MINE-'+(s.homes.length+1),name:f.hname.value.trim(),w:+f.hw.value,d:+f.hd.value,sq:f.hsq.value.trim(),beds:f.hbeds.value.trim(),stories:f.hstories.value.trim()||'1',units:+f.hunits.value||1,note:f.hnote.value.trim(),u:f.hurl.value.trim(),mine:true};if(!h.name||!(h.w>=8&&h.w<=200&&h.d>=8&&h.d<=200)){$('lsHomeErr').textContent='Give the home a name and 8–200 ft width and depth.';return}$('lsHomeErr').textContent='';if(allHomes().some(x=>x.id===h.id))h.id+='-'+uid().slice(-3);s.homes.unshift(h);f.reset();homeFilter='';$('lsSearch').value='';changed();say('bot','Saved '+h.name+' ('+h.w+' × '+h.d+' ft) to Saved homes. '+FIT_TEXT[fitOf(h.w,h.d)]+' on the current lot.')};
+$('lsAddHome').onsubmit=e=>{e.preventDefault();const f=e.target,h={id:f.hid.value.trim().replace(/[^a-zA-Z0-9_-]/g,'-')||'MINE-'+(s.homes.length+1),name:f.hname.value.trim(),w:+f.hw.value,d:+f.hd.value,sq:f.hsq.value.trim(),beds:f.hbeds.value.trim(),stories:f.hstories.value.trim()||'1',units:+f.hunits.value||1,note:f.hnote.value.trim(),u:f.hurl.value.trim(),mine:true};if(!h.name||!(h.w>=8&&h.w<=200&&h.d>=8&&h.d<=200)){$('lsHomeErr').textContent='Give the home a name and 8–200 ft width and depth.';return}$('lsHomeErr').textContent='';if(allHomes().some(x=>x.id===h.id))h.id+='-'+uid().slice(-3);s.homes.unshift(h);f.reset();homeFilter='';$('lsSearch').value='';changed();say('bot','Saved '+h.name+' ('+h.w+' × '+h.d+' ft) to Saved homes. '+FIT_TEXT[fitOf(h.w,h.d)]+' on the current lot.')};
 $('lsShrink').onclick=()=>{const r=resizeFootprint({delta:-100});if(r)say('bot',r)};$('lsGrow').onclick=()=>{const r=resizeFootprint({delta:100});if(r)say('bot',r)};$('lsSetSq').onclick=()=>{const v=+$('lsSq').value;if(v>=64){const r=resizeFootprint({target:v});if(r)say('bot',r)}};$('lsReview').onclick=()=>say('bot',suggestions());
 $('drawAskBtn').onclick=()=>{const v=$('drawAsk').value.trim();if(!v)return;$('drawAsk').value='';send(v)};$('drawAsk').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('drawAskBtn').click()}};
-$('lsSend').onclick=()=>{send($('lsInput').value);$('lsInput').value=''};
-$('lsInput').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('lsSend').click()}};
-$('lsClear').onclick=()=>{s.chat=[];persist();renderChat()};
-document.querySelectorAll('[data-ask]').forEach(b=>b.onclick=()=>send(b.dataset.ask));
 // Hook into the engine: extend validation and redraw with every render.
 const _validateExtras=validateExtras;validateExtras=function(v){_validateExtras(v);lsValidate(v)};
 const _refresh=refreshExtensions;refreshExtensions=function(){_refresh();renderLotStudio()};
