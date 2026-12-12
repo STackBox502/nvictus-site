@@ -61,6 +61,8 @@ async function openDesign(floorView=false){
  for(const h of options)design.add(new Option(h.id+' · '+h.name,h.id));
  if(original&&!options.some(x=>x.id===original))design.add(new Option(original,original));
  design.value=original||((currentFootprintFor(s)&&!s.project.plan)?'__current':'');
+ // Picking a design before the engine is ready would show one home in the list and render another.
+ design.disabled=true;design.title='Loading the 3D view…';
  function applyProfile(){
    const saved=planKey(v)===planKey(s)?s.presentation:null;
    const guided=ranchPlan(v,true);
@@ -155,6 +157,7 @@ async function openDesign(floorView=false){
   };
   if(!currentFootprintFor(v))cfg.view='Lot';if(cfg.view==='Lot'&&!v.lot)cfg.view='Perspective';
   if(v.lot&&v.lot.w*v.lot.d>5000000)throw Error('This parcel is too large for the interactive study.');
+  design.disabled=false;design.title='';
   design.onchange=()=>{
    try{
     const old=v,choice=design.value;
