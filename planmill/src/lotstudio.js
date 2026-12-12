@@ -17,7 +17,7 @@ const sidePair=p=>{const tot=+((String(p[5]||'').match(/total ([\d.]+)/)||[])[1]
 const normZone=z=>{if(!z)return '';z=String(z).toUpperCase().replace(/\s+/g,'');if(/^[RU][A-Z0-9]/.test(z)&&!z.includes('-'))z=z[0]+'-'+z.slice(1);return z};
 // Lot references Chris recorded on 2026-12-02 and 2026-12-03 (Clayton vs Stick sheet, Lot Deal Packages doc). Prices are listing claims; sale prices are his estimates.
 const SEED_LOTS=[
- {addr:'6807 Sylvania 4 Rd',zip:'40258',size:'60 × 270 ft',w:60,d:270,ask:'$35,000',sale:'$235,000',tag:'Fits a double-section',note:'LOJIC: 6807 SYLVANIA NO 4 RD, parcel 114100520271, R-1, Neighborhood form district. Lot is well under the R-1 minimum (40,000 sq ft, 150 ft wide), so it builds only as a nonconforming lot of record: confirm with Planning & Design. R-1 side yards leave about 30 ft of buildable width. Confirm sewer at the street.',z:'R-1',f:'N',source:'LOJIC 12/10/2026 · lot size from comparison sheet'},
+ {addr:'6807 Sylvania 4 Rd',zip:'40258',size:'61.1 × 284.3 ft',w:61.1,d:284.3,ask:'$35,000',sale:'$235,000',tag:'28-ft house needs a side-yard variance',note:'LOJIC: 6807 SYLVANIA NO 4 RD, parcel 114100520271, R-1, Neighborhood form district. Parcel outline about 61.1 × 284.3 ft (16,907 sq ft), slightly out of square. Lot is well under the R-1 minimum (40,000 sq ft, 150 ft wide), so it builds only as a nonconforming lot of record: confirm with Planning & Design. R-1 side yards (15 ft minimum, 45 ft total) leave about 16 ft of buildable width, so as zoned only the 15-ft-wide plans fit; a 28-ft house needs a side-yard variance (15 ft each side leaves about 31 ft). Confirm sewer at the street.',z:'R-1',f:'N',source:'LOJIC parcel outline 12/10/2026'},
  {addr:'7611 Virginia Ave',zip:'40258',size:'32 × 171 ft',w:32,d:171,ask:'$38,000',sale:'$255,000',tag:'Narrow · stick plan',note:'32 ft wide. A 28-ft double-section fails side yards. A narrow stick plan is the clean path.',z:'R-5',f:'N',source:'Lot comparison sheet · zoning assumed'},
  {addr:'8209 Roseborough Rd',zip:'40228',size:'10,018 sq ft corner',w:0,d:0,area:10018,ask:'$89,000',sale:'$360,000',tag:'Check',note:'Corner lot: both street faces count as front. Highest sale price; plan 1,550 to 1,700 sq ft.',z:'R-4',f:'N',source:'Lot comparison sheet · zoning assumed'},
  {addr:'1917 Riva Ridge Rd',zip:'40214',size:'1.38 ac',w:0,d:0,area:60113,ask:'$39,000',sale:'$260,000',tag:'Room for any set',note:'Confirm sewer vs septic and driveway length. A possible lot split is not modeled.',z:'R-4',f:'N',source:'Lot comparison sheet · zoning assumed'},
@@ -36,6 +36,8 @@ const ft2=n=>Number(n.toFixed(2));
 // ---------- state ----------
 function lsState(){
  if(!Array.isArray(s.lots))s.lots=SEED_LOTS.map(l=>({id:uid(),...l,created:'2026-12-03'}));
+ // Sylvania was first saved at the comparison sheet's nominal 60 × 270 ft; move an untouched copy to the LOJIC parcel outline.
+ {const fix=SEED_LOTS.find(l=>/^6807 Sylvania/.test(l.addr));for(const l of s.lots)if(/^6807 Sylvania/i.test(l.addr||'')&&l.w===60&&l.d===270&&/comparison sheet/.test(l.source||''))Object.assign(l,{size:fix.size,w:fix.w,d:fix.d,tag:fix.tag,note:fix.note,source:fix.source})}
  if(!Array.isArray(s.homes))s.homes=[];
  if(!Array.isArray(s.chat))s.chat=[];
   if(!s.lotMeta||typeof s.lotMeta!=='object')s.lotMeta={address:'',zip:'',zoning:'',form:'',source:''};
@@ -263,6 +265,7 @@ function context(){
  'SITE OBJECTS: '+(yardItems().map(i=>i.kind+' '+i.w+'x'+i.d+' at '+i.x+','+i.y).join('; ')||'none')+'.',
  'HOUSE IN DRAWING: '+s.w+' x '+s.d+' ft ('+Math.round(s.w*s.d)+' sf footprint), title '+s.title+'. Rooms with drawn sizes: '+roomReport()+'. Fit on lot: '+FIT_TEXT[fitOf(s.w,s.d)]+'. '+engineNote()+' Uploaded reference sheets: '+((s.refs||[]).map(r=>r.name+(r.ft&&r.lines.length?' (traced '+r.lines.length+' walls)':' (not traced)')).join(', ')||'none')+'.',
  'LDC PRESET for this lot: '+(p?'front '+p[0]+', side '+p[1]+' each, rear '+p[2]+', min lot '+p[3]+' sf, min width '+p[4]+' ft. '+(p[5]||''):'none for this zoning/form')+' LDC tables (zoning: front/side/rear/minArea/minWidth) Neighborhood: '+JSON.stringify(LDC.N)+' Traditional Neighborhood: '+JSON.stringify(LDC.TN)+'. Street-facing garage doors 25 ft. Infill context (5.1.12), overlays and corner lots can override.',
+ 'PROJECT RECORD (deal, budget, quotes; blank means not entered, so ask instead of assuming): '+(typeof summarize==='function'?(()=>{try{return summarize()}catch{return 'unavailable'}})():'unavailable'),
  'SAVED LOTS ('+s.lots.length+'):\n'+lots,
  'SAVED HOMES ('+allHomes().length+', id width x depth sqft beds units fit):\n'+homes,
  'When Chris asks to render, resize, add or remove rooms, use the tools and then report the new room sizes briefly. When asked for suggestions, review the drawn room sizes against practical minimums (bedroom 10x10, bath 5x8, closet 6x5, kitchen 10x10, hall 3.5 ft) and resale in Louisville spec builds, then offer concrete edits and apply them only if asked. Reply in plain text, no markdown headings. Keep it under 180 words unless asked for a checklist.'].join('\n\n');

@@ -542,6 +542,8 @@ function submit(raw,fromBox=false){
   if(!readOnly&&/^(?:rotate|mirror|rename|flip|center|make|add|remove|bigger|smaller|save this lot|save the lot|save this plan|look it up|place it best)\b/i.test(text)&&!/[\n;$]/.test(text)){
    const answer=reply(text);if(answer)say('bot',answer);renderProjects();return
   }
+  // Inside Claude, anything the local rules do not settle goes to the model the user picked, with the project record and drawing tools.
+  if(typeof sampleFn!=='undefined'&&sampleFn&&claudeChat){askClaude(text);return}
   say('bot','I can compare saved lots, filter for a duplex or bedroom count, check your budget and apply labeled details. Try “Which of my lots fit 52401WM?” or “Lot 60 × 140 ft, R-5, form N, asking $38k, ARV $245k”. For a bid, send “Quote framing / Oak Builders $12,500”.')
  }catch(err){
   say('bot',err.message||'Check the details and try again.');

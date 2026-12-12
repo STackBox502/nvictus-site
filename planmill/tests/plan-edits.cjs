@@ -10,6 +10,9 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
   const ask=async t=>{const n=await p.locator('#lsChat .bot').count();await p.fill('#pjDetails',t);await p.press('#pjDetails','Enter');
    await p.waitForFunction(n=>document.querySelectorAll('#lsChat .bot').length>n,n);return p.locator('#lsChat .bot').last().innerText()};
   const area=()=>p.evaluate(()=>s.w*s.d);
+  // the Sylvania saved lot carries the LOJIC parcel outline, and an older saved copy at 60 × 270 is moved to it
+  assert.deepEqual(await p.evaluate(()=>{const l=s.lots.find(l=>/^6807 Sylvania/.test(l.addr));return [l.w,l.d]}),[61.1,284.3]);
+  assert.deepEqual(await p.evaluate(()=>{const keep=s.lots;s.lots=[{id:'old',addr:'6807 Sylvania 4 Rd',w:60,d:270,size:'60 × 270 ft',ask:'$35,000',source:'LOJIC 12/10/2026 · lot size from comparison sheet'},{id:'mine',addr:'6807 Sylvania 4 Rd',w:60,d:270,source:'my tape measure'}];lsState();const out=s.lots.map(l=>[l.id,l.w,l.d,l.ask||'']);s.lots=keep;return out}),[['old',61.1,284.3,'$35,000'],['mine',60,270,'']]);
   await ask('6807 Sylvania No 4 Rd 40258');
   assert.match(await ask('render 680677VR'),/680677VR/);
   const a0=await area();

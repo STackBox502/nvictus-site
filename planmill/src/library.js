@@ -1,7 +1,7 @@
 const studioEl=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!=null)n.textContent=txt;return n};
 async function libraryAPI(path,payload,headers={},binary=false){
- const result=await fetch('/api/'+path,{method:'POST',headers:{'X-Planmill':'studio',...headers},body:payload instanceof Blob?payload:JSON.stringify(payload)});
- if(!result.ok)throw Error('Use Start-Planmill.cmd for local file storage.');
+ const result=await fetch('/api/'+path,{method:'POST',headers:{'X-Planmill':'studio',...headers},body:payload instanceof Blob?payload:JSON.stringify(payload)}).catch(()=>({ok:false}));
+ if(!result.ok)throw Error(typeof window.claude!=='undefined'?'Backup, restore and My files keep files on your computer, so they work in the local app (Start-Planmill.cmd). Here in Claude your projects save to your Claude account; use Save project and Open project for a copy.':'Use Start-Planmill.cmd for local file storage.');
  if(binary&&result.headers.get('content-type')==='application/zip')return result.blob();
  const obj=await result.json();if(obj.error)throw Error(obj.error);return obj
 }
@@ -51,6 +51,7 @@ async function openFiles(pid=activeId,plan=pjProject().plan,refresh=()=>{}){
 $('privateFiles').onclick=()=>openFiles();
 $('backupLibrary').onclick=()=>{
  const d=studioDialog('stFiles','Backup & restore'),w=studioEl('div','stPad');d.append(w);
+ if(typeof window.claude!=='undefined'){w.innerHTML='<p>Here in Claude your projects save to your Claude account as you work, so they follow you to other devices.</p><p>A full backup ZIP with your reference files and the plan gallery is made by the local app (Start-Planmill.cmd). For a copy of one project from here, use Save project.</p>';return}
  w.innerHTML='<p>Keep a private copy of all projects, saved homes, lots, budgets, update history, reference files and the publisher gallery.</p><button class="primary" id="makeArchive">Download complete backup</button><hr><label>Restore workspace from ZIP<input type="file" accept=".zip"></label><p class="stFine">Restore replaces browser projects after confirmation. New local reference files are kept. Keep your backup private.</p><div class="stMessage" role="status"></div>';
  const note=w.querySelector('.stMessage'),save=w.querySelector('button');
  save.onclick=async()=>{
