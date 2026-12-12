@@ -46,6 +46,36 @@ The **Lot studio** tab adds Louisville lot intake, saved lots, saved homes and a
 
 Sources: LOJIC `LojicSolutions/OpenDataAddresses/0`, `OpenDataPVA/1`; FEMA NFHL layer 28 (unverified from the build environment); LDC tables read from codelibrary.amlegal.com on 2026-12-10. Setbacks are presets, not a zoning determination: confirm with Louisville Metro Planning & Design.
 
+## Deal & budget, Find lots, Cottage study (added 2026-12-12)
+
+- **Deal & budget tab.** Per-project underwriting with the verified formulas from the
+  reviewed ledger app: total cost = asking + buyer closing + work + contingency +
+  monthly holding x months + financing + sale costs; net profit = resale - total;
+  cash invested = pre-sale costs - loan. Blank = unknown, and any unknown keeps the
+  totals blank instead of guessing. Work is priced per scope with
+  final actual > selected contractor quote > estimate precedence, plus a
+  completeness checkbox before totals are shown. The Portfolio panel ranks every
+  project by return on cost, return on cash, profit or total cost.
+- **Import daily update.** Paste (or load a TXT/MD/CSV/text-PDF) daily brief; lines like
+  "asking $85,000", "offer $75k", "quote Framing / Oak Builders $18,000",
+  "estimate Roofing $6000", "actual Roofing $5,800", "months 6", "note ...",
+  "recommendation ..." update the matching project by address or parcel, unknown
+  addresses create a new project, and every change lands in an Updates log with
+  old -> new values and a safe undo (later manual edits are kept).
+- **Find lots tab.** Live query of LOJIC's Metro Government Properties inventory
+  (OpenDataDevelopment layer 17 - the old "for sale" layer 19 was retired by LOJIC).
+  Filter by owner text (Landbank / Urban renewal / all) and address, page through
+  results, and start a project from a row; the app then pulls the parcel and zoning.
+  Labels state plainly that assessed value is not a price and listing is not a
+  for-sale offer.
+- **Cottage Duplex study.** Projects at 2303 W Chestnut St show the saved interactive
+  site study (3D orbit, floor plan, cutaway, site plan, rear parking) in an in-app
+  viewer (`cottage/`). Needs the app to be served (artifact or localhost), not the
+  single downloaded file.
+- **Run it on your computer.** `Start-Planmill.cmd` (Windows) or `./start.sh`
+  (Mac/Linux) serves the folder at http://127.0.0.1:8792/ for local-only use with
+  galleries and the Cottage viewer working.
+
 ## Features
 
 - Generate single-story rectangular concept layouts from a footprint and room brief. Adjust room weights and orientation. Add partitions, doors, windows, furniture and finishes.

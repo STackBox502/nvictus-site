@@ -1,0 +1,1 @@
+window.CHESTNUT={"model": "assets/duplex-1.glb", "overview": "assets/site-render.jpg", "render": "assets/duplex-1-street.jpg", "site": "assets/site-fit.svg", "plan": "assets/duplex-1-plan.jpg", "refs": {"map": "assets/ref-map.jpg", "inside": "assets/ref-inside.jpg", "side": "assets/ref-side.jpg", "rear": "assets/ref-rear.jpg", "roof": "assets/ref-roof.jpg"}};

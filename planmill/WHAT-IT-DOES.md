@@ -20,6 +20,8 @@ Live app: https://claude.ai/artifact/Eff1GztjRobdvHsWHzeisn
 | Tab | What it does |
 |---|---|
 | Projects | Project list, intake form, Fill fields, saved references, Build it, Restart plan, Clear project |
+| Deal & budget | Underwriting per project: asking, resale, closing, contingency, holding, financing, loan. Work priced by scope with actual > selected quote > estimate. Portfolio ranking across projects, daily-update import with change log and undo |
+| Find lots | Live LOJIC inventory of government-owned parcels (Landbank, urban renewal, all Metro). Start a project from a row and the app pulls parcel + zoning |
 | Floor plan | Real layouts of the saved plans, or a generated layout from a brief. Room editor, wall drag, floors, mirror, chat edits, fixtures (kitchen, bath, lighting) |
 | Lot studio | Saved lots and homes with fit badges, LOJIC lookup (parcel, zoning, form district, overlays), Louisville zoning setback presets, lot assistant chat (Claude inside the app, with a model picker) |
 | Lot & site | Lot outline including odd shapes, setbacks on every side, buildable area, best placement, driveway, landscaping, fences, lights, pool, 3D site, DXF |
@@ -33,6 +35,7 @@ Live app: https://claude.ai/artifact/Eff1GztjRobdvHsWHzeisn
 - **LOJIC Open Data** (address points and parcels): parcel ID, zoning, form district, overlays, historic district, parcel outline, council and fire district.
 - **Louisville zoning code (LDC) Table 5.3.1** setbacks and side-yard totals for R-E through R-8A, checked 12/10/2026. Seeded lot zoning is your working assumption unless its source says LOJIC.
 - **FEMA flood**: the app links to the map. The automated check is not verified.
+- **Metro Government Properties inventory** (LOJIC layer 17, PVA-derived): parcel, address, acreage, owner text, assessed value. Assessed value is not a price, and being listed is ownership, not a for-sale offer; the retired "for sale" layer no longer exists, so confirm availability with Louisville Metro / the Landbank.
 
 ## Where your work is saved
 
@@ -45,6 +48,8 @@ Live app: https://claude.ai/artifact/Eff1GztjRobdvHsWHzeisn
 - **Room layouts:** single rectangular rooms on a grid. Doors and windows are placed by rule, not copied from each publisher drawing.
 - **Roofs and 3D:** schematic, not photoreal renders.
 - **Code review:** setbacks are checked. Height, lot coverage under infill rules (LDC 5.1.12), porch encroachment and variances are flagged for you to confirm with Planning & Design.
+- **Deal figures:** the formulas are verified; the inputs are yours. Unknowns stay blank on purpose.
+- **Cottage Duplex study:** shows on 2303 W Chestnut St projects; needs the app served (Claude artifact or Start-Planmill localhost), not the single downloaded file.
 - **Publisher images:** stored only in the private Claude app. They are not in this code package or in git. The `gallery/` scripts rebuild them.
 
 ## Files in this package

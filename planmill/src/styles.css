@@ -50,4 +50,42 @@ body.pmlock{overflow:hidden}
 .refpick .homecard.on,.refpick .lotcard.on{border-color:#224c3b;box-shadow:0 0 0 2px #224c3b}
 .refpick .lotcard{display:flex;flex-direction:column;gap:4px;padding:12px;border:1px solid #cdd2c6;border-radius:8px;font-size:13px}
 @media (max-width:760px){.projects{grid-template-columns:1fr}}
-@media print{#projects,.pmmodal{display:none!important}}
+@media print{#projects,#deal,#findlots,.pmmodal{display:none!important}}
+/* Deal & budget + Find lots */
+.deal{align-items:start}
+.dealmain h3{margin:18px 0 4px}
+.figrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:10px 0 4px}
+.figrow div{background:var(--panel,#f4f1ea);border:1px solid var(--line,#d8d2c4);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:2px}
+.figrow span{font-size:11px;letter-spacing:.04em;text-transform:uppercase;opacity:.7}
+.figrow b{font-size:19px;font-variant-numeric:tabular-nums}
+.scopecard{border:1px solid var(--line,#d8d2c4);border-radius:10px;padding:8px 10px;margin:8px 0;background:#fff}
+.scopecard .bar b{font-size:14px}
+.scopecard label{display:flex;flex-direction:column;font-size:12px;gap:2px;flex:1 1 110px}
+.scopecard .quote{display:flex;align-items:center;gap:8px;border-top:1px dashed var(--line,#d8d2c4);padding:5px 0;font-size:13px}
+.scopecard .quote span{flex:1}
+.scopecard .bid{border-top:1px dashed var(--line,#d8d2c4);padding-top:6px;margin-top:4px}
+.check{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:13px}.check input{width:auto}
+.dealrank .deal{display:flex;gap:10px;width:100%;text-align:left;border:1px solid var(--line,#d8d2c4);border-radius:10px;padding:8px;margin:0 0 8px;background:#fff;cursor:pointer;flex-wrap:wrap;align-items:center}
+.dealrank .deal.on{outline:2px solid var(--accent,#8a6d3b)}
+.dealrank .pos{font-weight:700;min-width:1.4em;text-align:center}
+.dealrank .who{flex:1 1 120px;display:flex;flex-direction:column}
+.dealrank .who em{font-style:normal;font-size:11px;opacity:.7}
+.dealrank .nums{display:flex;gap:10px;flex-wrap:wrap}
+.dealrank .nums i{font-style:normal;font-size:13px;font-variant-numeric:tabular-nums;display:flex;flex-direction:column}
+.dealrank .nums i em{font-style:normal;font-size:10px;letter-spacing:.04em;text-transform:uppercase;opacity:.65}
+.updlog{border:1px solid var(--line,#d8d2c4);border-radius:8px;padding:6px 8px;margin:0 0 8px;font-size:13px;background:#fff}
+.updlog .change{border-top:1px dashed var(--line,#d8d2c4);padding:4px 0}
+.updlog button{margin-top:6px}
+.tablewrap{overflow-x:auto}
+#flTable{border-collapse:collapse;width:100%;font-size:13px}
+#flTable th,#flTable td{border-bottom:1px solid var(--line,#d8d2c4);padding:6px 8px;text-align:left;white-space:nowrap}
+#flTable .mono{font-family:ui-monospace,monospace;font-size:12px}
+#flOwnerChips button[aria-pressed=true]{outline:2px solid var(--accent,#8a6d3b)}
+.study{display:flex;gap:12px;margin-top:14px;border:1px solid var(--line,#d8d2c4);border-radius:12px;padding:10px;background:#fff;align-items:center;flex-wrap:wrap}
+.study img{width:150px;max-width:38vw;border-radius:8px}
+.study div{display:flex;flex-direction:column;gap:4px;flex:1 1 180px}
+.study small{letter-spacing:.05em;text-transform:uppercase;font-size:10px;opacity:.7}
+.cinewrap{width:min(92vw,1100px)}
+.cinewrap iframe{width:100%;height:min(72vh,700px);border:0;border-radius:10px;background:#111}
+textarea#upText{width:100%}
+@media (max-width:760px){.figrow b{font-size:16px}.dealrank .nums{gap:7px}}
