@@ -31,10 +31,28 @@ def save_asset(key,data):
     dest.write_bytes(data)
     return dest.relative_to(LIB).as_posix()
 
+RENDER_ID=re.compile(r'[\w-]{1,100}')
+RENDER_EXT={'image/jpeg':'jpg','image/png':'png','image/svg+xml':'svg'}
+
+def split_renders(workspace):
+    # Saved 3D renders travel as separate image files, not inside workspace.json.
+    rows=[]
+    for r in workspace.pop('renders',None) or []:
+        if not (RENDER_ID.fullmatch(str(r.get('id',''))) and RENDER_ID.fullmatch(str(r.get('pid',''))) and r.get('type') in RENDER_EXT):raise ValueError('Invalid saved render.')
+        raw=base64.b64decode(r['b64'],validate=True)
+        if len(raw)>10000000:raise ValueError('Saved render over 10 MB.')
+        meta={k:r.get(k) for k in ('id','pid','created','plan','view','style','addr','type')}
+        rows.append((meta,raw))
+    return rows
+
 def bundle(workspace):
     out=io.BytesIO()
+    renders=split_renders(workspace)
     with zipfile.ZipFile(out,'w',zipfile.ZIP_STORED) as z:
         z.writestr('workspace.json',json.dumps(workspace))
+        if renders:
+            z.writestr('renders/index.json',json.dumps([m for m,_ in renders]))
+            for m,raw in renders:z.writestr('renders/'+m['id']+'.'+RENDER_EXT[m['type']],raw)
         for p in LIB.rglob('*'):
             if p.is_file() and reference.fullmatch(p.relative_to(LIB).as_posix()):
                 z.write(p,'library/'+p.relative_to(LIB).as_posix())
@@ -47,6 +65,15 @@ def restore(data,apply):
         if sum(i.file_size for i in z.infolist())>600000000 or z.getinfo('workspace.json').file_size>12000000:raise ValueError('Oversize archive.')
         workspace=json.loads(z.read('workspace.json'))
         if workspace.get('version')!=1:raise ValueError('Unsupported workspace.')
+        rows=json.loads(z.read('renders/index.json')) if 'renders/index.json' in z.namelist() else []
+        if not isinstance(rows,list):raise ValueError('Invalid saved renders.')
+        out=[]
+        for m in rows:
+            if not (isinstance(m,dict) and RENDER_ID.fullmatch(str(m.get('id',''))) and RENDER_ID.fullmatch(str(m.get('pid',''))) and m.get('type') in RENDER_EXT):raise ValueError('Invalid saved render.')
+            name='renders/'+m['id']+'.'+RENDER_EXT[m['type']]
+            if name not in z.namelist() or z.getinfo(name).file_size>10000000:raise ValueError('Missing saved render image.')
+            out.append({**{k:m.get(k) for k in ('id','pid','created','plan','view','style','addr','type')},**({'b64':base64.b64encode(z.read(name)).decode()} if apply else {})})
+        if out:workspace['renders']=out
         if apply:
             for name in z.namelist():
                 if name.startswith('library/') and reference.fullmatch(name[8:]):save_asset(name[8:],z.read(name))

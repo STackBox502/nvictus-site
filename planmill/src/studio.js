@@ -137,6 +137,10 @@ async function openDesign(floorView=false){
   q('.stNote').textContent=(l?(l.poly?'Parcel outline · '+l.poly.length+' corners. ':'Approximate rectangle. '):'')+(l?'Setbacks '+[l.front,l.left,l.right,l.rear].join(' / ')+' ft (front, left, right, rear). Verify frontage and zoning. ':'')+(has?'10 ft floor spacing, openings, roof and finishes are illustrative. No changes to costs.':'');
 
   engine.set(data,cfg,keep)
+  // Roof status per plan: matched to elevations, ridge read from traced attic walls, or a generic concept.
+  if(has){const pr=data.frame?0:engine.planRidges?.()||0;
+   q('.stTag').textContent=data.frame?'680677VR · roof matched to elevations':(v.layout?'Layout':'Illustrative layout')+' · '+(pr?'roof ridge from plan':'concept roof');
+   if(pr)q('.stReview').textContent=q('.stReview').textContent.replace('Generic roof · no elevation match. ','Concept roof · ridge direction from traced attic walls. No elevation match. ')}
  }
  try{
   const module=await import('./engine.js'+(window.studioRetry?'?retry='+window.studioRetry:''));if(closed)return;engine=module.mount(host);

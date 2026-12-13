@@ -54,6 +54,7 @@ function roofParts(cells){
  const T2=l=>l.map(([x,y,w,h])=>[y,x,h,w]),flip=cells.map(c=>({x:c.y,y:c.x,w:c.h,h:c.w}));
  const options=[roofPartsRows(cells),T2(roofPartsRows(flip)),stripParts(cells),T2(stripParts(flip))].filter(l=>l.length);
  const score=l=>Math.min(...l.map(([,,w,h])=>Math.min(w,h)*w*h))/Math.sqrt(l.length);
+ if(!options.length)return [];
  return options.reduce((a,b)=>score(b)>score(a)*1.05?b:a)
 }
 const inside=(cells,x,y)=>cells.some(c=>x>c.x&&x<c.x+c.w&&y>c.y&&y<c.y+c.h);
@@ -82,7 +83,7 @@ export function mount(host){
  Object.assign(sun.shadow.camera,{left:-70,right:70,top:70,bottom:-70,near:1,far:400});
  scene.add(sun,sun.target,sky);
  const root=new T.Group();scene.add(root);
- let input,opts,building,custom,boxGroups,materials,last,closed=false,raf=0,revision=0;
+ let input,opts,building,custom,boxGroups,materials,last,closed=false,raf=0,revision=0;let planRidges=0;
  function draw(){if(closed||raf)return;raf=requestAnimationFrame(()=>{raf=0;if(!closed)renderer.render(scene,cam)})}
  function resize(){
    const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;
@@ -165,8 +166,16 @@ export function mount(host){
    box(X+W/2+(highAt0?.45:-.45),height+rise/2+.12,Z+D/2,len,.3,D+.9,roof,highAt0?-angle:angle,p);
    box(highAt0?X+W+.42:X-.42,height-.06,Z+D/2,.22,.42,D+.9,trim,0,p)
  }
- function roofSection(q,height,porch=false){
-   const side=!porch&&q[2]>q[3]*1.2,f=frame(q,!side),P=f.p,x=f.X,z=f.Z,w=f.W,d=f.D;
+ // Ridge direction read from the traced plan: attic/knee-wall strips under the eaves along both front and back
+ // mean the ridge runs side to side ('x'); along both sides it runs front to back ('z'). Otherwise null.
+ function ridgeFromPlan(q,cells){
+   const [qx,qz,qw,qd]=q,e=.6,A=cells.filter(c=>(c.kind==='storage'||/attic|knee/i.test(c.name||''))&&c.x>=qx-e&&c.x+c.w<=qx+qw+e&&c.y>=qz-e&&c.y+c.h<=qz+qd+e);
+   const fb=A.some(c=>Math.abs(c.y-qz)<e&&c.w>=qw*.6)&&A.some(c=>Math.abs(c.y+c.h-qz-qd)<e&&c.w>=qw*.6);
+   const lr=A.some(c=>Math.abs(c.x-qx)<e&&c.h>=qd*.6)&&A.some(c=>Math.abs(c.x+c.w-qx-qw)<e&&c.h>=qd*.6);
+   return fb&&!lr?'x':lr&&!fb?'z':null
+ }
+ function roofSection(q,height,porch=false,ridge=null){
+   const side=ridge==='x'?true:ridge==='z'?false:!porch&&q[2]>q[3]*1.2,f=frame(q,!side),P=f.p,x=f.X,z=f.Z,w=f.W,d=f.D;
    const [wall,roof]=schemes[opts.style],a=x+w/2,b=z+d/2;
    const flat=opts.roof==='Flat'||w<3||d<3;
    if(flat){box(a,height+.15,b,w+.65,.38,d+.65,roof,0,P);return}
@@ -259,7 +268,7 @@ export function mount(host){
      if(ext){for(const q of [lo,hi])span(q,.38,0,wallH,.47,trim);span((lo+hi)/2,hi-lo,wallH-.37,.37,.5,trim)}
    });
    if(showRoof&&guided)ranch({building,frame:input.frame,mesh,box,scheme:schemes[opts.style],soft});
-   else if(showRoof)for(const q of roofParts(cells.filter(c=>!c.porch)))roofSection(q,base+high);
+   else if(showRoof)for(const q of roofParts(cells.filter(c=>!c.porch))){const r=ridgeFromPlan(q,cells);if(r)planRidges++;roofSection(q,base+high,false,r)}
    if(!showRoof&&!cut){
      const upper=input.floors[index+1],above=(upper?upper.cells.map(c=>upper.flip?{...c,x:c.y,y:c.x,w:c.h,h:c.w}:c):[]).filter(c=>!c.porch);
      const own=cells.filter(c=>!c.porch),low=exposed(own,above);
@@ -286,7 +295,7 @@ export function mount(host){
    const margin=site?1.17:kind==='Overhead'?1.32:kind==='Street'?1.25:1.17;cam.position.copy(target).addScaledVector(vec.normalize(),dist*margin*(input.frame&&kind==='Perspective'&&aspect>1.1?.87:1));orbit.target.copy(target);orbit.update();draw()
  }
  function set(data,settings,keep=false){
-   const prior=input;revision++;input=data;opts=settings;dispose(root);custom=null;boxGroups=new Map();materials=new Map();
+   const prior=input;revision++;input=data;opts=settings;planRidges=0;dispose(root);custom=null;boxGroups=new Map();materials=new Map();
    terrain();building=new T.Group();root.add(building);
    const {lot:l,w,d,floors}=data;
    const rise=l?(data.yard.rise||0)/l.d:0;
@@ -347,7 +356,7 @@ export function mount(host){
      renderer.setSize(size.width,size.height);renderer.render(scene,cam)
    }
  }
- return {set,pose,model,soft,destroy,elevation,zoom(k){cam.position.sub(orbit.target).multiplyScalar(k).add(orbit.target);orbit.update();draw()},
+ return {set,pose,model,soft,destroy,elevation,planRidges:()=>planRidges,zoom(k){cam.position.sub(orbit.target).multiplyScalar(k).add(orbit.target);orbit.update();draw()},
    orbit(k){const off=cam.position.clone().sub(orbit.target).applyAxisAngle(V(0,1,0),k);cam.position.copy(orbit.target).add(off);orbit.update();draw()},
    capture(){renderer.render(scene,cam);return soft?new XMLSerializer().serializeToString(el):el.toDataURL('image/png')},
    back(){if(custom){scene.remove(custom);dispose(custom);custom=null}root.visible=true;pose(last)}}

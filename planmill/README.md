@@ -97,19 +97,8 @@ Edit src/planmill.js, src/lotstudio.js, src/lotshape.js (irregular lots), src/la
 
 ## Verification
 
-From this folder install the optional test dependencies with python -m pip install -r requirements-test.txt and run python -m playwright install chromium. Start python -m http.server 3187 --bind 127.0.0.1 in this folder. In a second terminal in this folder run:
+Start the app with `python studio.py --port 8797` and a second copy with `python studio.py --port 8798` (for library.cjs). Install Node Playwright with Chromium. From this folder run each suite with `node tests/<name>.cjs`:
 
-```
-python tests/test.py
-python tests/test_studio.py
-python tests/check_new.py
-python tests/test_site.py
-python tests/test_lotstudio.py
-python tests/test_tools.py
-python tests/test_render.py
-python tests/test_layouts.py
-python tests/test_projects.py
-python tests/test_buttons.py
-```
+lock-renders, coverage-gaps, reference-first, catalog-placement, sample, plan-edits, workflow, properties, assistant, floor, floor-library, elevations, parcels, studio. Run library.cjs with `PLANMILL_URL=http://127.0.0.1:8798/`. Also run `python tests/local_storage.py` and `python tests/test_desktop_server.py`.
 
-For an already installed Chromium browser, set CHROMIUM_PATH to its executable path. Tests use an included four-page synthetic PDF and create tests/printed-set.pdf.
+The Python suites written for the earlier screens are retired to tests/legacy. Its README maps each one to the suite that covers it now.

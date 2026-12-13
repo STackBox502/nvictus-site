@@ -6,3 +6,6 @@
 .rdGallery figure{margin:0;background:#fff;border:1px solid #dfe3da;border-radius:10px;overflow:hidden}.rdGallery img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;background:#eef}
 .rdGallery figcaption{font-size:12px;padding:8px 10px 2px;color:#46574f}.rdGallery .inline{padding:6px 10px 10px;gap:6px}.rdGallery button{padding:5px 9px;font-size:12px}
 dialog.rdView img{max-width:min(92vw,1600px);max-height:80dvh;display:block;margin:0 auto 12px}
+
+/* Locked lot: placement controls in the 3D studio read as unavailable. */
+.stLot input:disabled,.stPlace button:disabled{opacity:.45;cursor:not-allowed}

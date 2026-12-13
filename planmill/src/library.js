@@ -56,8 +56,8 @@ $('backupLibrary').onclick=()=>{
  const note=w.querySelector('.stMessage'),save=w.querySelector('button');
  save.onclick=async()=>{
   save.disabled=true;note.textContent='Packing projects and local files…';
-  try{pjFlush();const data={version:1,projects,activeId,lots:s.lots,homes:s.homes,customLayouts:s.customLayouts||{},updates:updLoad()};
-   const archive=await libraryAPI('backup',data,{},true);download('Planmill-'+new Date().toISOString().slice(0,10)+'.zip',archive,'application/zip');note.textContent=projects.length+' projects packed.'}
+  try{pjFlush();const data={version:1,projects,activeId,lots:s.lots,homes:s.homes,customLayouts:s.customLayouts||{},updates:updLoad(),renders:await rdExport()};
+   const archive=await libraryAPI('backup',data,{},true);download('Planmill-'+new Date().toISOString().slice(0,10)+'.zip',archive,'application/zip');note.textContent=projects.length+' projects'+(data.renders.length?' and '+data.renders.length+' saved render'+(data.renders.length>1?'s':''):'')+' packed.'}
   catch(e){note.textContent=e.message}finally{save.disabled=false}
  };
  const input=w.querySelector('input');
@@ -68,14 +68,14 @@ $('backupLibrary').onclick=()=>{
    const {projects:rows,activeId:id,lots,homes,customLayouts,updates}=snap;
    if(!Array.isArray(rows)||!Array.isArray(updates)||!Array.isArray(lots)||!Array.isArray(homes)||!rows.some(p=>p.id===id)||new Set(rows.map(x=>x.id)).size!==rows.length)throw Error('Invalid archive.');
    for(const p of rows){if(!/^[\w-]{1,100}$/.test(p.id))throw Error('Invalid project ID.');check({...JSON.parse(p.state),lots,homes,customLayouts})}
-   note.textContent=rows.length+' projects · '+lots.length+' saved lots. Replace the current workspace?';
+   note.textContent=rows.length+' projects · '+lots.length+' saved lots'+(snap.renders?.length?' · '+snap.renders.length+' saved renders':'')+'. Replace the current workspace?';
    const yes=pmBtn('Restore these projects',true,async()=>{
     yes.disabled=true;const keys=[PJ_KEY,PJ_ACTIVE,UPD_KEY,'planmill-v1'],before=keys.map(k=>localStorage.getItem(k));
     try{
-     await libraryAPI('restore',f);const current=normalizeProject({...JSON.parse(rows.find(x=>x.id===id).state),lots,homes,customLayouts});
+     const restored=await libraryAPI('restore',f);const addedRenders=await rdImport(restored.renders);const current=normalizeProject({...JSON.parse(rows.find(x=>x.id===id).state),lots,homes,customLayouts});
      const data=[JSON.stringify(rows),id,JSON.stringify(updates),JSON.stringify(current)];
      keys.forEach((k,i)=>localStorage.setItem(k,data[i]));
-     clearTimeout(pjTimer);projects=rows;activeId=id;pjApply(current);pjFlush();document.querySelector('[data-page=projects]').click();d.close();$('notice').textContent='Restored '+rows.length+' projects.'
+     clearTimeout(pjTimer);projects=rows;activeId=id;pjApply(current);pjFlush();document.querySelector('[data-page=projects]').click();d.close();$('notice').textContent='Restored '+rows.length+' projects'+(addedRenders?' and '+addedRenders+' saved renders':'')+'.'
     }catch(e){keys.forEach((k,i)=>before[i]===null?localStorage.removeItem(k):localStorage.setItem(k,before[i]));note.textContent='Restore failed. '+e.message;yes.disabled=false}
    });yes.classList.add('stRestore');w.append(yes)
   }catch(e){note.textContent='Cannot read backup. '+e.message}

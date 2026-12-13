@@ -286,6 +286,9 @@ dialog.fpEditor{width:min(440px,94vw);max-height:95dvh;overflow:auto}
 .rdGallery figcaption{font-size:12px;padding:8px 10px 2px;color:#46574f}.rdGallery .inline{padding:6px 10px 10px;gap:6px}.rdGallery button{padding:5px 9px;font-size:12px}
 dialog.rdView img{max-width:min(92vw,1600px);max-height:80dvh;display:block;margin:0 auto 12px}
 
+/* Locked lot: placement controls in the 3D studio read as unavailable. */
+.stLot input:disabled,.stPlace button:disabled{opacity:.45;cursor:not-allowed}
+
 .refTop,.refOriginal,#site>article,.planrow>*,.pmbox,.gallery,.gallery .stage,.gallery .strip{min-width:0}
 .refTop .bar,.refMeta{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .refTop h2{margin:2px 0 0}
@@ -1476,7 +1479,7 @@ $('lsApplyParcel').onclick=applyParcel;
 $('lsPresetApply').onclick=applyPresetToLot;
 $('lsSaveLot').onclick=saveCurrentLot;
 $('lsRotate').onclick=rotateHouse;
-$('lsLots').onclick=e=>{const b=e.target.closest('button');if(!b)return;const card=b.closest('.lotcard'),l=s.lots.find(x=>x.id===card.dataset.id);if(!l)return;if(b.dataset.act==='del'){if(!confirm('Remove '+l.addr+' from Saved lots?'))return;s.lots=s.lots.filter(x=>x!==l);changed();return}loadSavedLot(l)};
+$('lsLots').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const card=b.closest('.lotcard'),l=s.lots.find(x=>x.id===card.dataset.id);if(!l)return;if(b.dataset.act==='del'){if(!await pmConfirm('Remove saved lot','Remove '+l.addr+' from Saved lots?','Remove'))return;s.lots=s.lots.filter(x=>x!==l);changed();return}loadSavedLot(l)};
 $('lsHomes').onclick=e=>{const b=e.target.closest('button');if(!b)return;const card=b.closest('.homecard'),h=allHomes().find(x=>x.id===card.dataset.id);if(!h)return;if(b.dataset.act==='delhome'){s.homes=s.homes.filter(x=>x.id!==h.id);changed();return}if(b.dataset.act==='use')useHome(h,false);else renderHome(h,b.dataset.act==='place')};
 $('lsSearch').oninput=e=>{homeFilter=e.target.value;renderHomes()};
 $('lsFitOnly').onclick=()=>{fitOnly=!fitOnly;$('lsFitOnly').setAttribute('aria-pressed',fitOnly);renderHomes()};
@@ -2686,8 +2689,8 @@ $('backupLibrary').onclick=()=>{
  const note=w.querySelector('.stMessage'),save=w.querySelector('button');
  save.onclick=async()=>{
   save.disabled=true;note.textContent='Packing projects and local files…';
-  try{pjFlush();const data={version:1,projects,activeId,lots:s.lots,homes:s.homes,customLayouts:s.customLayouts||{},updates:updLoad()};
-   const archive=await libraryAPI('backup',data,{},true);download('Planmill-'+new Date().toISOString().slice(0,10)+'.zip',archive,'application/zip');note.textContent=projects.length+' projects packed.'}
+  try{pjFlush();const data={version:1,projects,activeId,lots:s.lots,homes:s.homes,customLayouts:s.customLayouts||{},updates:updLoad(),renders:await rdExport()};
+   const archive=await libraryAPI('backup',data,{},true);download('Planmill-'+new Date().toISOString().slice(0,10)+'.zip',archive,'application/zip');note.textContent=projects.length+' projects'+(data.renders.length?' and '+data.renders.length+' saved render'+(data.renders.length>1?'s':''):'')+' packed.'}
   catch(e){note.textContent=e.message}finally{save.disabled=false}
  };
  const input=w.querySelector('input');
@@ -2698,14 +2701,14 @@ $('backupLibrary').onclick=()=>{
    const {projects:rows,activeId:id,lots,homes,customLayouts,updates}=snap;
    if(!Array.isArray(rows)||!Array.isArray(updates)||!Array.isArray(lots)||!Array.isArray(homes)||!rows.some(p=>p.id===id)||new Set(rows.map(x=>x.id)).size!==rows.length)throw Error('Invalid archive.');
    for(const p of rows){if(!/^[\w-]{1,100}$/.test(p.id))throw Error('Invalid project ID.');check({...JSON.parse(p.state),lots,homes,customLayouts})}
-   note.textContent=rows.length+' projects · '+lots.length+' saved lots. Replace the current workspace?';
+   note.textContent=rows.length+' projects · '+lots.length+' saved lots'+(snap.renders?.length?' · '+snap.renders.length+' saved renders':'')+'. Replace the current workspace?';
    const yes=pmBtn('Restore these projects',true,async()=>{
     yes.disabled=true;const keys=[PJ_KEY,PJ_ACTIVE,UPD_KEY,'planmill-v1'],before=keys.map(k=>localStorage.getItem(k));
     try{
-     await libraryAPI('restore',f);const current=normalizeProject({...JSON.parse(rows.find(x=>x.id===id).state),lots,homes,customLayouts});
+     const restored=await libraryAPI('restore',f);const addedRenders=await rdImport(restored.renders);const current=normalizeProject({...JSON.parse(rows.find(x=>x.id===id).state),lots,homes,customLayouts});
      const data=[JSON.stringify(rows),id,JSON.stringify(updates),JSON.stringify(current)];
      keys.forEach((k,i)=>localStorage.setItem(k,data[i]));
-     clearTimeout(pjTimer);projects=rows;activeId=id;pjApply(current);pjFlush();document.querySelector('[data-page=projects]').click();d.close();$('notice').textContent='Restored '+rows.length+' projects.'
+     clearTimeout(pjTimer);projects=rows;activeId=id;pjApply(current);pjFlush();document.querySelector('[data-page=projects]').click();d.close();$('notice').textContent='Restored '+rows.length+' projects'+(addedRenders?' and '+addedRenders+' saved renders':'')+'.'
     }catch(e){keys.forEach((k,i)=>before[i]===null?localStorage.removeItem(k):localStorage.setItem(k,before[i]));note.textContent='Restore failed. '+e.message;yes.disabled=false}
    });yes.classList.add('stRestore');w.append(yes)
   }catch(e){note.textContent='Cannot read backup. '+e.message}
@@ -3048,6 +3051,10 @@ async function openDesign(floorView=false){
   q('.stNote').textContent=(l?(l.poly?'Parcel outline · '+l.poly.length+' corners. ':'Approximate rectangle. '):'')+(l?'Setbacks '+[l.front,l.left,l.right,l.rear].join(' / ')+' ft (front, left, right, rear). Verify frontage and zoning. ':'')+(has?'10 ft floor spacing, openings, roof and finishes are illustrative. No changes to costs.':'');
 
   engine.set(data,cfg,keep)
+  // Roof status per plan: matched to elevations, ridge read from traced attic walls, or a generic concept.
+  if(has){const pr=data.frame?0:engine.planRidges?.()||0;
+   q('.stTag').textContent=data.frame?'680677VR · roof matched to elevations':(v.layout?'Layout':'Illustrative layout')+' · '+(pr?'roof ridge from plan':'concept roof');
+   if(pr)q('.stReview').textContent=q('.stReview').textContent.replace('Generic roof · no elevation match. ','Concept roof · ridge direction from traced attic walls. No elevation match. ')}
  }
  try{
   const module=await import('./engine.js'+(window.studioRetry?'?retry='+window.studioRetry:''));if(closed)return;engine=module.mount(host);
@@ -4053,6 +4060,25 @@ async function rdPut(item){
 async function rdDel(id){
  if(!await rdOpenDb()){RD.mem=RD.mem.filter(x=>x.id!==id);return}
  return new Promise(res=>{const tx=RD.db.transaction('renders','readwrite');tx.objectStore('renders').delete(id);tx.oncomplete=()=>res()})
+}
+// Backup & restore: saved renders leave and return with the workspace ZIP. Existing ids are never duplicated.
+async function rdEveryRender(){
+ if(!await rdOpenDb())return RD.mem.slice();
+ return new Promise(res=>{const q=RD.db.transaction('renders').objectStore('renders').getAll();q.onsuccess=()=>res(q.result||[]);q.onerror=()=>res([])})
+}
+const rdB64=blob=>new Promise((res,rej)=>{const f=new FileReader();f.onload=()=>res(String(f.result).split(',')[1]);f.onerror=()=>rej(f.error);f.readAsDataURL(blob)});
+async function rdExport(){
+ const out=[];for(const r of await rdEveryRender())if(r.blob)out.push({id:r.id,pid:r.pid,created:r.created,plan:r.plan,view:r.view,style:r.style,addr:r.addr,type:r.blob.type||'image/jpeg',b64:await rdB64(r.blob)});
+ return out
+}
+async function rdImport(rows){
+ const have=new Set((await rdEveryRender()).map(r=>r.id));let added=0;
+ for(const r of rows||[]){
+  if(!r||have.has(r.id)||!r.b64)continue;
+  const bin=atob(r.b64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+  await rdPut({id:r.id,pid:r.pid,created:r.created||Date.now(),plan:r.plan||'',view:r.view||'',style:r.style||'',addr:r.addr||'',blob:new Blob([u],{type:r.type||'image/jpeg'})});have.add(r.id);added++
+ }
+ return added
 }
 async function toJpeg(src){
  if(!/^data:image\/png/.test(src))return new Blob([src],{type:'image/svg+xml'});

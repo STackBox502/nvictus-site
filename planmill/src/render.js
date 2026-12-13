@@ -56,6 +56,25 @@ async function rdDel(id){
  if(!await rdOpenDb()){RD.mem=RD.mem.filter(x=>x.id!==id);return}
  return new Promise(res=>{const tx=RD.db.transaction('renders','readwrite');tx.objectStore('renders').delete(id);tx.oncomplete=()=>res()})
 }
+// Backup & restore: saved renders leave and return with the workspace ZIP. Existing ids are never duplicated.
+async function rdEveryRender(){
+ if(!await rdOpenDb())return RD.mem.slice();
+ return new Promise(res=>{const q=RD.db.transaction('renders').objectStore('renders').getAll();q.onsuccess=()=>res(q.result||[]);q.onerror=()=>res([])})
+}
+const rdB64=blob=>new Promise((res,rej)=>{const f=new FileReader();f.onload=()=>res(String(f.result).split(',')[1]);f.onerror=()=>rej(f.error);f.readAsDataURL(blob)});
+async function rdExport(){
+ const out=[];for(const r of await rdEveryRender())if(r.blob)out.push({id:r.id,pid:r.pid,created:r.created,plan:r.plan,view:r.view,style:r.style,addr:r.addr,type:r.blob.type||'image/jpeg',b64:await rdB64(r.blob)});
+ return out
+}
+async function rdImport(rows){
+ const have=new Set((await rdEveryRender()).map(r=>r.id));let added=0;
+ for(const r of rows||[]){
+  if(!r||have.has(r.id)||!r.b64)continue;
+  const bin=atob(r.b64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+  await rdPut({id:r.id,pid:r.pid,created:r.created||Date.now(),plan:r.plan||'',view:r.view||'',style:r.style||'',addr:r.addr||'',blob:new Blob([u],{type:r.type||'image/jpeg'})});have.add(r.id);added++
+ }
+ return added
+}
 async function toJpeg(src){
  if(!/^data:image\/png/.test(src))return new Blob([src],{type:'image/svg+xml'});
  const im=new Image();im.src=src;await im.decode();

@@ -352,7 +352,7 @@ $('lsApplyParcel').onclick=applyParcel;
 $('lsPresetApply').onclick=applyPresetToLot;
 $('lsSaveLot').onclick=saveCurrentLot;
 $('lsRotate').onclick=rotateHouse;
-$('lsLots').onclick=e=>{const b=e.target.closest('button');if(!b)return;const card=b.closest('.lotcard'),l=s.lots.find(x=>x.id===card.dataset.id);if(!l)return;if(b.dataset.act==='del'){if(!confirm('Remove '+l.addr+' from Saved lots?'))return;s.lots=s.lots.filter(x=>x!==l);changed();return}loadSavedLot(l)};
+$('lsLots').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const card=b.closest('.lotcard'),l=s.lots.find(x=>x.id===card.dataset.id);if(!l)return;if(b.dataset.act==='del'){if(!await pmConfirm('Remove saved lot','Remove '+l.addr+' from Saved lots?','Remove'))return;s.lots=s.lots.filter(x=>x!==l);changed();return}loadSavedLot(l)};
 $('lsHomes').onclick=e=>{const b=e.target.closest('button');if(!b)return;const card=b.closest('.homecard'),h=allHomes().find(x=>x.id===card.dataset.id);if(!h)return;if(b.dataset.act==='delhome'){s.homes=s.homes.filter(x=>x.id!==h.id);changed();return}if(b.dataset.act==='use')useHome(h,false);else renderHome(h,b.dataset.act==='place')};
 $('lsSearch').oninput=e=>{homeFilter=e.target.value;renderHomes()};
 $('lsFitOnly').onclick=()=>{fitOnly=!fitOnly;$('lsFitOnly').setAttribute('aria-pressed',fitOnly);renderHomes()};

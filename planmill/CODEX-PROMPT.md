@@ -1,5 +1,13 @@
 # Codex handoff: Planmill Studio, next round
 
+> **Status 2026-12-13: Claude completed these tasks on `claude/planmill-studio-review` after merging `codex/planmill-reference-first-68b7a61` (df58a0e). Do not repeat them.**
+> 1. Renders in backup: done (studio.py, library.js, render.js); tested by tests/lock-renders.cjs.
+> 2. Lock respected in the studio: Codex had done it in df58a0e. Claude added a test and greyed-out styling for the disabled controls.
+> 3. "House" label overlap: Codex had fixed it in df58a0e (the label is skipped when a saved layout is drawn).
+> 4. Roofs: the ridge direction is read from traced attic knee-wall strips (430823SNG now matches its front elevation). The badge says matched / ridge from plan / concept. Pitch is still unverified.
+> 5. Legacy Python suites: moved to tests/legacy with a coverage map. Gaps are ported into tests/coverage-gaps.cjs.
+> 6. Flood: hazards.fema.gov was blocked from Claude's environment and no public LOJIC flood layer exists (MSD needs a token). The app shows "Flood: not checked" with a FEMA map link. Still to confirm on a normal network.
+
 Planmill Studio has been updated by Claude. Pull the latest version from this GitHub branch and use it as the new working baseline.
 
 Repository: https://github.com/STackBox502/nvictus-site

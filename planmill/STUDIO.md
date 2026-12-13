@@ -43,7 +43,7 @@ Use **Special render** for custom work or contractor review. Inspect the origina
 
 ## Read the result
 
-The general model uses digitized layouts or a conceptual room arrangement for a custom footprint. Openings, roof shapes, 10 ft level spacing, finishes, street and surrounding trees are illustrative. Elevations and material details from publisher images are not reconstructed automatically. Visually check against the reference gallery. No construction quantities or financial estimates come from the 3D renderer.
+The studio badge states the roof basis: **roof matched to elevations** (680677VR), **roof ridge from plan** (the traced layout has attic knee-wall strips along two opposite walls, which fixes the ridge direction, as on 430823SNG) or **concept roof**. Only ridge direction is read from the plan; pitch and heights stay unverified. The general model uses digitized layouts or a conceptual room arrangement for a custom footprint. Openings, roof shapes, 10 ft level spacing, finishes, street and surrounding trees are illustrative. Elevations and material details from publisher images are not reconstructed automatically. Visually check against the reference gallery. No construction quantities or financial estimates come from the 3D renderer.
 
 The green overlay and footprint check use the same parcel and clearance grid. A fit is a geometric test. It does not establish legal permission, surveyed boundaries or buildability. The 28 × 47 ft Sylvania ranch crosses the saved R-1 setbacks. The 15 ft right-yard scenario is hypothetical and still flags a porch or deck.
 
@@ -67,7 +67,7 @@ The **680677VR** study uses the [publisher’s ranch](https://www.architecturald
 
 ## Keep your work
 
-Use **Backup & restore → Download complete backup**. Keep the ZIP private. Projects, selected designs, budgets, daily updates, plan library, private files and local publisher cache are included. Restore replaces the browser workspace only after confirmation and preserves newer private files. **Save project** downloads a single project JSON and excludes the separate file library. Browser storage can be cleared, so keep a separate ZIP before changing machines or browsers. Uploads are limited to 40 MB each. Restore supports archives up to 600 MB uncompressed and a 12 MB workspace document. Use only trusted local project files.
+Use **Backup & restore → Download complete backup**. Keep the ZIP private. Projects, selected designs, budgets, daily updates, plan library, private files, saved renders and local publisher cache are included. Saved renders return to their projects on restore; a render already in this browser is not added twice. Restore replaces the browser workspace only after confirmation and preserves newer private files. **Save project** downloads a single project JSON and excludes the separate file library. Browser storage can be cleared, so keep a separate ZIP before changing machines or browsers. Uploads are limited to 40 MB each. Restore supports archives up to 600 MB uncompressed and a 12 MB workspace document. Use only trusted local project files.
 
 The publisher images in `plans/` and personal files in `private/` are ignored by Git. On another machine restore a complete backup or run `python gallery/recover.py` on Windows with curl.exe to rebuild the private cache from the supplied URLs while they remain available. Do not publish the private gallery.
 
