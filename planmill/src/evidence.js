@@ -21,7 +21,7 @@ function bidRevision(v){
  return studyHash([studyRevision(v),v.spec,v.spacing,v.waste,v.layout?.floor||0,v.lotMeta?.parcel,v.lot,v.take,v.refs?.[v.take]?.lines,v.refs?.[v.take]?.ft])
 }
 function holdTakeoff(v){
- return planKey(v)==='680677VR'||!!(planKey(v)&&v.layout?.id!==planKey(v))||Object.values(v.presentation?.checks||{}).some(c=>c.status==='Mismatch'||c.rev!==studyRevision(v))
+ return !!(v.layout&&galleryFor(v.layout.id).length)||planKey(v)==='680677VR'||!!(planKey(v)&&v.layout?.id!==planKey(v))||Object.values(v.presentation?.checks||{}).some(c=>c.status==='Mismatch'||c.rev!==studyRevision(v))
 }
 function bidNotice(v){
  const id=planKey(v),ranch=id==='680677VR',mixed=ranch&&v.spec!=='2×6';
@@ -36,6 +36,10 @@ function bidRows(v){
  ['Plan',id||'Custom','Study revision',bidRevision(v)],['Source',catalog.find(h=>h.id===id)?.u||v.layout?.src||'Request dimensioned plans'],
  ['Pricing hold',bidNotice(v)],
  ['Drawing request','Return independent takeoff by level and wall type. List exclusions, substitutions, delivery, tax and validity. No purchase authorization.'],
+ ['Source checks','Use the selected plan ID and revision only. Separate base from optional work and list drawing references for each quantity.'],
+ ['Floor system','Confirm slab, crawl or basement. List joists, rim, beams, headers and subfloor by level from framing schedules.'],
+ ['Connections','Identify specified anchors, hold-downs, hangers, straps and shear hardware from applicable details.'],
+ ['Porch and deck','Quote exterior framing, steps, posts and rail separately. Identify treated material and roofed areas.'],
  ['Roof',ranch&&ranchPlan(v)&&(!p.roof||p.roof==='Elevation')?'Main gable, centered porch gable, offset lower rear gable':'Unverified concept'],
  ['Required before roof pricing','Attach dimensioned roof plan, sections, pitch, overhangs, bearing details and structural or truss schedule.'],
  ['Site',l?designData(v).fit+' · '+projectionStudy(v).label:'No lot check'],

@@ -126,6 +126,7 @@ function applyData(text,{values,work,warnings}){
  if(match&&activeId!==match.id){pjOpen(match.id);if(activeId!==match.id)throw Error('Could not open that project.')}
  else if(address&&!match&&s.lotMeta.address)routeProperty(address,parcel);
  // Keep the original thread on its property, even if this message opened another one.
+ if(s.project.locked&&['lotW','lotD','zoning','form',...sides].some(k=>k in values))throw Error('Lot locked. Unlock in Plan on lot before changing setbacks or dimensions.');
  const before=structuredClone(pjState()),changes=[];
  const P=pjProject(),m=s.lotMeta;
  function assign(obj,k,value,label=labels[k]||k){
@@ -169,6 +170,7 @@ function applyData(text,{values,work,warnings}){
     const next=alternative(s,plan);check(next);
     changes.push('plan · '+(P.plan?P.plan+' → ':'')+plan);
     s=next;
+    if(s.lot&&!s.project.locked)fitReference(s);
     if(!s.layout)warnings.push('Only a concept footprint is available for this plan.');
     if(s.lot)warnings.push(designData(s).fit+'.')
    }
@@ -242,7 +244,8 @@ function assess(l,homes){
  if(!sides.every(k=>Number.isFinite(yard[k])&&yard[k]>=0)){out.reason='Check setbacks.';return out}
  const poly=!!yard.poly;
  const rects=poly?lotMask(yard).rects:[[l.w-yard.left-yard.right,l.d-yard.front-yard.rear]];
- out.basis=poly?'outline grid':l.shape&&!yard.chatPreset?'saved setbacks':'preset setbacks';
+ out.basis=poly?'mapped outline':l.shape&&!yard.chatPreset?'saved setbacks':'preset setbacks';
+ out.yards='Setbacks in ft · front '+yard.front+' · left '+yard.left+' · right '+yard.right+' · rear '+yard.rear;
  if(preset&&(l.w<preset[4]||(l.area||l.w*l.d)<preset[3]))out.flags.push('Below preset minimum lot size or width');
  if(/assum|reported by listing/i.test(l.source||''))out.flags.push('Confirm zoning');
  for(const h of homes){
@@ -264,7 +267,8 @@ function assess(l,homes){
 }
 const el=(type,txt,cls)=>{const e=document.createElement(type);if(cls)e.className=cls;e.textContent=txt;return e};
 function openLot(l){
- if(l.pid)pjOpen(l.pid);
+ if(l.pid&&l.pid!==activeId)pjOpen(l.pid);
+ else if(l.pid===activeId)return;
  else {
   const ref=s.lots.find(x=>x.id===l.id);
   if(!ref||l.ambiguous){status.textContent='Select a specific property in Projects.';return}
@@ -408,7 +412,7 @@ async function completeSizes(text,all,targets){
   if(canUndo)undo.after=fingerprint()
  }finally{if(pendingLookup===group)stopLookup()}
 }
-$('lsStop').onclick=()=>{stopLookup();status.textContent='Stopped. Saved dimensions are unchanged.'};
+$('lsStop').onclick=()=>{if(chatCtl){chatCtl.abort();return}stopLookup();status.textContent='Stopped. Saved dimensions are unchanged.'};
 function showMatches(text,all,completed=null,refresh=false){
  const lower=text.toLowerCase(),ids=wordIds(text),lots=inventory();
  const byAddress=lots.filter(l=>lower.includes(l.addr.toLowerCase())||text.match(ADDR_RE)&&propertyKey(text.match(ADDR_RE)[0])===propertyKey(l.addr));
@@ -436,7 +440,7 @@ function showMatches(text,all,completed=null,refresh=false){
  const good=rows.filter(r=>r.options.length),first=pairs.find(r=>r.o);
  const title=cheap?'Sorted by asking price.':first?'Start with '+first.l.addr+' · '+first.o.h.id+'.':'No confirmed footprint match.';
  const reason=rows.length===1?rows[0].options.length+' of '+homes.length+' footprints fit.':good.length+' of '+rows.length+' lots have a candidate across '+homes.length+' plans.';
- const message=title+' '+reason+'\n'+(cheap?'': 'Ranked by lot issues, orientation, number of fits and extra space. ')+
+ const message=title+' '+reason+(first?.yards?'\n'+first.yards+'. '+first.o.w+' × '+first.o.d+' ft within '+ft2(first.o.W)+' × '+ft2(first.o.D)+' ft.'+(first.o.turn?' Requires a quarter turn.':''):'')+'\n'+(cheap?'': 'Ranked by lot issues, orientation, number of fits and extra space. ')+
   'Includes known porches. Verify frontage, zoning and access before pricing.';
  if(refresh&&s.chat.at(-1)?.who==='bot'&&s.chat.at(-1).comparison){
   s.chat.at(-1).text=message;persist();renderChat()
@@ -458,9 +462,11 @@ function showMatches(text,all,completed=null,refresh=false){
     if(!o.h.traced)card.append(el('small','Footprint only. No traced floor plan.'));
     if(galleryFor(o.h.id).length)line.append(pmBtn('View drawings',false,()=>openGallery(o.h.id,'plan',l.pid!==activeId)));
    }else card.append(el('div',r.reason));
+   if(r.yards)card.append(el('small',r.yards,'refMatch'));
    if(r.flags.length)card.append(el('small',r.flags.join(' · '),'pcFlag'));
-   if(l.pid!==activeId&&!l.ambiguous&&(l.pid||l.id))line.prepend(pmBtn('Open lot',false,()=>{openLot(l);submit('Which plans fit this lot?')}));
-   else if(l.pid===activeId&&o)line.prepend(pmBtn('Use plan '+o.h.id,false,()=>submit('Use plan '+o.h.id)));
+   if(o&&!l.ambiguous&&(l.pid||l.id))line.prepend(pmBtn('Place '+o.h.id,true,()=>{if(l.pid!==activeId)openLot(l);if(l.pid===activeId||sameProperty(s.lotMeta,l.addr,l.parcel))placeReference(o.h.id,o.turn)}));
+   if(l.pid!==activeId&&!l.ambiguous&&(l.pid||l.id))line.append(pmBtn('Open lot',false,()=>{openLot(l);submit('Which plans fit this lot?')}));
+   else if(l.pid===activeId&&!o&&s.lot)line.append(pmBtn('Special render',false,()=>pageButton('render').click()));
    if(line.childElementCount)card.append(line);
    results.append(card);shown++
   }
@@ -498,16 +504,50 @@ function submit(raw,fromBox=false){
  const otherLot=/^(?:open|load|use|switch to|pull up)\s+(?:the )?(?:saved )?(?:lot )?(.+?)\.?$/i.exec(text);
  const numbered=lower.match(/^(?:open|use|load|show) (?:the )?(?:lot |option |#)?(first|second|third|\d{1,2})(?: one)?$/);
  try{
+  if(/^(?:please )?(?:reset|clear)(?: this| my| the)? project[.!]?$/i.test(text)){pjClear();return}
+  if(/^(?:please )?(?:reset|clear|restart)(?: this| my| the)? (?:floor )?plan[.!]?$/i.test(text)){pjRestartPlan();return}
+  if(/^(?:open |show |start )?(?:the )?(?:special render|3d studio|custom render)(?:ing)?[.!]?$/i.test(text)){pageButton('render').click();return}
+  if(/^(?:open |show )?(?:the )?(?:original )?cottage duplex(?: model)?[.!]?$/i.test(text)){$('rdCottage').click();return}
+  const request=lower.replace(/^please /,'');
+  const place=/^(?:put|place|use|add|apply|load|show)\b/.test(request)&&!/[;$\n?]/.test(request);
+  const ids=wordIds(text);
+  const best=place&&/\b(best|first|top|recommended)\b/.test(request)&&/\b(plan|home|fit|house|match)\b/.test(request);
+  const explicit=place&&ids.length===1&&/\b(?:place|put|on|onto|lot|parcel)\b/.test(request);
+  if(explicit||best){
+   const address=text.match(ADDR_RE)?.[0];
+   const lots=inventory(),matches=address?lots.filter(l=>propertyKey(l.addr)===propertyKey(address)):namedLots(text,lots);
+   if(matches.length>1||matches[0]?.ambiguous)throw Error('Choose one lot by full address first.');
+   if(address&&!matches.length)throw Error('Send the new address first so I can look up that lot.');
+   if(matches[0]&&matches[0].pid!==activeId)openLot(matches[0]);
+   if(!matches.length&&/\b(?:on|onto)\s+(?!this |my |the (?:current )?lot|lot\b|current lot)/i.test(request))throw Error('I could not match the lot. Use its full address.');
+   if(explicit){say('me',text);placeReference(ids[0].id);return}
+   // Recheck the current yards before applying a previous suggestion.
+   const candidates=allHomes().filter(h=>!request.includes('duplex')||h.units===2);
+   const choices=assess(projectLot(s,activeId),candidates.map(envelope)).options;
+   const suggested=prior.find(r=>r.o&&r.l.pid===activeId)?.o;
+   const rec=choices.find(o=>o.h.id===suggested?.h.id)||choices[0];
+   say('me',text);
+   if(!rec){showMatches('Which plans fit this lot?',false);return}
+   placeReference(rec.h.id,rec.turn);return
+  }
+  const intro=/^(?:here(?: is|'s)|this is|check out|look at|i have|i found|consider)\b/i.test(text);
+  if(intro&&!/[$=;]|\b(?:asking|arv|sale|offer|closing|quote|\d+ *[x×] *\d+)\b/i.test(text)){
+   const addr=text.match(ADDR_RE)?.[0],lots=inventory();
+   const hits=addr?lots.filter(l=>propertyKey(l.addr)===propertyKey(addr)):namedLots(text,lots);
+   if(hits.length>1||hits[0]?.ambiguous)throw Error('More than one property matches. Enter a full address and parcel ID.');
+   if(hits.length===1){openLot(hits[0]);say('me',text);showMatches(text,false);return}
+  }
   if(numbered&&prior.length){
    const n=({first:1,second:2,third:3})[numbered[1]]||+numbered[1],pick=prior[n-1];
    if(!pick)throw Error('Choose one of the listed options.');
    if(pick.l.pid!==activeId)openLot(pick.l);
-   else if(pick.o)submit('Use plan '+pick.o.h.id);
+   if(pick.o&&lower.startsWith('use'))placeReference(pick.o.h.id,pick.o.turn);
+   else showMatches('Which plans fit this lot?',false);
    return
   }
   if(otherLot&&!wordIds(text).length&&!/[,;:=$\n]/.test(text)&&!ask){
    const name=propertyKey(otherLot[1]),hits=inventory().filter(l=>propertyKey(l.addr).includes(name));
-   if(hits.length===1){openLot(hits[0]);say('me',text);say('bot','Opened '+propName(s)+'.\n'+summarize());return}
+   if(hits.length===1){openLot(hits[0]);say('me',text);showMatches('Which plans fit this lot?',false);return}
    if(hits.length>1)throw Error('Several lots match. Send the full saved address.')
   }
   const readOnly=ask||/^(?:summary|status|missing|help|saved lots|best fit|roi|profit|budget|recommendations?)\b/i.test(text)||compare&&!/[$:=\n,]|\b(?:update|set|use|build|asking|lot is|lot \d+|price|sale|arv)\b/i.test(text);
@@ -558,6 +598,17 @@ input.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDe
 input.addEventListener('input',()=>{input.style.height='auto';input.style.height=Math.min(220,Math.max(input.scrollHeight,68))+'px'});
 document.querySelectorAll('[data-ask]').forEach(b=>b.onclick=()=>submit(b.dataset.ask));
 $('lsClear').onclick=()=>{s.chat=[];resetResults();persist();renderChat()};
+// The picker and chat use the same setback screen with the same porch allowance.
+const envelopes=new Map();
+window.referenceFit=h=>{
+ if(!s.lot)return 'unknown';
+ const key=JSON.stringify([h.id,h.w,h.d]);
+ if(!envelopes.has(key))envelopes.set(key,envelope(h));
+ const screen=assess(projectLot(s,activeId),[envelopes.get(key)]);
+ const pick=screen.options[0];
+ return pick?(pick.turn?'turn':'fits'):screen.yards?'no':'unknown'
+};
+window.resetProjectChat=()=>{undo=null;resetResults()};
 const previousRender=renderProjects;
 let resultOwner=activeId;
 renderProjects=function(){

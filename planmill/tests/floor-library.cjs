@@ -7,12 +7,15 @@ try{
  await p.goto(process.env.PLANMILL_URL||'http://127.0.0.1:8797/');
  const click=x=>p.locator(x).first().click();
  await click('[data-page=drawing]');
+ assert.ok(await p.isVisible('#noDrawing'));assert.ok(!await p.isVisible('#scheme'));
+ await click('#specialHere');await click('#customBrief');
+ await p.fill('#brief','36 x 24 ft living room, kitchen, bedroom and office');await click('#read');
  assert.ok(await p.isVisible('#scheme'));await p.selectOption('#scheme','down');await click('#generate');
  assert.equal(await p.evaluate(()=>s.scheme),'down');
  await click('[data-page=projects]');await p.fill('#pjDetails','Plan 680677VR');await click('#pjFill');await click('[data-page=drawing]');
  await click('#pendingPlan button');await p.waitForSelector('#layoutPanel:visible');assert.ok(!await p.isVisible('#scheme'));
  await p.selectOption('#pen','Bed');
- const pos=await p.evaluate(()=>{const pt=planSVG(s,true).P(6,11),point=new DOMPoint(...pt).matrixTransform($('plan').getScreenCTM());return [point.x,point.y]});
+ await p.locator('#plan').scrollIntoViewIfNeeded();const pos=await p.evaluate(()=>{const pt=planSVG(s,true).P(6,11),point=new DOMPoint(...pt).matrixTransform($('plan').getScreenCTM());return [point.x,point.y]});
  await p.mouse.click(...pos);assert.equal(await p.evaluate(()=>geometry(s).solids.length),1);
  await click('[data-lay=rotate]');await click('[data-lay=mirror]');await p.reload();
  assert.deepEqual(await p.evaluate(()=>geometry(s).solids[0].coords.map(Math.round)),[36,22]);

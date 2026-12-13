@@ -40,7 +40,7 @@ function renderLayoutPanel(){
  const L=s.layout,on=!!L,id=s.project?.plan,raw=id&&getLayoutRaw(id);
  const pending=!!raw&&L?.id!==id;
  floorPage.classList.toggle('hasPlan',on);
- floorPage.querySelector('.sheet').hidden=pending;floorPage.querySelector('aside').hidden=pending;
+ floorPage.querySelector('.sheet').hidden=pending;floorPage.querySelector('.planrow aside').hidden=pending;
  $('pendingPlan').hidden=!pending;
  if(pending){
    const box=$('pendingPlan');box.replaceChildren(studioEl('h2','','Plan '+id+' selected'),

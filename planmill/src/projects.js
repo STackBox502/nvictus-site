@@ -45,8 +45,8 @@ function openGallery(id,startKind,previewOnly=false){
  const info=(h.w?dim(h.w)+' × '+dim(h.d)+' · ':'')+(h.sq?h.sq+' sq ft · ':'')+(h.beds?h.beds+' bd · ':'')+(h.stories?h.stories+' story':'');
  pmOpen(h.id+' · '+(h.name||'')+(info?' — '+info:''),wrap,previewOnly?[]:[
   pmBtn('Use in project',false,()=>{pmClose(null);pjChoosePlan(h.id)}),
-  pmBtn('Render plan',false,()=>{pmClose(null);renderHome(h,false)}),
-  pmBtn('Add to lot',true,()=>{pmClose(null);renderHome(h,true)})],true);
+
+  pmBtn('Place on lot',true,()=>{pmClose(null);placeReference(h.id)})],true);
  galleryKeys=e=>{if(e.key==='ArrowLeft'){e.preventDefault();show(idx-1)}if(e.key==='ArrowRight'){e.preventDefault();show(idx+1)}};
  setKind(kind);
 }
@@ -64,7 +64,7 @@ function openRefPicker(tab='homes'){
   const t=q.value.trim().toLowerCase();
   if(tab==='homes'){
    const homes=allHomes().filter(h=>!t||[h.id,h.name,h.note,h.beds+' bd',h.sq].join(' ').toLowerCase().includes(t));
-   grid.innerHTML=homes.map(h=>{const f=fitOf(h.w,h.d),th=galleryThumb(h.id);return '<div class="homecard'+(s.project?.plan===h.id?' on':'')+'" data-id="'+escapeHTML(h.id)+'"><div class="bar"><span class="mono">'+escapeHTML(h.id)+'</span>'+tagHTML(f)+'</div>'+(th?'<img class="refthumb" loading="lazy" alt="" src="'+th+'">':'')+((typeof layoutThumb==='function'&&layoutThumb(h.id))||'')+'<b>'+escapeHTML(h.name)+'</b><span>'+dim(h.w)+' × '+dim(h.d)+' · '+escapeHTML(h.sq||'?')+' sq ft · '+escapeHTML(h.beds||'?')+' bd · '+(h.units>1?h.units+' units':'single family')+'</span><div class="inline"><button class="primary" data-act="choose">Use in project</button><button data-act="render">Render plan</button><button data-act="place">Add to lot</button>'+(galleryFor(h.id).length?'<button data-act="gallery">Drawings ('+galleryFor(h.id).length+')</button>':'')+'</div></div>'}).join('')||'<p class="minor">No saved homes match.</p>';
+   grid.innerHTML=homes.map(h=>{const f=homeFit(h),th=galleryThumb(h.id);return '<div class="homecard'+(s.project?.plan===h.id?' on':'')+'" data-id="'+escapeHTML(h.id)+'"><div class="bar"><span class="mono">'+escapeHTML(h.id)+'</span>'+tagHTML(f)+'</div>'+(th?'<img class="refthumb" loading="lazy" alt="" src="'+th+'">':'')+((typeof layoutThumb==='function'&&layoutThumb(h.id))||'')+'<b>'+escapeHTML(h.name)+'</b><span>'+dim(h.w)+' × '+dim(h.d)+' · '+escapeHTML(h.sq||'?')+' sq ft · '+escapeHTML(h.beds||'?')+' bd · '+(h.units>1?h.units+' units':'single family')+'</span><div class="inline"><button class="primary" data-act="choose">Use in project</button><button data-act="place">Place on lot</button>'+(galleryFor(h.id).length?'<button data-act="gallery">Drawings ('+galleryFor(h.id).length+')</button>':'')+'</div></div>'}).join('')||'<p class="minor">No saved homes match.</p>';
    grid.querySelectorAll('img.refthumb').forEach(im=>imgFallback(im,''));
   }else{
    const lots=s.lots.filter(l=>!t||[l.addr,l.zip,l.tag,l.z,l.note].join(' ').toLowerCase().includes(t));
@@ -78,7 +78,7 @@ function openRefPicker(tab='homes'){
   const h=allHomes().find(x=>x.id===id);if(!h)return;
   if(b.dataset.act==='gallery'){openGallery(h.id);return}
   pmClose(null);
-  if(b.dataset.act==='choose')pjChoosePlan(h.id);else renderHome(h,b.dataset.act==='place')};
+  if(b.dataset.act==='choose')pjChoosePlan(h.id);else placeReference(h.id)};
  pmOpen('Saved references',wrap,null,true);draw();
 }
 
@@ -129,19 +129,19 @@ function pjOpen(id){
 function pjCreate(name,state){const now=Date.now(),p={id:'p'+uid(),name,addr:'',plan:'',created:now,updated:now,state:JSON.stringify(state)};projects.unshift(p);return p}
 async function pjNew(){const name=await pmPrompt('New project','Project name (address or nickname)','');if(!name)return;pjFlush();const v=blankState(name);v.lotMeta={address:'',zip:'',zoning:'',form:'',source:''};v.chat=undefined;const p=pjCreate(name,{});activeId=p.id;s=v;lsState();pjProject();p.state=JSON.stringify(pjState());pjSaveLocal();pjCloud(p);pjApply(s);$('pjDetails').focus()}
 async function pjRestartPlan(){if(!await pmConfirm('Restart plan','Remove the house plan from “'+s.title+'” and start the plan over? The lot, Louisville record, notes and chat stay.','Restart plan'))return;
- const keep={deal:s.deal,lot:s.lot,lotMeta:s.lotMeta,project:{...pjProject(),plan:''},chat:s.chat,yard:s.yard,refs:s.refs,title:s.title,bids:s.bids};
+ const keep={deal:s.deal,lot:s.lot,lotMeta:{...s.lotMeta,home:''},project:{...pjProject(),plan:'',drawn:false,custom:false},chat:s.chat,yard:s.yard,refs:s.refs,title:s.title};
  const v={...structuredClone(initial),...Object.fromEntries(Object.entries(keep).filter(([,x])=>x!==undefined)),lots:s.lots,homes:s.homes,customLayouts:s.customLayouts};v.brief='';
- if(v.lot){v.lot={...v.lot};v.lot.x=Math.max(0,ft2(v.lot.left+(v.lot.w-v.lot.left-v.lot.right-v.w)/2));v.lot.y=v.lot.front}
- pjApply(v);say('bot','Plan restarted. The lot and your notes are still here. Choose a saved reference or describe the house you want.')}
-async function pjClear(){if(!await pmConfirm('Clear project','Clear everything in “'+s.title+'”: lot, Louisville record, plan, notes and chat? Saved lots and saved homes are not touched.','Clear project'))return;
- const v=blankState(s.title);v.lotMeta={address:'',zip:'',zoning:'',form:'',source:''};pjApply(v)}
+ if(v.lot&&!v.project.locked){v.lot={...v.lot};v.lot.x=Math.max(0,ft2(v.lot.left+(v.lot.w-v.lot.left-v.lot.right-v.w)/2));v.lot.y=v.lot.front}
+ pjApply(v);pjFlush();say('bot','Plan restarted. The lot and your notes are still here. Choose a saved reference or describe the house you want.')}
+async function pjClear(){if(!await pmConfirm('Reset project','Clear the lot, design, budget, quotes, notes and chat in “'+s.title+'”? Saved lots, homes, files and saved renders stay available.','Reset project'))return;
+ resetWorkspace()}
 async function pjDelete(id=activeId){const p=projects.find(x=>x.id===id);if(!p)return;if(!await pmConfirm('Delete project','Delete “'+p.name+'”? This cannot be undone.','Delete'))return;
  projects=projects.filter(x=>x!==p);if(pjDb)pjDb.doc(p.id).delete().catch(()=>{});
  if(id===activeId){activeId=null;if(projects.length)pjOpen(projects[0].id);else{const q=pjCreate('Untitled project',{});activeId=q.id;s=blankState(q.name);q.state=JSON.stringify(pjState());pjSaveLocal();pjApply(s)}}else{pjSaveLocal();renderProjects()}}
 function pjDuplicate(){pjFlush();const p=projects.find(x=>x.id===activeId);if(!p)return;const v=JSON.parse(p.state);v.title='Copy of '+p.name;v.project={...(v.project||{}),name:v.title};const q=pjCreate(v.title,v);q.addr=p.addr;q.plan=p.plan;activeId=q.id;pjSaveLocal();pjCloud(q);pjOpen(q.id)}
 
 /* lot and plan choices from the project form */
-function pjChoosePlan(id){const h=allHomes().find(x=>x.id===id);if(!h)return;pjProject().plan=h.id;persist();renderProjects();$('notice').textContent='Plan '+h.id+' set for this project. Press Build it to draw it on the lot.';if($('projects').hidden)document.querySelector('[data-page=projects]').click()}
+function pjChoosePlan(id){const h=allHomes().find(x=>x.id===id);if(!h)return;pjProject().plan=h.id;persist();renderProjects();$('notice').textContent='Plan '+h.id+' set for this project. Press Place on lot to draw it on the lot.';if($('projects').hidden)document.querySelector('[data-page=projects]').click()}
 function pjUseLot(l){selectLot(l);if($('projects').hidden)document.querySelector('[data-page=projects]').click()}
 /* Build it: lot → Louisville lookup (if needed) → plan → placement */
 async function pjBuild(){
@@ -152,10 +152,10 @@ async function pjBuild(){
   else if(P.lotW>0&&P.lotD>0){
    enteredDimensions();log('Lot drawn '+s.lot.w+' × '+s.lot.d+' ft · '+(s.lot.poly?'saved parcel outline':'rectangular estimate')+' · '+(m.zoning||'R-4 placeholder')+' · check setbacks.')}
   else log('No lot yet: add a lot size, pick a saved lot, or give an address and press Pull lot from LOJIC.');
-  if(P.plan){const h=allHomes().find(x=>x.id===P.plan);if(h){if(!s.layout||s.layout.id!==h.id)renderHome(h,!!s.lot);if(s.lot&&typeof placeBest==='function'){const r=placeBest();if(r)log(r)}log('Plan '+h.id+(s.layout?' · saved layout':' · concept only')+'. '+($('fit')?.textContent||''))}else log('Plan '+P.plan+' is not in your saved references.')}
+  if(P.plan){const h=allHomes().find(x=>x.id===P.plan);if(h){if(!s.layout||s.layout.id!==h.id)renderHome(h,!!s.lot);if(s.lot&&!P.locked){if(fitReference(s)){saveLotInputs();log('Placed including traced porches.')}else{const r=placeBest();if(r)log(r)}}log('Plan '+h.id+(s.layout?' · saved layout':' · concept only')+'. '+($('fit')?.textContent||''))}else log('Plan '+P.plan+' is not in your saved references.')}
   else log('No plan chosen. Press Choose from saved references.');
   changed();
-  if(s.lot&&P.plan){showSitePlan();$('notice').textContent='Built: '+steps.join(' ')}
+  if(P.plan){showSitePlan();$('notice').textContent='Built: '+steps.join(' ')}
  }catch(e){log('Stopped: '+(e?.message||e))}
  finally{$('pjBuild').disabled=false;}
 }
@@ -170,10 +170,10 @@ function renderProjects(){
  const P=pjProject(),m=s.lotMeta||{};renderProjectList();pjStoreNote();
  $('pjTitle').textContent=s.title;
  const set=(id,v)=>{const el=$(id);if(el&&document.activeElement!==el)el.value=v??''};
- $('pjW').readOnly=$('pjD').readOnly=!!s.lot?.poly;set('pjName',s.title);set('pjAddress',m.address);set('pjZip',m.zip);set('pjZoning',ZONES.includes(m.zoning)?m.zoning:'');set('pjForm',['N','TN'].includes(m.form)?m.form:'');set('pjW',P.lotW);set('pjD',P.lotD);set('pjAsk',m.ask);set('pjSale',m.sale);set('pjNotes',P.notes);set('pjDetails',P.draft);
+ $('pjW').readOnly=$('pjD').readOnly=!!s.lot?.poly;set('pjName',s.title===initial.title||s.title==='Untitled project'?'':s.title);set('pjAddress',m.address);set('pjZip',m.zip);set('pjZoning',ZONES.includes(m.zoning)?m.zoning:'');set('pjForm',['N','TN'].includes(m.form)?m.form:'');set('pjW',P.lotW);set('pjD',P.lotD);set('pjAsk',m.ask);set('pjSale',m.sale);set('pjNotes',P.notes);set('pjDetails',P.draft);
  $('pjLot').innerHTML='<option value="">— none —</option>'+s.lots.map(l=>'<option value="'+escapeHTML(l.id)+'">'+escapeHTML(l.addr+(l.size?' · '+l.size:''))+'</option>').join('');$('pjLot').value=s.lots.some(l=>l.id===(P.lotId||m.lotId))?(P.lotId||m.lotId):'';
  const h=allHomes().find(x=>x.id===P.plan),th=h&&galleryThumb(h.id);const drawn=h&&s.layout?.id===h.id;
- $('pjPlan').innerHTML=h?(th?'<img alt="" src="'+th+'">':'')+'<div><b>'+escapeHTML(h.id)+' · '+escapeHTML(h.name)+'</b><span class="minor">'+dim(drawn?s.w:h.w)+' × '+dim(drawn?s.d:h.d)+' · '+escapeHTML(h.sq||'?')+' sq ft · '+escapeHTML(h.beds||'?')+' bd · '+(drawn&&s.lot?(houseFits()?(porchNote()?'Main fit · porch conflict':'Fits at placement'):'Setback conflict'):tagHTML(fitOf(h.w,h.d)))+'</span></div>':'<span class="minor">No plan chosen yet.</span>';
+ $('pjPlan').innerHTML=h?(th?'<img alt="" src="'+th+'">':'')+'<div><b>'+escapeHTML(h.id)+' · '+escapeHTML(h.name)+'</b><span class="minor">'+dim(drawn?s.w:h.w)+' × '+dim(drawn?s.d:h.d)+' · '+escapeHTML(h.sq||'?')+' sq ft · '+escapeHTML(h.beds||'?')+' bd · '+(drawn&&s.lot?(houseFits()?(porchNote()?'Main fit · porch conflict':'Fits at placement'):'Setback conflict'):tagHTML(homeFit(h)))+'</span></div>':'<span class="minor">No plan chosen yet.</span>';
  $('pjPlan').querySelectorAll('img').forEach(im=>imgFallback(im,''));
  $('pjGallery').hidden=!(h&&galleryFor(h.id).length);$('pjGallery').textContent=h?'Drawings ('+galleryFor(h.id).length+')':'Drawings';
  const rec=m.parcel?'Parcel '+m.parcel+' · '+(m.zoning||'?')+' · '+formName(m.form)+(m.area?' · '+fmt(m.area)+' sq ft':''):(m.lotId?'Saved lot · '+(m.source||''):'No Louisville record loaded.');
@@ -192,7 +192,7 @@ $('pjChoose').onclick=()=>openRefPicker('homes');$('pjChooseLot').onclick=()=>op
 $('pjGallery').onclick=()=>{const p=pjProject().plan;if(p)openGallery(p)};
 $('pjLojic').onclick=async()=>{const a=s.lotMeta.address;if(!a){$('pjFillMsg').textContent='Add the address first.';return}$('pjLojic').disabled=true;try{if(!await lookup(a))return;if(s.lotMeta.estW){applyParcel();pjProject().lotW=s.lotMeta.estW;pjProject().lotD=s.lotMeta.estD;persist()}}finally{$('pjLojic').disabled=false;renderProjects()}};
 $('pjToPlan').onclick=()=>document.querySelector('[data-page=drawing]').click();
-$('pjToSite').onclick=()=>showSitePlan();
+
 
 document.querySelector('[data-page=projects]').addEventListener('click',renderProjects);
 
@@ -202,7 +202,7 @@ $('lsHomes').onclick=async e=>{const b=e.target.closest('button');if(!b)return;c
  if(b.dataset.act==='delhome'){if(!await pmConfirm('Remove saved home','Remove '+h.name+' from your saved homes?','Remove'))return;s.homes=s.homes.filter(x=>x.id!==h.id);changed();return}
  if(b.dataset.act==='gallery'){openGallery(h.id);return}
  if(b.dataset.act==='project'){pjChoosePlan(h.id);return}
- if(b.dataset.act==='use')useHome(h,false);else renderHome(h,b.dataset.act==='place')};
+ placeReference(h.id)};
 
 /* start-up: load projects, adopt the current work as the first project, then sync with the Claude account */
 // Validate and draw only after geometry, the layout tools and lot extensions exist.

@@ -6,7 +6,7 @@ const _drawSite=drawSite;
 drawSite=function(){
  _drawSite();
  const l=s.lot,btn=$('siteZoom');if(!btn)return;
- btn.hidden=!l;if(!l||site3)return;
+ btn.hidden=!l||!readyPlan();if(!l||site3||!readyPlan())return;
  const auto=l.w*l.d>8*Math.max(1,s.w*s.d),on=siteZoom??auto;btn.setAttribute('aria-pressed',on);btn.textContent=on?'Whole lot':'House close-up';
  if(!on)return;
  const k=yardScale(),m=Math.max(14,Math.max(l.left,l.right,l.front)+6);
@@ -24,6 +24,7 @@ const lotFields=()=>[...document.querySelectorAll('#parcel input,#parcel button,
 function applyLock(){
  const locked=!!s.project?.locked;
  for(const el of lotFields())el.disabled=locked;
+ for(const el of document.querySelectorAll('#pjW,#pjD,#pjZoning,#pjForm,#pjLojic,#lsPull,#lsPresetApply,#lsApplyParcel,#lsZoning,#lsForm,#lsRotate,#lsShrink,#lsGrow,#lsSetSq'))el.disabled=locked;
  for(const b of [$('lotLock'),$('rdLock')])if(b){b.textContent=locked?'Unlock lot':'Lock lot';b.setAttribute('aria-pressed',locked)}
  const note=$('lotError');if(note&&locked)note.textContent='Lot locked for rendering. Unlock it to change dimensions or setbacks.';else if(note&&/Lot locked/.test(note.textContent))note.textContent='';
 }
@@ -35,7 +36,7 @@ function toggleLock(){
 }
 $('lotLock').onclick=toggleLock;$('rdLock').onclick=toggleLock;
 $('rdToPlan').onclick=showSitePlan;
-$('rdOpen').onclick=()=>{if(s.lot&&!s.project?.locked)toggleLock();openDesign()};
+$('rdOpen').onclick=()=>{openDesign()};
 // Saved renders: IndexedDB in this browser, per project. Falls back to memory when the viewer blocks storage.
 const RD={db:null,mem:[],ok:null};
 function rdOpenDb(){
@@ -71,12 +72,12 @@ async function renderRenderTab(){
  if(!$('render'))return;
  const P=s.project||{},plan=P.plan||s.layout?.id||'',checks=[
   [!!s.lot,s.lot?'Lot '+ft2(s.lot.w)+' × '+ft2(s.lot.d)+' ft'+(s.lotMeta?.parcel?' · parcel '+s.lotMeta.parcel:''):'No lot yet. Pull it from LOJIC or pick a saved lot.'],
-  [!!plan,plan?'Plan '+plan+' · '+ft2(s.w)+' × '+ft2(s.d)+' ft':'No plan on the lot yet.'],
+  [readyPlan(),readyPlan()?(plan?'Plan '+plan:'Custom design')+' · '+ft2(s.w)+' × '+ft2(s.d)+' ft':plan?'Load selected plan '+plan+' before review.':'No plan on the lot yet.'],
   [!!P.locked,P.locked?'Lot locked '+new Date(P.locked.at).toLocaleDateString():'Lot not locked. Lock it before final renders.']];
  $('rdChecks').innerHTML=checks.map(([ok,t])=>'<li class="'+(ok?'ok':'todo')+'">'+escapeHTML(t)+'</li>').join('');
  let fitText='';try{fitText=$('fit').textContent}catch{}
- if(s.lot&&fitText)$('rdChecks').insertAdjacentHTML('beforeend','<li class="'+(/crosses|outside|conflict/i.test(fitText)?'todo':'ok')+'">'+escapeHTML(fitText.split('. ')[0])+'.</li>');
- $('rdOpen').textContent=s.lot&&!P.locked?'Lock lot & open 3D studio':'Open 3D studio';
+ if(s.lot&&readyPlan()&&fitText)$('rdChecks').insertAdjacentHTML('beforeend','<li class="'+(/crosses|outside|conflict/i.test(fitText)?'todo':'ok')+'">'+escapeHTML(fitText.split('. ')[0])+'.</li>');
+ $('rdOpen').textContent='Open 3D studio';
  applyLock();
  const pid=activeId,list=(await rdAll(pid)).sort((a,b)=>b.created-a.created);if(pid!==activeId)return;
  rdUrls.splice(0).forEach(u=>URL.revokeObjectURL(u));

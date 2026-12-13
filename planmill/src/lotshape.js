@@ -47,7 +47,7 @@ function bestPlacement(v=s){const l=v.lot;if(!l)return null;const M=lotMask(l),P
  let minX=0,minY=0;for(const [x,y] of P.cond){minX=Math.min(minX,x);minY=Math.min(minY,y)}
  for(let y0=-minY;y0<=l.d;y0+=r){const ok=[];for(let x0=-minX;x0<=l.w;x0+=r)if(placementOK(M,x0,y0,P))ok.push(x0);if(ok.length)return [ok[Math.floor(ok.length/2)],y0]}
  return null}
-function placeBest(){const l=s.lot;if(!l)return 'No lot drawn yet.';const b=bestPlacement();if(!b)return 'This footprint does not fit anywhere inside the setbacks'+(l.poly?' of this lot shape':'')+'. Try Rotate house, a narrower plan, or a smaller footprint.';
+function placeBest(){if(s.project?.locked)return 'Lot locked. Unlock in Plan on lot first.';const l=s.lot;if(!l)return 'No lot drawn yet.';const b=bestPlacement();if(!b)return 'This footprint does not fit anywhere inside the setbacks'+(l.poly?' of this lot shape':'')+'. Try Rotate house, a narrower plan, or a smaller footprint.';
  l.x=ft2(b[0]);l.y=ft2(b[1]);saveLotInputs();changed();return 'Placed the house as close to the front setback as it fits: '+ft2(l.x)+' ft from the left line, '+ft2(l.y)+' ft back from the front line.'+porchNote()}
 function porchNote(){const l=s.lot;if(!l)return '';const P=housePieces();if(!P.porch.length)return '';const M=lotMask(l),out=clearancePorches(s,P.porch).filter(([x,y,w,h])=>!rectFree(M,l.x+x,l.y+y,w,h));return out.length?' '+out.length+' porch/deck area(s) sit inside a setback. Unenclosed porches may be allowed to encroach; confirm the LDC encroachment rule before relying on it.':''}
 function houseFits(){const l=s.lot;if(!l)return null;return placementOK(lotMask(l),l.x,l.y,housePieces())}

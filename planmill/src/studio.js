@@ -30,7 +30,7 @@ function alternative(base,id){
   Object.assign(v,next)
  }
  v.lotMeta.home=id+' · '+h.name;
- if(v.lot){const b=bestPlacement(v);v.lot.x=b?.[0]??Math.max(0,(v.lot.w-v.w)/2);v.lot.y=b?.[1]??v.lot.front}
+ if(v.lot&&!v.project.locked){const b=bestPlacement(v);v.lot.x=b?.[0]??Math.max(0,(v.lot.w-v.w)/2);v.lot.y=b?.[1]??v.lot.front}
  return v
 }
 function studioMedia(url,label){
@@ -116,6 +116,7 @@ async function openDesign(floorView=false){
   else{host.hidden=false;q('.stWorld').classList.remove('empty')}
   const rev=studyRevision(v,cfg),checks=Object.values(cfg.checks||{}),flags=checks.filter(x=>x.rev===rev&&x.status==='Mismatch').length;
   q('.stReview').textContent=(data.frame?(ranchPlan(v)?'Plan gables · visual approximation. ':'Scaled gables · verify against revised plans. '):'Generic roof · no elevation match. ')+(flags?flags+' flagged. ':'')+(checks.some(x=>x.rev!==rev)?'Design changed. Recheck. ':'')+'Pitch and heights unverified.';
+  if(visualNotes[v.project.plan])q('.stReview').textContent+=' Original reference · '+visualNotes[v.project.plan];
   q('.stCompare').disabled=cfg.cut>=0;
   if(q('.stSheet'))q('.stSheet').hidden=cfg.cut>=0||!has;
   q('.stProjection').hidden=!has;q('.stProjection strong').textContent=(data.label||'')+(ranchPlan(v)?' Porch offset differs by 6 in. Both positions screened.':ranchPlan(v,true)?' Scaled porch. Both positions screened.':'');
@@ -141,7 +142,7 @@ async function openDesign(floorView=false){
   const module=await import('./engine.js'+(window.studioRetry?'?retry='+window.studioRetry:''));if(closed)return;engine=module.mount(host);
   if(s.project.plan&&s.layout?.id!==s.project.plan&&getLayoutRaw(s.project.plan)){v=alternative(s,s.project.plan);design.value=s.project.plan}
   else if(s.project.plan&&!s.layout&&!s.lotMeta.home)v=alternative(s,s.project.plan);
-  if(projectPreset(v.lotMeta)&&!v.lot?.poly&&v.project.lotW&&v.project.lotD&&(!v.lot||v.lot.w!==+v.project.lotW||v.lot.d!==+v.project.lotD)){
+  if(!v.project.locked&&projectPreset(v.lotMeta)&&!v.lot?.poly&&v.project.lotW&&v.project.lotD&&(!v.lot||v.lot.w!==+v.project.lotW||v.lot.d!==+v.project.lotD)){
    const pre=projectPreset(v.lotMeta),[left,right]=sidePair(pre),w=+v.project.lotW,d=+v.project.lotD;
    if(w<=left+right||d<=pre[0]+pre[2])throw Error('Setbacks exceed the entered dimensions. Check Lot & site.');v.lot={w,d,left,right,front:pre[0],rear:pre[2],x:Math.max(0,(w-v.w)/2),y:pre[0]}
   }
@@ -187,7 +188,12 @@ async function openDesign(floorView=false){
    if(!v.layout){note.textContent='Choose a saved floor layout to rotate the building.';return}
    v.layout.rot=((v.layout.rot||0)+1)%4;[v.w,v.d]=[v.d,v.w];update(false)
   });
-  if(v.lotMeta.parcel==='114100520271'&&v.lot?.poly&&v.lot.left===15){
+  if(v.project.locked){
+   for(const el of panel.querySelectorAll('#stX,#stY,.stPlace button'))el.disabled=true;
+   const locked=studioEl('div','stLockNote','Lot locked');
+   locked.append(pmBtn('Plan on lot',false,()=>{dlg.close();showSitePlan()}));q('.stLot').prepend(locked)
+  }
+  if(!v.project.locked&&v.lotMeta.parcel==='114100520271'&&v.lot?.poly&&v.lot.left===15){
    const scenario=studioEl('select');scenario.setAttribute('aria-label','Setback scenario');
    scenario.add(new Option('R-1 study · right 30 ft','30'));scenario.add(new Option('What-if · right 15 ft','15'));
    if(![15,30].includes(v.lot.right))scenario.add(new Option('Current · '+v.lot.right+' ft',String(v.lot.right)));
@@ -199,6 +205,7 @@ async function openDesign(floorView=false){
   action('.stEnd','Save design to project',()=>{
    if(pid!==activeId||modelMode){note.textContent='Return to the property model before saving.';return}
    if(!v.lot&&!currentFootprintFor(v)){note.textContent='Select a design or enter the parcel dimensions.';return}
+   if(s.project.locked&&JSON.stringify(v.lot)!==JSON.stringify(s.lot)){note.textContent='Lot locked. Reopen the saved placement.';return}
    const out={...s};for(const k of ['w','d','rooms','scheme','layout','brief','lot'])out[k]=structuredClone(v[k]);
    out.project={...s.project,plan:v.project.plan,drawn:!!data.floors.length};out.lotMeta={...s.lotMeta,home:v.lotMeta.home};
    out.presentation={...cfg};
@@ -221,7 +228,7 @@ async function openDesign(floorView=false){
     }
     contractorSheet(engine,s)
   },'stSheet');
-  if(!engine.soft)action('.stEnd','AI concept',()=>realism(engine,pid,cfg.style+' finish, '+cfg.roof+' roof, '+data.floors.length+' floors, '+cfg.view+' view',refreshRefs));
+  if(!engine.soft)action('.stEnd','AI concept',()=>realism(engine,pid,renderInstructions(v,cfg,data),refreshRefs));
   update(false);refreshRefs()
  }catch(e){fail(e)}
 }

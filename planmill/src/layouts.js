@@ -281,13 +281,15 @@ siteSheet=function(){const l=s.lot;if(!l)return _siteSheet();
  let runs='';for(let j=0;j<M.ny;j++){let i=0;while(i<M.nx){if(!M.m[j*M.nx+i]){i++;continue}let e=i;while(e<M.nx&&M.m[j*M.nx+e])e++;const [x,y]=P(i*M.r,(j+1)*M.r);runs+='M '+r2(x)+' '+r2(y)+' h '+r2((e-i)*M.r*k)+' v '+r2(M.r*k)+' h '+r2(-(e-i)*M.r*k)+' Z ';i=e}}
  svg+='<path d="'+runs+'" fill="#dfe8cf" stroke="none"/>';
  for(const e of M.edges){const [x,y]=P(...e.a),[X,Y]=P(...e.b);svg+='<text x="'+r2((x+X)/2)+'" y="'+r2((y+Y)/2-4)+'" font-size="9" text-anchor="middle" fill="#5e6e58">'+dim(e.len)+(e.sb?' · '+e.side+' '+e.sb+'′':'')+'</text>'}
- if(typeof currentFootprintFor==='function'&&!currentFootprintFor(s)){
+ if(typeof readyPlan==='function'?!readyPlan():typeof currentFootprintFor==='function'&&!currentFootprintFor(s)){
   svg+=yard2D(k);return {svg,msg:'Lot only · '+fmt(Math.abs(polyArea(poly)))+' ft². Select a home to check its placement.'}
  }
  const H=housePieces(),fits=placementOK(M,l.x,l.y,H);
+ svg+='<g class="refTrace">';
  for(const [x,y,w,h] of clearancePorches(s,H.porch)){const [px,py]=P(l.x+x,l.y+y+h);svg+='<rect x="'+r2(px)+'" y="'+r2(py)+'" width="'+r2(w*k)+'" height="'+r2(h*k)+'" fill="#d3e7ed" stroke="#6f9aa6"/>'}
  for(const [x,y,w,h] of H.cond){const [px,py]=P(l.x+x,l.y+y+h);svg+='<rect x="'+r2(px)+'" y="'+r2(py)+'" width="'+r2(w*k)+'" height="'+r2(h*k)+'" fill="'+(fits?'#bfd0b0':'#f0bfb0')+'" stroke="#294e3a" stroke-width=".8"/>'}
- svg+=label(a+l.w*k/2,b+22,'Front · '+(l.poly?'street side':dim(l.w)))+(l.poly?'':label(a+l.w*k/2,b-l.d*k-10,'Lot depth '+dim(l.d)));
+ svg+='</g>';
+ svg+=label(a+l.w*k/2,b+22,'Front · '+(l.poly?'street side':dim(l.w)))+(l.poly?'':label(a+l.w*k/2,b-l.d*k-20,'Lot depth '+dim(l.d)));
  const projection=projectionStudy(s);
  if(projection.envelope){
    const [x,y,w,h]=projection.envelope,[px,py]=P(x,y+h);

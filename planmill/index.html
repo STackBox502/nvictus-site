@@ -285,13 +285,90 @@ dialog.fpEditor{width:min(440px,94vw);max-height:95dvh;overflow:auto}
 .rdGallery figure{margin:0;background:#fff;border:1px solid #dfe3da;border-radius:10px;overflow:hidden}.rdGallery img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;background:#eef}
 .rdGallery figcaption{font-size:12px;padding:8px 10px 2px;color:#46574f}.rdGallery .inline{padding:6px 10px 10px;gap:6px}.rdGallery button{padding:5px 9px;font-size:12px}
 dialog.rdView img{max-width:min(92vw,1600px);max-height:80dvh;display:block;margin:0 auto 12px}
+
+.refTop,.refOriginal,#site>article,.planrow>*,.pmbox,.gallery,.gallery .stage,.gallery .strip{min-width:0}
+.refTop .bar,.refMeta{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.refTop h2{margin:2px 0 0}
+.refTop .bar{margin:0}
+.refImages{margin-top:18px;display:grid;grid-template-columns:1.6fr 1fr 1fr;grid-template-rows:140px 140px;gap:8px}
+.refPhoto{display:block;position:relative;min-width:0;width:100%;border:1px solid #d1dbce;overflow:hidden;padding:0;background:#fff;border-radius:10px}
+.refPhoto img{display:block;width:100%;height:100%;object-fit:cover}
+.refImages>.refPhoto:nth-child(-n+2){grid-row:span 2}
+.refImages>.refPhoto:only-child{grid-column:span 3}
+.refImages>.refPhoto:nth-child(2) img,.refImages>.refPhoto:nth-child(3) img{object-fit:contain;background:white;padding:8px}
+.refImages>.refPhoto:last-child:nth-child(3){grid-row:span 2}
+.refPhoto span{position:absolute;bottom:7px;left:7px;font-size:12px;background:#12342deb;color:white;padding:6px 9px;border-radius:6px}
+.refPhoto.refMissing{min-height:100px;padding:12px 12px 42px}
+.refMeta{margin-top:12px;font-size:14px}.refMeta>div{flex:1 1 240px}.refWarn{margin:5px 0;color:#884514}
+#siteEmpty{padding:28px 20px;background:#f0f4eb;border-radius:12px;margin:12px 0}#siteEmpty h3{margin-top:0}
+#site:has(#siteEmpty:not([hidden])){align-items:start}
+#site .bar,.pmbox>.bar{flex-wrap:wrap;gap:8px}
+.pmbox>.bar h2{flex:1 1 160px;overflow-wrap:anywhere}
+.pmbox.wide{display:flex;flex-direction:column;overflow:hidden;max-width:100%;max-height:94dvh}
+.pmbox.wide #pmBody{min-height:0;overflow:auto}
+.pmbox.wide #pmFoot{flex-shrink:0}
+.gallery .stage{height:min(53vh,580px);min-height:210px}
+.gallery .stage img{min-width:0;object-fit:contain}
+.gallery .strip{max-width:100%;margin-bottom:6px}
+.planrow.customBlank{grid-template-columns:1fr}
+.sheet.emptySheet,.awaitPlan>:not(.refAwait,.sampleAccess),:not(.awaitPlan)>.refAwait{display:none!important}
+#rdSource .refPhoto{height:265px}
+#rdSource .refPhoto img{object-fit:contain;background:#f2f5ef}
+#render h3{margin:22px 0 6px}
+#render aside{align-self:start}
+#render aside h2{margin-top:0}
+#rdChecks li{overflow-wrap:anywhere}
+#chatDock{position:fixed;bottom:18px;right:18px;background:#164336;color:white;box-shadow:0 4px 14px #18392f24;border:1px solid #fff7;border-radius:24px;padding:11px 18px;z-index:60}
+body:has(.chatFloating){overflow-x:hidden}
+.projectChat.chatFloating{position:fixed;right:16px;bottom:68px;margin:0;width:min(490px,calc(100vw - 32px));z-index:60;max-height:calc(100dvh - 96px);overflow:auto;box-shadow:0 12px 45px #163b3338;background:#f7faf4}
+body.pmlock .chatFloating,body.pmlock #chatDock{display:none!important}
+.planlot{padding-bottom:60px}
+#siteSvg image{pointer-events:none}
+#site article:has(#siteEmpty:not([hidden])) #fit{display:none}
+#layerNote{margin:8px 0}
+.stLockNote{padding:6px 0 10px;font-size:13px}
+.stLockNote button{margin-left:8px}
+#drawing .sheet .bar{flex-wrap:wrap}
+.refMatch{color:#184a36;font-size:13px}
+@media(max-width:850px){
+ .refImages{grid-template-columns:1fr 1fr;grid-template-rows:180px 150px 120px}
+ .refImages>.refPhoto:first-child{grid-column:span 2;grid-row:span 1}
+ .refImages>.refPhoto:last-child:nth-child(3){grid-row:span 2}
+ .refImages:has(.refPhoto:last-child:nth-child(2)){grid-template-rows:190px 175px}
+ .refImages>.refPhoto:last-child:nth-child(2){grid-row:span 1;grid-column:span 2}
+ .refImages>.refPhoto:nth-child(2){grid-row:span 2}
+ .refPhoto span{font-size:11px}
+ .siteBtns button,.refTop .inline button{font-size:13px;padding:9px}
+ .gallery .stage{height:40vh}
+ .gallery .navbtn{padding:3px 7px}
+ #site,#drawing,.planrow,#render{min-width:0;grid-template-columns:minmax(0,1fr)}
+}
+@media print{#chatDock,.projectChat{display:none!important}}
+
+.sampleAccess,.wmBar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin:0 0 12px}
+.sampleAccess{background:#eef2e8;border:1px solid #cfdcca;border-radius:10px;padding:16px}
+.sampleAccess p{margin:4px 0 0}
+dialog.pmStudio.sampleDialog{width:min(1380px,97vw);max-height:96dvh;overflow:auto;background:white;color:#16382f}
+.wmBanner{background:#f8ecd5;color:#72401e;font-size:13px;font-weight:700;letter-spacing:.04em;padding:10px 16px}
+.wmBar{justify-content:flex-start;margin:14px 16px 0}
+.wmBar select{width:auto;max-width:100%;margin:0}
+.wmBar button{min-width:40px}
+.wmSheet{width:100%;max-height:calc(96dvh - 224px);min-height:200px;overflow:auto;overscroll-behavior:contain;background:#f4f5ef}
+.wmSheet canvas{display:block;max-width:none}
+.wmNote{font-size:14px;margin:10px 16px;line-height:1.35}
+@media(max-width:680px){.wmBar{gap:5px}.wmBar select:first-of-type{max-width:calc(100% - 96px)}.wmSheet{max-height:55dvh}}
+@media print{.sampleDialog,.sampleAccess{display:none!important}}
+
+.publisherLinks:not(:empty){display:flex;gap:6px 18px;flex-wrap:wrap;margin:8px 0;font-size:14px}
+.publisherLinks a{color:#185842;font-weight:600;text-underline-offset:3px}
+.publisherLinks .minor{flex-basis:100%}
 </style>
 <header><strong><i>▧</i>Planmill</strong><button id="backupLibrary">Backup &amp; restore</button></header>
-<main><div class="top"><div><div class="minor">PROJECT WORKSPACE</div><h1 id="heading"></h1></div><div class="inline actions"><button class="primary" id="global3">View 3D model</button><button id="save">Save project</button><label class="file" style="margin:0">Open project<input type="file" id="open" accept=".json"></label><button id="cad">Export DXF</button><button id="pjRefs">Saved references</button><button id="privateFiles">My files</button><button id="printTop">Print drawing set</button><button id="lsInstall" hidden>Install as app</button><span class="minor" id="lsSaved" role="status"></span></div></div>
-<nav class="tabs"><button class="active" data-page="projects">Projects</button><button data-page="deal">Deal &amp; budget</button><button data-page="drawing">Plan on lot</button><button data-page="render">3D render</button><button data-page="findlots">Find lots</button><button data-page="lot">Lot studio</button><button data-page="refs">Design references</button><button data-page="sheets">Drawing set</button><button data-page="estimate">Lumber takeoff</button><button data-page="quotes">Supplier quotes</button></nav>
-<div id="notice" role="status"></div>
+<main><div class="top"><div><div class="minor">PROJECT WORKSPACE</div><h1 id="heading"></h1></div><div class="inline actions"><button class="primary" id="global3">Special 3D studio</button><button id="save">Save project</button><label class="file" style="margin:0">Open project<input type="file" id="open" accept=".json"></label><button id="cad">Export DXF</button><button id="pjRefs">Saved references</button><button id="privateFiles">My files</button><button id="printTop">Print drawing set</button><button id="lsInstall" hidden>Install as app</button><span class="minor" id="lsSaved" role="status"></span></div></div>
+<nav class="tabs"><button class="active" data-page="projects">Projects</button><button data-page="deal">Deal &amp; budget</button><button data-page="drawing">Plan on lot</button><button data-page="render">Special render</button><button data-page="findlots">Find lots</button><button data-page="lot">Lot studio</button><button data-page="refs">Design references</button><button data-page="sheets">Drawing set</button><button data-page="estimate">Lumber takeoff</button><button data-page="quotes">Supplier quotes</button></nav>
+<button id="chatDock" hidden aria-expanded="false">Project chat</button><div id="notice" role="status"></div>
 <section id="projects" class="layout projects"><aside class="card pjlist"><div class="bar"><h2>Projects</h2><button class="primary" id="pjNew">New project</button></div><button id="demoStudy">Explore Sylvania in 3D</button><input id="pjSearch" placeholder="Search projects" aria-label="Search projects"><div id="pjList"></div><p class="minor" id="pjStore" role="status"></p></aside>
-<div class="card pjform"><div class="bar"><h2 id="pjTitle">Project</h2><div class="inline"><button id="pjDup">Duplicate</button><button id="pjRestart">Restart plan</button><button id="pjClear">Clear project</button><button id="pjDelete">Delete</button></div></div>
+<div class="card pjform"><div class="bar"><h2 id="pjTitle">Project</h2><div class="inline"><button id="pjDup">Duplicate</button><button id="pjRestart">Reset plan</button><button id="pjClear">Reset project</button><button id="pjDelete">Delete</button></div></div>
 <section class="projectChat" aria-labelledby="pcLabel">
 <div class="pcHead"><label id="pcLabel" for="pjDetails">Project assistant</label><span class="minor" id="lsMode">Local · rules and saved data</span><button id="lsClear" hidden>Clear chat</button></div>
 <div id="lsModelBar" class="inline" hidden><label>Model<select id="lsModel"><option value="tier:default">Balanced (Sonnet-class)</option><option value="tier:quick">Quick (Haiku-class)</option><option value="tier:complex">Deep (Opus-class)</option><option value="inherit">Match my Claude chat model</option><option value="model:claude-sonnet-5-5">claude-sonnet-5-5</option><option value="model:claude-opus-5-5">claude-opus-5-5</option><option value="model:claude-haiku-5-5">claude-haiku-5-5</option><option value="model:claude-fable-5-2">claude-fable-5-2</option></select></label><label>Effort<select id="lsEffort"><option value="">Default</option><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option></select></label><span class="minor" id="lsModelNote"></span></div>
@@ -309,7 +386,7 @@ dialog.rdView img{max-width:min(92vw,1600px);max-height:80dvh;display:block;marg
 <label for="pjLot">Saved lot</label><div class="inline"><select id="pjLot" style="flex:1 1 240px"></select><button id="pjChooseLot">Browse saved lots</button><button id="pjLojic">Pull lot from LOJIC</button></div><p class="minor" id="pjRecord"></p>
 <label>House plan</label><div class="pjplan" id="pjPlan"></div><div class="inline"><button id="pjChoose">Choose from saved references</button><button id="pjGallery" hidden>Drawings</button></div>
 <label for="pjNotes">Notes</label><textarea id="pjNotes" rows="3"></textarea>
-<div class="inline pjgo"><button class="primary" id="pjBuild">Build it</button><button id="pjToPlan">Open floor plan</button><button id="pjToSite">Open site plan</button><button id="pjDeal">Deal &amp; budget</button></div><ol id="pjSteps" class="minor"></ol><div id="pjStudy" class="study" hidden></div></div></section>
+<div class="inline pjgo"><button class="primary" id="pjBuild">Place on lot</button><button id="pjToPlan">Plan on lot</button><button id="pjDeal">Deal &amp; budget</button></div><ol id="pjSteps" class="minor"></ol><div id="pjStudy" class="study" hidden></div></div></section>
 <section class="layout deal" id="deal" hidden><article class="card dealmain"><div class="bar"><h2 id="dlTitle">Deal &amp; budget</h2><div class="inline"><button class="primary" id="dlImport">Import daily update</button><button id="dlOpenProjects">All projects</button></div></div>
 <div id="dlFigures" class="figrow"></div><p id="dlGaps" class="minor" role="status"></p>
 <details id="dlMath"><summary>How the returns are calculated</summary><p id="dlMathBody" class="minor"></p></details>
@@ -329,22 +406,35 @@ dialog.rdView img{max-width:min(92vw,1600px);max-height:80dvh;display:block;marg
 <div class="inline"><label>Owner contains<input id="flOwner" value="LANDBANK"></label><label>Address contains<input id="flAddr" placeholder="PORTLAND"></label><label>Rows<input id="flRows" inputmode="numeric" value="20" style="width:4em"></label><button class="primary" id="flGo">Search</button><button id="flPrev" disabled>&#8249; Prev</button><button id="flNext" disabled>Next &#8250;</button></div>
 <p id="flMsg" class="minor" role="status">Press Search to query the live inventory.</p>
 <div class="tablewrap"><table id="flTable"></table></div></section>
-<section class="planlot" id="drawing" hidden><section id="site" class="layout"><article class="card"><div class="bar"><h2>Plan on lot</h2><div class="inline siteBtns"><button id="siteZoom" aria-pressed="false">House close-up</button><button id="lotLock">Lock lot</button><button id="siteMode">3D render</button></div><span class="pill">C–101</span></div><div id="siteCamera" class="draftTools" hidden><button data-cam="left" aria-label="Orbit left">↶</button><button data-cam="right" aria-label="Orbit right">↷</button><button data-cam="in" aria-label="Zoom in">+</button><button data-cam="out" aria-label="Zoom out">−</button><button data-cam="fit">Fit view</button><button id="siteImage">Export view</button><small>Drag to orbit and tilt. Scroll to zoom.</small></div><button id="sampleLot">Try an example lot</button><div id="siteToolBar" class="draftTools" hidden><label>Click to place <select id="yardTool"><option>Place house</option><optgroup label="Paving"><option>Driveway</option><option>Parking pad</option><option>Walkway</option><option>Patio</option><option>Deck</option><option>Pool</option><option>Trash pad</option></optgroup><optgroup label="Planting"><option>Lawn</option><option>Garden</option><option>Flower bed</option><option>Tree</option><option>Bush</option><option>Hedge</option></optgroup><optgroup label="Structures"><option>Shed</option><option>Garage</option><option>Carport</option><option>Fence</option><option>AC unit</option><option>Mailbox</option></optgroup><optgroup label="Lighting"><option>Post light</option><option>Path light</option></optgroup></select></label><div class="inline" id="yardSize" hidden><label>Width (ft)<input id="yardW" type="number" min=".25" max="1000" step=".25" required></label><label>Depth (ft)<input id="yardD" type="number" min=".25" max="1000" step=".25" required></label></div><button id="dropYard">Undo last site object</button></div><svg id="siteSvg" aria-label="Lot and building placement"></svg><p id="fit" role="status"></p></article><aside class="card"><h2>Lot dimensions</h2><p class="minor">Rectangular parcel unless you set an irregular shape below. The front boundary is at the bottom. Enter surveyed distances and your applicable setbacks in feet.</p><form id="parcel"><div class="two" id="lotFields"></div><button class="primary wide">Apply lot</button><p id="lotError" class="error"></p></form><details id="polyBox"><summary>Irregular lot shape</summary><p class="minor">Corners in feet as x,y pairs: x from the left lot line, y back from the front line, in order around the lot. Setbacks apply per lot line (front, sides, rear) from the fields above. Example trapezoid: <span class="mono">0,0 50,0 44,140 6,140</span></p><textarea id="polyInput" rows="3" placeholder="0,0 50,0 44,140 6,140"></textarea><div class="inline"><button id="polyApply" class="primary">Apply shape</button><button id="polyParcel" hidden>Use LOJIC parcel outline</button><button id="polyFlip">Flip front</button><button id="polyTurn">Turn 90°</button><button id="polyClear">Back to rectangle</button></div><p id="polyMsg" class="minor note" role="status"></p></details><div id="yardTools" hidden><button id="siteCad">Export site DXF</button> <button id="centerHome">Center house inside setbacks</button><label for="rise">Rear elevation relative to front (ft)</label><input id="rise" type="number" min="-1000" max="1000" step="any" required><button id="gradeApply">Apply uniform slope</button></div></aside></section><div class="layout planrow"><div class="card" id="pendingPlan" hidden></div><article class="card sheet"><div class="bar"><b>Ground floor</b><div class="switcher"><button id="planTab" aria-pressed="true">2D plan</button><button id="modelTab" aria-pressed="false">3D model</button></div><span class="pill">A–101</span></div><div id="floorBar" class="draftTools" hidden></div><div class="draftTools" id="editBar"><label>Drawing tool<select id="pen"><option>Select</option><option id="moveTool">Move wall</option><optgroup label="Structure"><option>Wall</option><option>Door</option><option>Window</option><option>Finish</option></optgroup><optgroup label="Living"><option>Sofa</option><option>Armchair</option><option>Coffee table</option><option>Dining table</option><option>Round table</option><option>Desk</option><option>Bookshelf</option></optgroup><optgroup label="Bedroom"><option>Bed</option><option>Nightstand</option><option>Dresser</option></optgroup><optgroup label="Kitchen &amp; laundry"><option>Kitchen cabinets</option><option>Upper cabinets</option><option>Island</option><option>Refrigerator</option><option>Range</option><option>Sink</option><option>Washer / dryer</option></optgroup><optgroup label="Bath"><option>Bathtub</option><option>Shower</option><option>Toilet</option><option>Vanity</option></optgroup><optgroup label="Lighting"><option>Ceiling light</option><option>Floor lamp</option><option>Wall sconce</option></optgroup></select></label><select id="finishPick" aria-label="Floor finish" hidden><option>Oak</option><option>Slate</option><option>Limestone</option></select><select hidden id="turnItem" aria-label="Furniture orientation"><option value="0">0°</option><option value="90">90°</option></select><button id="undoEdit">Undo last edit</button></div>
+<section class="planlot" id="drawing" hidden><div class="card refTop">
+<div class="bar"><div><div class="minor" id="refAddress"></div><h2 id="refTitle">Choose a saved home</h2></div>
+<div class="inline"><button class="primary" id="matchHere">Find plans that fit</button><button id="browseHere">Saved homes</button><button id="resetHere">Reset project</button></div></div>
+<div id="refOriginal"></div></div>
+<section id="site" class="layout"><article class="card"><div class="bar"><h2>Plan on lot</h2><div class="inline siteBtns"><button id="siteLayer" hidden>Show trace</button><button id="siteZoom" aria-pressed="false">House close-up</button><button id="lotLock">Lock lot</button><button id="siteMode">3D render</button></div><span class="pill">C–101</span></div><div id="siteCamera" class="draftTools" hidden><button data-cam="left" aria-label="Orbit left">↶</button><button data-cam="right" aria-label="Orbit right">↷</button><button data-cam="in" aria-label="Zoom in">+</button><button data-cam="out" aria-label="Zoom out">−</button><button data-cam="fit">Fit view</button><button id="siteImage">Export view</button><small>Drag to orbit and tilt. Scroll to zoom.</small></div><button id="sampleLot">Try an example lot</button><div id="siteToolBar" class="draftTools" hidden><label>Click to place <select id="yardTool"><option>Place house</option><optgroup label="Paving"><option>Driveway</option><option>Parking pad</option><option>Walkway</option><option>Patio</option><option>Deck</option><option>Pool</option><option>Trash pad</option></optgroup><optgroup label="Planting"><option>Lawn</option><option>Garden</option><option>Flower bed</option><option>Tree</option><option>Bush</option><option>Hedge</option></optgroup><optgroup label="Structures"><option>Shed</option><option>Garage</option><option>Carport</option><option>Fence</option><option>AC unit</option><option>Mailbox</option></optgroup><optgroup label="Lighting"><option>Post light</option><option>Path light</option></optgroup></select></label><div class="inline" id="yardSize" hidden><label>Width (ft)<input id="yardW" type="number" min=".25" max="1000" step=".25" required></label><label>Depth (ft)<input id="yardD" type="number" min=".25" max="1000" step=".25" required></label></div><button id="dropYard">Undo last site object</button></div><div id="siteEmpty" hidden><h3>Choose the lot for this home</h3><p>Pick a saved parcel, search for lots, or enter the dimensions here.</p><div class="inline"><button class="primary" id="savedSite">Saved lots</button><button id="searchSite">Find lots</button></div></div><svg id="siteSvg" aria-label="Lot and building placement"></svg><p id="layerNote" class="minor" hidden></p><p id="fit" role="status"></p></article><aside class="card"><h2>Lot dimensions</h2><p class="minor">Rectangular parcel unless you set an irregular shape below. The front boundary is at the bottom. Enter surveyed distances and your applicable setbacks in feet.</p><form id="parcel"><div class="two" id="lotFields"></div><button class="primary wide">Apply lot</button><p id="lotError" class="error"></p></form><details id="polyBox"><summary>Irregular lot shape</summary><p class="minor">Corners in feet as x,y pairs: x from the left lot line, y back from the front line, in order around the lot. Setbacks apply per lot line (front, sides, rear) from the fields above. Example trapezoid: <span class="mono">0,0 50,0 44,140 6,140</span></p><textarea id="polyInput" rows="3" placeholder="0,0 50,0 44,140 6,140"></textarea><div class="inline"><button id="polyApply" class="primary">Apply shape</button><button id="polyParcel" hidden>Use LOJIC parcel outline</button><button id="polyFlip">Flip front</button><button id="polyTurn">Turn 90°</button><button id="polyClear">Back to rectangle</button></div><p id="polyMsg" class="minor note" role="status"></p></details><div id="yardTools" hidden><button id="siteCad">Export site DXF</button> <button id="centerHome">Center house inside setbacks</button><label for="rise">Rear elevation relative to front (ft)</label><input id="rise" type="number" min="-1000" max="1000" step="any" required><button id="gradeApply">Apply uniform slope</button></div></aside></section><div id="noDrawing" class="card" hidden><h2>No floor plan selected</h2><p>Place a saved home to see its floor plan, or start a custom study.</p><div class="inline"><button id="chooseFloor">Choose a home</button><button id="specialHere">Special render</button></div></div><div class="layout planrow"><div class="card" id="pendingPlan" hidden></div><article class="card sheet"><div class="bar"><b>Ground floor</b><div class="switcher"><button id="planTab" aria-pressed="true">2D plan</button><button id="modelTab" aria-pressed="false">3D cutaway</button></div><span class="pill">A–101</span></div><div id="floorBar" class="draftTools" hidden></div><div class="draftTools" id="editBar"><label>Drawing tool<select id="pen"><option>Select</option><option id="moveTool">Move wall</option><optgroup label="Structure"><option>Wall</option><option>Door</option><option>Window</option><option>Finish</option></optgroup><optgroup label="Living"><option>Sofa</option><option>Armchair</option><option>Coffee table</option><option>Dining table</option><option>Round table</option><option>Desk</option><option>Bookshelf</option></optgroup><optgroup label="Bedroom"><option>Bed</option><option>Nightstand</option><option>Dresser</option></optgroup><optgroup label="Kitchen &amp; laundry"><option>Kitchen cabinets</option><option>Upper cabinets</option><option>Island</option><option>Refrigerator</option><option>Range</option><option>Sink</option><option>Washer / dryer</option></optgroup><optgroup label="Bath"><option>Bathtub</option><option>Shower</option><option>Toilet</option><option>Vanity</option></optgroup><optgroup label="Lighting"><option>Ceiling light</option><option>Floor lamp</option><option>Wall sconce</option></optgroup></select></label><select id="finishPick" aria-label="Floor finish" hidden><option>Oak</option><option>Slate</option><option>Limestone</option></select><select hidden id="turnItem" aria-label="Furniture orientation"><option value="0">0°</option><option value="90">90°</option></select><button id="undoEdit">Undo last edit</button></div>
 <div id="cameraBar" class="draftTools" hidden><label>View<select id="shellView"><option>Cutaway</option><option>Exterior</option></select></label><label>Rotate<input id="orbit" type="range" min="-180" max="180" value="41"></label><button data-cam="left" aria-label="Orbit left">↶</button><button data-cam="right" aria-label="Orbit right">↷</button><button data-cam="in" aria-label="Zoom in">+</button><button data-cam="out" aria-label="Zoom out">−</button><button data-cam="fit">Fit view</button><button id="modelSave">Export view</button></div>
 <div class="paper"><svg id="model" role="img" aria-label="Three-dimensional architectural model" style="display:none" viewBox="0 0 800 540"></svg><svg id="plan" role="img" aria-label="Dimensioned floor plan"></svg></div><footer><p class="minor" id="editHint" role="status">Select a drawing tool to edit the plan.</p><div class="stats" id="metrics"></div><p class="minor note">Concept drawing · Dimensions in feet along wall centerlines · Use labeled dimensions · Blue marks are conceptual 3 ft windows</p></footer></article>
 <aside class="card"><div id="generatorBrief"><h2>Design brief</h2><label for="brief">What do you want to build?</label><textarea id="brief" rows="4"></textarea><button class="primary wide" id="read">Read my brief</button><p class="minor note">Try “40 × 28 ft with 2 bedrooms, a kitchen, a living room and a bath.” Review the captured rooms below.</p></div><div id="planIdentity" hidden></div><div id="footprintPanel">
-<details open><summary>Footprint & rooms</summary><label for="titleField">Project name</label><input id="titleField" maxlength="80"><div class="two"><div><label for="width">Width (ft)</label><input type="number" id="width" min="8" max="200" step=".25"></div><div><label for="depth">Depth (ft)</label><input type="number" id="depth" min="8" max="200" step=".25"></div></div></div><div id="generatorSize"><div class="inline" style="margin-top:8px"><button id="lsShrink">−100 sq ft</button><button id="lsGrow">+100 sq ft</button><input id="lsSq" type="number" min="64" max="40000" placeholder="target sq ft" style="width:110px"><button id="lsSetSq">Set</button><button id="lsReview">Review plan</button></div><p class="minor note">Resizing keeps the proportions and the room list, then redraws.</p></div><div id="genPanel"><label>Rooms in drawing order · size weight</label><div id="rooms"></div><button id="add" class="note">+ Add room</button><label for="scheme">Hall direction for this generated sketch</label><select id="scheme"><option value="across">Horizontal hall</option><option value="down">Vertical hall</option></select><p class="minor note">Larger weights give a room more frontage in its row. Three or more rooms share a 4 ft hall.</p></div></details><p class="error" role="alert" id="err"></p><button class="primary wide" id="generate">Draw this plan →</button></div><div id="layoutPanel" hidden></div><details id="floorChat" style="margin-top:16px"><summary>Ask the assistant</summary><div class="inline" style="margin-top:8px"><input id="drawAsk" placeholder="bigger by 200 sq ft · add a closet · render 680677VR" style="flex:1 1 160px"><button id="drawAskBtn">Send</button></div><div id="drawReply" class="info" hidden></div><p class="minor note">Your full conversation is in Projects.</p></details></aside></div></section><section id="render" hidden class="layout"><article class="card"><div class="bar"><h2>3D render</h2><span class="pill">R–101</span></div><p class="minor">Renders use the locked lot, the plan placed on it and its setbacks. Lock the lot on Plan on lot, then open the 3D studio and press Save render. Saved renders stay with this project.</p><ul class="rdChecks" id="rdChecks"></ul><div class="inline"><button class="primary" id="rdOpen">Open 3D studio</button><button id="rdLock">Lock lot</button><button id="rdToPlan">Plan on lot</button></div><h3 class="rdHead">Saved renders</h3><div id="rdGallery" class="rdGallery"></div><p class="minor note" id="rdNote" role="status"></p></article><aside class="card"><h2>About renders</h2><p class="minor">Concept renders from the traced plan and generic roof rules. Pitch, heights and finishes are not verified against the builder drawings unless the studio says the elevation matches.</p><p class="minor">Renders are stored in this browser for this project. Download any you want to keep elsewhere.</p></aside></section>
-<section id="estimate" hidden class="card"><div class="bar"><h2>Wall-framing takeoff</h2><button class="rfq">Download supplier RFQ</button></div><p class="bidGuard"></p><label for="quantitySource">Wall quantity source</label><select id="quantitySource"></select><div id="settings" class="inline"></div><div class="tablewrap"><table><thead><tr><th>Material</th><th>Base</th><th>Quote quantity</th><th>Unit</th></tr></thead><tbody id="bom"></tbody></table></div><p id="basis"></p><p class="minor note" id="scope"></p></section>
+<details open><summary>Footprint & rooms</summary><label for="titleField">Project name</label><input id="titleField" maxlength="80"><div class="two"><div><label for="width">Width (ft)</label><input type="number" id="width" min="8" max="200" step=".25"></div><div><label for="depth">Depth (ft)</label><input type="number" id="depth" min="8" max="200" step=".25"></div></div></div><div id="generatorSize"><div class="inline" style="margin-top:8px"><button id="lsShrink">−100 sq ft</button><button id="lsGrow">+100 sq ft</button><input id="lsSq" type="number" min="64" max="40000" placeholder="target sq ft" style="width:110px"><button id="lsSetSq">Set</button><button id="lsReview">Review plan</button></div><p class="minor note">Resizing keeps the proportions and the room list, then redraws.</p></div><div id="genPanel"><label>Rooms in drawing order · size weight</label><div id="rooms"></div><button id="add" class="note">+ Add room</button><label for="scheme">Hall direction for this generated sketch</label><select id="scheme"><option value="across">Horizontal hall</option><option value="down">Vertical hall</option></select><p class="minor note">Larger weights give a room more frontage in its row. Three or more rooms share a 4 ft hall.</p></div></details><p class="error" role="alert" id="err"></p><button class="primary wide" id="generate">Draw this plan →</button></div><div id="layoutPanel" hidden></div><details id="floorChat" style="margin-top:16px"><summary>Ask the assistant</summary><div class="inline" style="margin-top:8px"><input id="drawAsk" placeholder="bigger by 200 sq ft · add a closet · render 680677VR" style="flex:1 1 160px"><button id="drawAskBtn">Send</button></div><div id="drawReply" class="info" hidden></div><p class="minor note">Your full conversation is in Projects.</p></details></aside></div></section><section id="render" hidden class="layout">
+<article class="card">
+<h2>Special render</h2><p class="minor">Use this workspace for custom studies or contractor review. Checking saved homes uses the original plans and photos, without generating a new image.</p>
+<div id="rdSource"></div><ul class="rdChecks" id="rdChecks"></ul>
+<div class="inline"><button class="primary" id="rdOpen">Open 3D studio</button><button id="rdLock">Lock lot</button><button id="rdToPlan">Plan on lot</button></div>
+<h3 class="rdHead">Saved renders</h3><div id="rdGallery" class="rdGallery"></div><p class="minor note" id="rdNote" role="status"></p></article>
+<aside class="card"><h2>Custom study</h2><p id="customSpace"></p><button id="customBrief">Start a custom plan</button>
+<h3>Original Cottage Duplex</h3><p class="minor">Interactive reference for 2303 W Chestnut. Opening it leaves this project unchanged.</p><button id="rdCottage">Explore Cottage Duplex</button>
+<h3>Optional Higgsfield image</h3><p class="minor">In the 3D studio, choose AI concept to review the frame and prompt. Upload and credit use require separate actions.</p>
+<h3>Contractor review</h3><p class="minor">Compare original elevations before exporting a contractor sheet. Concept roofs, openings and map estimates need verification against construction documents.</p></aside></section>
+<section id="estimate" hidden class="card"><div class="sampleAccess"><div><b>Plan set guide</b><div class="publisherLinks" id="estimateLinks"></div><p class="minor">The WM reading guide uses an example. Sample quantities are excluded from bids.</p></div><button id="sampleGuide">Read WM example</button></div><div class="bar"><h2>Wall-framing takeoff</h2><button class="rfq">Download supplier RFQ</button></div><p class="bidGuard"></p><label for="quantitySource">Wall quantity source</label><select id="quantitySource"></select><div id="settings" class="inline"></div><div class="tablewrap"><table><thead><tr><th>Material</th><th>Base</th><th>Quote quantity</th><th>Unit</th></tr></thead><tbody id="bom"></tbody></table></div><p id="basis"></p><p class="minor note" id="scope"></p></section>
 <section id="quotes" hidden class="card"><div class="bar"><h2>Compare supplier quotes</h2><button class="rfq">Download supplier RFQ</button></div><p class="bidGuard"></p><p class="minor" id="bidSource"></p><p>Enter returned unit prices in USD for the current material list. Include delivery and quoted tax in the final row.</p><div class="tablewrap"><table id="bids"></table></div><p class="minor">Changing the drawing or framing assumptions starts a separate quote comparison. Save the project to keep a copy.</p></section>
-<section id="refs" hidden class="card"><h2>Saved plan studies</h2><p>39 individually reviewed designs from your Architectural Designs collection. Enter your parcel in Lot &amp; site to compare published building dimensions with the space inside your setbacks.</p><label for="look">Find a study by plan number, feature or layout</label><input id="look" placeholder="Try rear garage, loft or a plan number"><label for="study">Choose a plan</label><select id="study"></select><div id="studyNote" class="info"></div><hr style="margin:24px 0;border:0;border-top:1px solid #ccc"><div class="bar"><h2>Design references</h2><label class="file">Add designs<input id="upload" type="file" multiple accept="application/pdf,image/jpeg,image/png,image/webp"></label></div><p class="minor">Upload PDFs or images. For a PDF, choose the pages you want to keep. Each sheet has its own wall trace and revision notes.</p><div id="importer" hidden><label for="pages">Pages to keep (e.g. 3, 5–7)</label><input id="pages"><button id="keep">Add selected sheets</button> <button id="skip">Skip file</button></div><p id="feedback" role="status"></p><div id="studio" hidden><label for="library">Saved reference sheet</label><select id="library"></select><div class="refgrid"><div class="board"><svg id="trace" aria-label="Reference drawing and editable wall traces"></svg></div><div><label for="known">Known distance (ft)</label><input type="number" min=".01" step="any" value="10" id="known"><button id="calibrate">Set scale · click 2 points</button><button id="wall">Draw wall · click 2 points</button><label for="walls">Editable wall</label><select id="walls"></select><div class="inline"><button id="endpoint">Move endpoint</button><button id="removeWall">Delete wall</button></div><label for="rev">Change notes</label><textarea rows="4" id="rev" placeholder="Keep the kitchen location. Move the office wall 2 ft."></textarea><label><input id="underlay" type="checkbox" checked style="width:auto"> Show original sheet</label><p class="minor">Select Move endpoint, click the end to move, then its new location. Hide the original to review your revised wall lines.</p></div></div></div></section>
+<section id="refs" hidden class="card"><h2>Saved plan studies</h2><p>39 individually reviewed designs from your Architectural Designs collection. Enter your parcel in Plan on lot to compare published building dimensions with the space inside your setbacks.</p><label for="look">Find a study by plan number, feature or layout</label><input id="look" placeholder="Try rear garage, loft or a plan number"><label for="study">Choose a plan</label><select id="study"></select><div id="studyNote" class="info"></div><hr style="margin:24px 0;border:0;border-top:1px solid #ccc"><div class="bar"><h2>Design references</h2><label class="file">Add designs<input id="upload" type="file" multiple accept="application/pdf,image/jpeg,image/png,image/webp"></label></div><p class="minor">Upload PDFs or images. For a PDF, choose the pages you want to keep. Each sheet has its own wall trace and revision notes.</p><div id="importer" hidden><label for="pages">Pages to keep (e.g. 3, 5–7)</label><input id="pages"><button id="keep">Add selected sheets</button> <button id="skip">Skip file</button></div><p id="feedback" role="status"></p><div id="studio" hidden><label for="library">Saved reference sheet</label><select id="library"></select><div class="refgrid"><div class="board"><svg id="trace" aria-label="Reference drawing and editable wall traces"></svg></div><div><label for="known">Known distance (ft)</label><input type="number" min=".01" step="any" value="10" id="known"><button id="calibrate">Set scale · click 2 points</button><button id="wall">Draw wall · click 2 points</button><label for="walls">Editable wall</label><select id="walls"></select><div class="inline"><button id="endpoint">Move endpoint</button><button id="removeWall">Delete wall</button></div><label for="rev">Change notes</label><textarea rows="4" id="rev" placeholder="Keep the kitchen location. Move the office wall 2 ft."></textarea><label><input id="underlay" type="checkbox" checked style="width:auto"> Show original sheet</label><p class="minor">Select Move endpoint, click the end to move, then its new location. Hide the original to review your revised wall lines.</p></div></div></div></section>
 <section id="lot" hidden class="layout lotstudio"><div class="stack">
 <article class="card"><div class="bar"><h2>Lot intake</h2><span class="pill">LOUISVILLE</span></div><p class="minor">Type an address. One LOJIC query returns parcel ID, ZIP, zoning, form district, overlays and historic flags; the parcel polygon gives area and an estimated width and depth; FEMA gives the flood zone. Everything stays in this browser except those public queries.</p>
 <label for="lsAddress">Address or saved lot</label><div class="inline"><input id="lsAddress" placeholder="6313 Utica Rd" autocomplete="off" style="flex:1 1 220px"><button class="primary" id="lsPull">Pull from LOJIC</button><button id="lsApplyParcel" hidden>Apply parcel to lot</button></div><p id="lsStatus" class="minor" role="status"></p>
 <div class="two"><div><label for="lsZoning">Zoning district</label><select id="lsZoning"></select></div><div><label for="lsForm">Form district</label><select id="lsForm"><option value="">Unknown</option><option value="N">Neighborhood (suburban)</option><option value="TN">Traditional Neighborhood</option><option value="other">Other (no preset)</option></select></div></div>
-<div id="lsPreset" class="info"></div><div class="inline" style="margin-top:10px"><button id="lsPresetApply">Apply preset setbacks to lot</button><button id="lsSaveLot">Save this lot</button><button id="lsRotate">Rotate house</button><button onclick="document.querySelector('[data-page=site]').click()">Open Lot &amp; site →</button></div>
+<div id="lsPreset" class="info"></div><div class="inline" style="margin-top:10px"><button id="lsPresetApply">Apply preset setbacks to lot</button><button id="lsSaveLot">Save this lot</button><button id="lsRotate">Rotate house</button><button onclick="showSitePlan()">Open Plan on lot →</button></div>
 <p id="lsLotLine" class="minor note"></p><div id="lsRecord" class="record"></div><p id="lsLinks" class="minor note"></p><p class="minor">Setbacks come from LDC Table 5.3.1 (Neighborhood) and Table 5.2.2 (Traditional Neighborhood), read 12/10/2026. Street-facing garage doors need 25 ft. Infill context (5.1.12), overlays and corner lots can override. Confirm with Planning &amp; Design before you buy.</p></article>
-<article class="card"><div class="bar"><h2>Saved lots</h2><span class="minor" id="lsLotCount"></span></div><p class="minor">Your lot references. Click one to load it into Lot intake and Lot &amp; site. Asking prices are listing claims; sale prices are your estimates. Save this lot adds the current lot here.</p><div id="lsLots" class="cards"></div></article>
-<article class="card"><div class="bar"><h2>Saved homes</h2><span class="minor" id="lsHomeCount"></span></div><p class="minor"><b>Use footprint</b> loads a plan's published width and depth into the floor-plan generator. <b>Add to lot</b> also places it at the front setback, centered between side yards, and opens Lot &amp; site. Fit badges follow the current lot.</p><div class="inline"><input id="lsSearch" placeholder="Search plan number, duplex, narrow, ranch…" style="flex:1 1 220px"><button id="lsFitOnly" aria-pressed="false">Only plans that fit</button></div><div id="lsHomes" class="cards homes"></div>
+<article class="card"><div class="bar"><h2>Saved lots</h2><span class="minor" id="lsLotCount"></span></div><p class="minor">Your lot references. Click one to load it into Lot intake and Plan on lot. Asking prices are listing claims; sale prices are your estimates. Save this lot adds the current lot here.</p><div id="lsLots" class="cards"></div></article>
+<article class="card"><div class="bar"><h2>Saved homes</h2><span class="minor" id="lsHomeCount"></span></div><p class="minor">Open the saved images or place the original design on your lot. Footprint checks include traced porches.</p><div class="inline"><input id="lsSearch" placeholder="Search plan number, duplex, narrow, ranch…" style="flex:1 1 220px"><button id="lsFitOnly" aria-pressed="false">Only plans that fit</button></div><div id="lsHomes" class="cards homes"></div>
 <details><summary>Add a home of your own</summary><form id="lsAddHome"><div class="two"><div><label>Plan ID<input name="hid" maxlength="24" placeholder="CLAYTON-2848"></label></div><div><label>Name<input name="hname" maxlength="80" required placeholder="Clayton 28 × 48 double-section"></label></div><div><label>Width (ft)<input name="hw" type="number" min="8" max="200" step=".25" required></label></div><div><label>Depth (ft)<input name="hd" type="number" min="8" max="200" step=".25" required></label></div><div><label>Heated sq ft<input name="hsq" maxlength="12"></label></div><div><label>Beds<input name="hbeds" maxlength="8"></label></div><div><label>Stories<input name="hstories" maxlength="4"></label></div><div><label>Units<input name="hunits" type="number" min="1" max="12" value="1"></label></div></div><label>Notes<textarea name="hnote" rows="2" maxlength="400"></textarea></label><label>Link (https)<input name="hurl" type="url" pattern="https://.*"></label><p class="error" id="lsHomeErr"></p><button class="primary" style="margin-top:8px">Save home</button></form></details><details><summary>Import a layout (JSON)</summary><p class="minor">Paste one layout or an array in the plan-layouts format (feet, origin top-left, front at the bottom; rooms with n, x, y, w, d). It joins Saved homes and renders like the others.</p><textarea id="lsImportText" rows="5"></textarea><button id="lsImport">Import layout</button></details></article>
 </div>
 </section>
@@ -554,7 +644,7 @@ function bidRevision(v){
  return studyHash([studyRevision(v),v.spec,v.spacing,v.waste,v.layout?.floor||0,v.lotMeta?.parcel,v.lot,v.take,v.refs?.[v.take]?.lines,v.refs?.[v.take]?.ft])
 }
 function holdTakeoff(v){
- return planKey(v)==='680677VR'||!!(planKey(v)&&v.layout?.id!==planKey(v))||Object.values(v.presentation?.checks||{}).some(c=>c.status==='Mismatch'||c.rev!==studyRevision(v))
+ return !!(v.layout&&galleryFor(v.layout.id).length)||planKey(v)==='680677VR'||!!(planKey(v)&&v.layout?.id!==planKey(v))||Object.values(v.presentation?.checks||{}).some(c=>c.status==='Mismatch'||c.rev!==studyRevision(v))
 }
 function bidNotice(v){
  const id=planKey(v),ranch=id==='680677VR',mixed=ranch&&v.spec!=='2×6';
@@ -569,6 +659,10 @@ function bidRows(v){
  ['Plan',id||'Custom','Study revision',bidRevision(v)],['Source',catalog.find(h=>h.id===id)?.u||v.layout?.src||'Request dimensioned plans'],
  ['Pricing hold',bidNotice(v)],
  ['Drawing request','Return independent takeoff by level and wall type. List exclusions, substitutions, delivery, tax and validity. No purchase authorization.'],
+ ['Source checks','Use the selected plan ID and revision only. Separate base from optional work and list drawing references for each quantity.'],
+ ['Floor system','Confirm slab, crawl or basement. List joists, rim, beams, headers and subfloor by level from framing schedules.'],
+ ['Connections','Identify specified anchors, hold-downs, hangers, straps and shear hardware from applicable details.'],
+ ['Porch and deck','Quote exterior framing, steps, posts and rail separately. Identify treated material and roofed areas.'],
  ['Roof',ranch&&ranchPlan(v)&&(!p.roof||p.roof==='Elevation')?'Main gable, centered porch gable, offset lower rear gable':'Unverified concept'],
  ['Required before roof pricing','Attach dimensioned roof plan, sections, pitch, overhangs, bearing details and structural or truss schedule.'],
  ['Site',l?designData(v).fit+' · '+projectionStudy(v).label:'No lot check'],
@@ -717,14 +811,14 @@ function materials(){const l=usingTrace()?traceLen(s.refs[s.take]):lengths(),tot
 function key(){if(usingTrace())return JSON.stringify([s.title,s.take,s.refs[s.take].name,traceLen(s.refs[s.take]),s.spec,s.spacing,s.waste]);return JSON.stringify([s.title,s.w,s.d,s.rooms,s.scheme,s.spec,s.spacing,s.waste,...edits(s).filter(e=>e.kind==="Wall").map(e=>e.coords)])}
 function currentBids(){const k=key();return s.bids[k]??=[['Supplier A','','',''],['Supplier B','','',''],['Supplier C','','','']]}
 function renderBids(){document.querySelectorAll('.bidGuard').forEach(n=>n.textContent=bidNotice(s)+(s.bidRevisions?.[key()]&&s.bidRevisions[key()]!==bidRevision(s)?' Drawing changed. Reconfirm unit prices.':''));const bids=currentBids(),m=materials();$('bids').innerHTML='<thead><tr><th>Quote line</th>'+bids.map((b,i)=>'<th><input aria-label="Supplier '+(i+1)+' name" data-i="'+i+'" data-j="0" value="'+escapeHTML(b[0])+'"></th>').join('')+'</tr></thead><tbody>'+[m[0][0]+' · per piece',m[1][0]+' · per piece','Delivery + quoted tax ($)'].map((name,j)=>'<tr><td>'+name+'</td>'+bids.map((b,i)=>'<td><input aria-label="'+escapeHTML(b[0]+' '+name)+'" type="number" min="0" step=".01" data-i="'+i+'" data-j="'+(j+1)+'" value="'+escapeHTML(b[j+1])+'"></td>').join('')+'</tr>').join('')+'<tr><th>Delivered total</th>'+bids.map((b,i)=>'<td id="total'+i+'"></td>').join('')+'</tr></tbody>';totals()}
-function totals(){const m=materials();currentBids().forEach((b,i)=>{$('total'+i).textContent=b.slice(1).every(n=>n!==''&&Number.isFinite(+n)&&+n>=0)?money(b[1]*m[0][2]+b[2]*m[1][2]+Number(b[3])):'Incomplete'})}
+function totals(){if(holdTakeoff(s)&&!usingTrace()){for(let i=0;i<3;i++)$('total'+i).textContent='Independent counts needed';return}const m=materials();currentBids().forEach((b,i)=>{$('total'+i).textContent=b.slice(1).every(n=>n!==''&&Number.isFinite(+n)&&+n>=0)?money(b[1]*m[0][2]+b[2]*m[1][2]+Number(b[3])):'Incomplete'})}
 $('bids').oninput=e=>{const el=e.target;if(!el.dataset.i)return;currentBids()[+el.dataset.i][+el.dataset.j]=el.value; (s.bidRevisions??={})[key()]=bidRevision(s);totals();persist()};
 function persist(){try{localStorage.setItem('planmill-v1',JSON.stringify(s))}catch{$('notice').textContent='Browser storage unavailable. Use Save project to keep changes.'}}
 function render(){document.title=s.title+' · Planmill';$('heading').textContent=s.title;renderPlan();$('bom').innerHTML=materials().map(([n,b,q])=>'<tr><td>'+n+'</td><td>'+b+'</td><td><b>'+q+'</b></td><td>pieces</td></tr>').join('');$('basis').textContent='Studs per wall run = round up (length in inches ÷ spacing) + 1. Plates = three times total wall length ÷ 16 ft. Quote quantities include '+s.waste+'% waste before final rounding.';$('scope').textContent=scope;renderBids();refreshExtensions()}
 function row(name='',weight=1){const r=document.createElement('div');r.className='roomrow';r.innerHTML='<input aria-label="Room name" maxlength="32"><input aria-label="Relative room size" type="number" min=".25" max="10" step=".25"><button title="Move room up" aria-label="Move room up">↑</button><button title="Remove room" aria-label="Remove room">×</button>';r.children[0].value=name;r.children[1].value=weight;r.children[2].onclick=()=>{if(r.previousElementSibling)r.parentElement.insertBefore(r,r.previousElementSibling)};r.lastChild.onclick=()=>r.remove();$('rooms').append(r)}
 function controls(){restoreExtras();for(const [id,k] of [['width','w'],['depth','d'],['titleField','title'],['scheme','scheme'],['brief','brief']])$(id).value=s[k];$('rooms').replaceChildren();s.rooms.forEach(r=>row(...r));$('settings').innerHTML='';for(const [k,label,choices] of [['spec','Nominal lumber',['2×4','2×6']],['spacing','Stud spacing (in)',[16,24]],['waste','Waste (%)',[...new Set([0,5,10,15,20,s.waste])].sort((a,b)=>a-b)]]){const lab=document.createElement('label');lab.textContent=label;const sel=document.createElement('select');sel.innerHTML=choices.map(x=>'<option>'+x+'</option>').join('');sel.value=s[k];sel.onchange=()=>{s[k]=k==='spec'?sel.value:+sel.value;render();persist()};lab.append(sel);$('settings').append(lab)}}
 $('add').onclick=()=>{if($('rooms').children.length<20)row()};
-$('generate').onclick=()=>{try{const next={...s,title:$('titleField').value.trim(),w:+$('width').value,d:+$('depth').value,rooms:[...$('rooms').children].map(r=>[r.children[0].value.trim(),+r.children[1].value]),brief:$('brief').value,scheme:$('scheme').value};if(!valid(next))throw Error('Use a project name, 8–200 ft dimensions and 1–20 named rooms with weights from 0.25 to 10.');geometry(next);firstPoint=null;s=next;if(s.project)s.project.drawn=true;render();persist();$('err').textContent='';$('notice').textContent='Drawing and quantities updated.'}catch(e){$('err').textContent=e.message}};
+$('generate').onclick=()=>{try{const next={...s,title:$('titleField').value.trim()||s.title,w:+$('width').value,d:+$('depth').value,rooms:[...$('rooms').children].map(r=>[r.children[0].value.trim(),+r.children[1].value]),brief:$('brief').value,scheme:$('scheme').value};if(!valid(next))throw Error('Use a project name, 8–200 ft dimensions and 1–20 named rooms with weights from 0.25 to 10.');geometry(next);firstPoint=null;s=next;if(s.project)s.project.drawn=true;render();persist();$('err').textContent='';$('notice').textContent='Drawing and quantities updated.'}catch(e){$('err').textContent=e.message}};
 $('read').onclick=()=>{const t=$('brief').value.toLowerCase(),foot=t.match(/(\d+(?:\.\d+)?)\s*(?:feet|ft|′|')?\s*(?:x|×|by)\s*(\d+(?:\.\d+)?)/),names=[],words={a:1,an:1,one:1,two:2,three:3,four:4,five:5,six:6};const re=/\b(?:(\d+|a|an|one|two|three|four|five|six)[ -]+)?(living room|great room|family room|dining room|primary bedroom|bedroom|bathroom|bath|kitchen|office|garage|workshop|studio|laundry room|mudroom|pantry|closet|guest room|storage room|playroom)s?\b/g;
  for(const m of t.matchAll(re)){const count=words[m[1]]??Number(m[1]??1);if(count<1||names.length+count>20){$('err').textContent='Use 1–20 rooms per floor.';return}let n=m[2][0].toUpperCase()+m[2].slice(1);for(let i=0;i<count;i++)names.push([n+(count>1?' '+(i+1):''),/living|great|family|garage|workshop/.test(m[2])?2:/bath|pantry|closet/.test(m[2])?.6:1]);}
  if(!foot&&!names.length){$('err').textContent='Enter a footprint such as 36 × 24 ft or list room names. You can also enter custom rooms below.';return}
@@ -960,6 +1054,7 @@ function yard2D(k){
  shapes+=sh==='round'?'<ellipse cx="'+(x+w/2)+'" cy="'+(y-d/2)+'" rx="'+w/2+'" ry="'+d/2+'" fill="'+col+'" stroke="#476543"/>':sh==='pole'?(/light/.test(item.kind)?'<circle cx="'+(x+w/2)+'" cy="'+(y-d/2)+'" r="'+Math.max(4,w)+'" fill="#f7efc0" opacity=".6"/>':'')+'<circle cx="'+(x+w/2)+'" cy="'+(y-d/2)+'" r="'+Math.max(2.5,w/2)+'" fill="'+col+'" stroke="#5e5a4a"/>':rect(x,y-d,w,d,'fill="'+col+'" stroke="#68675d"'+(item.kind==='Fence'?' stroke-dasharray="3 2"':''));
  if(w>45&&d>14)shapes+=label(x+w/2,y-d/2+4,item.kind)
  }
+ if(s.layout||!s.project?.drawn)return shapes;
  const roofX=75+l.x*k,roofY=327-(l.y+s.d)*k;
  return shapes+'<path d="M '+roofX+' '+(roofY+s.d*k/2)+' h '+s.w*k+'" stroke="#536756" stroke-dasharray="5 3"/>'+label(roofX+s.w*k/2,roofY+s.d*k/2-4,'House')
 }
@@ -980,7 +1075,7 @@ function landscape(polys,project){
  const ground=plot(l.x,l.y,s.w,s.d);for(let j=0;j<4;j++){const a=ground[j],b=ground[(j+1)%4];add([a,b,[b[0],b[1],0],[a[0],a[1],0]],'#a79d8c')}
 }
 function refreshYard(){
- $('siteMode').textContent=site3?'2D site plan':'3D site view';$('yardTools').hidden=!s.lot;$('sampleLot').hidden=!!s.lot;$('siteCamera').hidden=!site3||!s.lot;$('siteToolBar').hidden=site3||!s.lot;
+ $('siteMode').textContent=site3?'2D site plan':'Special 3D view';$('yardTools').hidden=!s.lot;$('sampleLot').hidden=!!s.lot;$('siteCamera').hidden=!site3||!s.lot;$('siteToolBar').hidden=site3||!s.lot;
  $('rise').value=s.yard?.rise||0;$('dropYard').disabled=!yardItems().length;
  if(!s.lot)return;
  if(site3){$('siteSvg').setAttribute('viewBox','0 0 800 540');$('siteSvg').innerHTML=modelSVG(true)}
@@ -996,8 +1091,8 @@ $('dropYard').onclick=()=>{yardItems().pop();changed()};
 const sizeDefaults={Driveway:[10,20],'Parking pad':[10,20],Walkway:[4,12],Patio:[12,10],Deck:[12,10],Pool:[15,30],Lawn:[20,20],Garden:[10,10],'Flower bed':[8,3],Tree:[8,8],Bush:[3,3],Hedge:[12,2],Shed:[10,8],Garage:[22,22],Carport:[12,20],Fence:[20,.5],'AC unit':[3,3],'Post light':[1,1],'Path light':[.5,.5],Mailbox:[1,1],'Trash pad':[4,6]};
 $('yardTool').onchange=()=>{const dims=sizeDefaults[$('yardTool').value];$('yardSize').hidden=!dims;if(dims){$('yardW').value=dims[0];$('yardD').value=dims[1]}};
 function sitePoint(e){const p=new DOMPoint(e.clientX,e.clientY).matrixTransform($('siteSvg').getScreenCTM().inverse()),k=yardScale();return [(p.x-75)/k,(327-p.y)/k]}
-$('siteSvg').onclick=e=>{if(site3||!s.lot)return;const [x,y]=sitePoint(e),l=s.lot,kind=$('yardTool').value;
- if(kind==='Place house'){l.x=Math.max(0,Math.round(x-s.w/2));l.y=Math.max(0,Math.round(y-s.d/2));saveLotInputs();changed();return}
+$('siteSvg').onclick=e=>{if(site3||!s.lot||s.project?.locked)return;const [x,y]=sitePoint(e),l=s.lot,kind=$('yardTool').value;
+ if(kind==='Place house'){if(!currentFootprintFor(s))return;l.x=Math.max(0,Math.round(x-s.w/2));l.y=Math.max(0,Math.round(y-s.d/2));saveLotInputs();changed();return}
  if(!sizeDefaults[kind]||!$('yardW').reportValidity()||!$('yardD').reportValidity())return;
  const w=+$('yardW').value,d=+$('yardD').value,a=Math.round(x-w/2),b=Math.round(y-d/2);
  if(a<0||b<0||a+w>l.w||b+d>l.d){$('fit').textContent='Place the whole '+kind.toLowerCase()+' inside the lot, or reduce its size.';return}
@@ -1081,6 +1176,7 @@ function lsValidate(v){
 // All homes: catalog studies plus the ones Chris adds.
 function allHomes(){return [...catalog.map(c=>({id:c.id,name:c.name,w:c.Width,d:c.Depth,sq:c.sq,beds:c.beds,stories:c.stories,units:c.units,note:c.note,u:c.u,mine:false})),...s.homes]}
 function fitOf(w,d){const l=s.lot;if(!l)return 'unknown';const bw=l.w-l.left-l.right,bd=l.d-l.front-l.rear;if(w<=bw&&d<=bd)return 'fits';if(d<=bw&&w<=bd)return 'turn';return 'no'}
+function homeFit(h){return window.referenceFit?.(h)??fitOf(h.w,h.d)}
 const FIT_TEXT={fits:'Fits',turn:'Fits turned',no:'Too big',unknown:'Enter lot'};
 function buildable(){const l=s.lot;return l?[ft2(l.w-l.left-l.right),ft2(l.d-l.front-l.rear)]:null}
 // ---------- lot actions ----------
@@ -1110,7 +1206,7 @@ function useHome(h,place){
  let msg='Footprint set to '+h.id+': '+w+' × '+d+' ft. The floor plan now draws at this size.';
  if(place){
   if(!s.lot){msg+=' Enter a lot or pick a saved lot and I will place it.'}
-  else{const l=s.lot,f=fitOf(w,d);l.x=Math.max(0,ft2(l.left+(l.w-l.left-l.right-w)/2));l.y=l.front;saveLotInputs();msg+=' Placed at the front setback, centered between side yards. '+(f==='fits'?'It fits as published.':f==='turn'?'It fits only after a quarter turn; use Rotate house.':'It exceeds the buildable rectangle; try a narrower plan.');document.querySelector('[data-page=site]').click()}
+  else{const l=s.lot,f=fitOf(w,d);l.x=Math.max(0,ft2(l.left+(l.w-l.left-l.right-w)/2));l.y=l.front;saveLotInputs();msg+=' Placed at the front setback, centered between side yards. '+(f==='fits'?'It fits as published.':f==='turn'?'It fits only after a quarter turn; use Rotate house.':'It exceeds the buildable rectangle; try a narrower plan.');showSitePlan()}
  }
  changed();say('bot',msg);
 }
@@ -1146,7 +1242,7 @@ function renderHome(h,place){
  const next={...s,w,d,layout:undefined,rooms,title:s.title,brief:h.name+' — '+rooms.length+' ground-floor rooms derived from '+(h.beds||'?')+' beds, '+(h.sq||'?')+' sq ft, '+(h.units>1?h.units+' units':'single family')+'.'};
  if(!applyPlan(next,name))return;
  s.lotMeta.home=name;if(typeof pjProject==='function')pjProject().plan=h.id;let msg='Rendered '+h.id+' as a '+w+' × '+d+' ft ground floor with '+rooms.length+' rooms: '+rooms.map(r=>r[0]).join(', ')+'. '+(parseInt(h.stories)>1?'Upper-floor bedrooms are not drawn (single-story engine); only one bedroom is placed downstairs. ':'')+'Room sizes: '+roomReport()+'. Say "bigger by 150 sq ft", "add a closet" or "remove the dining" to change it.';
- if(place&&s.lot){const l=s.lot,f=fitOf(w,d);l.x=Math.max(0,ft2(l.left+(l.w-l.left-l.right-w)/2));l.y=l.front;saveLotInputs();changed();msg+=' Placed at the front setback, centered between side yards: '+(f==='fits'?'it fits as published.':f==='turn'?'it fits only after a quarter turn; use Rotate house.':'it exceeds the buildable rectangle; try a narrower plan.');document.querySelector('[data-page=site]').click()}
+ if(place&&s.lot){const l=s.lot,f=fitOf(w,d);l.x=Math.max(0,ft2(l.left+(l.w-l.left-l.right-w)/2));l.y=l.front;saveLotInputs();changed();msg+=' Placed at the front setback, centered between side yards: '+(f==='fits'?'it fits as published.':f==='turn'?'it fits only after a quarter turn; use Rotate house.':'it exceeds the buildable rectangle; try a narrower plan.');showSitePlan()}
  else{if(place)msg+=' Enter a lot or pick a saved lot and I will place it.';document.querySelector('[data-page=drawing]').click()}say('bot',msg);
 }
 function resizeFootprint(o){
@@ -1237,10 +1333,14 @@ function applyParcel(){const m=s.lotMeta;if(!m.estW){say('bot','No parcel dimens
 function setLookup(t){$('lsStatus').textContent=t}
 // ---------- chat ----------
 function say(who,text){s.chat.push({who,text});if(s.chat.length>120)s.chat=s.chat.slice(-120);persist();renderChat()}
-function fitSummary(){const b=buildable();if(!b)return 'I need lot width and depth first. Pull them from LOJIC, pick a saved lot, or type "lot is 60 x 150".';const homes=allHomes(),ok=homes.filter(h=>fitOf(h.w,h.d)==='fits'),turn=homes.filter(h=>fitOf(h.w,h.d)==='turn');return 'Buildable rectangle '+b[0]+' × '+b[1]+' ft. '+ok.length+' of '+homes.length+' saved homes fit as published'+(ok.length?': '+ok.slice(0,6).map(h=>h.id+' ('+ft2(h.w)+' × '+ft2(h.d)+')').join(', ')+(ok.length>6?' and '+(ok.length-6)+' more':''):'')+'. '+turn.length+' more fit after a quarter turn. Open Saved homes with "Only plans that fit" on.'}
+function fitSummary(){const b=buildable();if(!b)return 'I need lot width and depth first. Pull them from LOJIC, pick a saved lot, or type "lot is 60 x 150".';const homes=allHomes(),ok=homes.filter(h=>homeFit(h)==='fits'),turn=homes.filter(h=>homeFit(h)==='turn');return 'Buildable rectangle '+b[0]+' × '+b[1]+' ft. '+ok.length+' of '+homes.length+' saved homes fit as published'+(ok.length?': '+ok.slice(0,6).map(h=>h.id+' ('+ft2(h.w)+' × '+ft2(h.d)+')').join(', ')+(ok.length>6?' and '+(ok.length-6)+' more':''):'')+'. '+turn.length+' more fit after a quarter turn. Open Saved homes with "Only plans that fit" on.'}
 function setbackSummary(){const m=s.lotMeta,p=presetFor(m.zoning,m.form);if(!p)return 'No LDC preset for '+(m.zoning||'that zoning')+' in the '+formName(m.form)+' form district. Set zoning to one of '+ZONES.join(', ')+' or enter setbacks by hand.';return m.zoning+' in the '+formName(m.form)+' form district: front '+p[0]+' ft, sides '+(sidePair(p)[1]>p[1]?p[1]+' and '+sidePair(p)[1]+' (total '+(p[1]+sidePair(p)[1])+')':p[1])+' ft each, rear '+p[2]+' ft, minimum lot '+fmt(p[3])+' sq ft and '+p[4]+' ft wide. '+(p[5]||'')+' Street-facing garage doors need 25 ft. Overlays, infill context (LDC 5.1.12) and corner lots change this.'}
 function nextSteps(){const m=s.lotMeta;return 'For '+(m.address||'this lot')+': 1) confirm zoning and form district on LOJIC'+(m.parcel?' (done: '+m.zoning+', '+formName(m.form)+')':'')+', 2) FEMA flood zone'+(m.flood?' ('+m.flood+')':'')+', 3) sewer at the street and MSD tap fee, 4) lot of record and minimum width ('+(presetFor(m.zoning,m.form)||LDC.N['R-4'])[4]+' ft here), 5) any overlay or historic district'+(m.overlay||m.historic?' (flagged: '+[m.overlay,m.historic].filter(Boolean).join(', ')+')':''),+', 6) written builder bid per sq ft before the lender call.'}
-function lotSummary(){const l=s.lot,m=s.lotMeta;if(!l)return 'No lot loaded.';const b=buildable();return (m.address||'Current lot')+': '+l.w+' × '+l.d+' ft ('+fmt(l.w*l.d)+' sq ft), setbacks front '+l.front+' / sides '+l.left+' & '+l.right+' / rear '+l.rear+', buildable '+b[0]+' × '+b[1]+' ft. House '+s.w+' × '+s.d+' ft at '+l.x+' ft from left, '+l.y+' ft from front: '+(fitOf(s.w,s.d)==='fits'?'fits.':'does not fit as placed.')+(m.ask?' Ask '+m.ask+'.':'')+(m.sale?' Your est. sale '+m.sale+'.':'')}
+function lotHouseStatus(){
+ if(typeof readyPlan==='function'&&!readyPlan())return 'Choose a plan to check placement';
+ return 'House '+s.w+' × '+s.d+' ft · '+(houseFits()?(porchNote()?'porch conflict':'clears entered setbacks'):'placement conflict')
+}
+function lotSummary(){const l=s.lot,m=s.lotMeta;if(!l)return 'No lot loaded.';const b=buildable();return (m.address||'Current lot')+': '+l.w+' × '+l.d+' ft ('+fmt(l.w*l.d)+' sq ft), setbacks front '+l.front+' / sides '+l.left+' & '+l.right+' / rear '+l.rear+', buildable '+b[0]+' × '+b[1]+' ft. '+lotHouseStatus()+'.'+(m.ask?' Ask '+m.ask+'.':'')+(m.sale?' Your est. sale '+m.sale+'.':'')}
 function findLots(t){return s.lots.filter(l=>{const k=l.addr.toLowerCase();return k.split(' ').some(w=>w.length>3&&t.includes(w))})}
 function reply(text){
  const t=text.toLowerCase(),out=[];let m=s.lotMeta;
@@ -1261,7 +1361,7 @@ function reply(text){
  if(!dims&&(grow||shrink||target||wd)){const o=wd?{[wd[1]]:+wd[2]}:target&&!grow&&!shrink?{target:+target[1].replace(/,/g,'')}:{delta:(grow?1:-1)*+(grow||shrink)[2].replace(/,/g,'')};const r=resizeFootprint(o);if(r)out.push(r);return out.join(' ')||null}
  const renderM=t.match(/\b(render|draw|build|generate)\b/);const homeHit=allHomes().find(h=>t.includes(h.id.toLowerCase()))||(renderM?allHomes().find(h=>h.mine&&t.includes(h.name.toLowerCase().slice(0,12))):null);
  if(homeHit&&(renderM||/use|load|open/.test(t))){renderHome(homeHit,/lot|place|site/.test(t));return out.join(' ')||null}
- if(homeHit){out.push(homeHit.id+' · '+homeHit.name+': '+ft2(homeHit.w)+' × '+ft2(homeHit.d)+' ft, '+(homeHit.sq||'?')+' sf, '+(homeHit.beds||'?')+' beds, '+(homeHit.units>1?homeHit.units+' units':'single family')+'. '+FIT_TEXT[fitOf(homeHit.w,homeHit.d)]+' on the current lot. Say "render '+homeHit.id+'" to draw it.')}
+ if(homeHit){out.push(homeHit.id+' · '+homeHit.name+': '+ft2(homeHit.w)+' × '+ft2(homeHit.d)+' ft, '+(homeHit.sq||'?')+' sf, '+(homeHit.beds||'?')+' beds, '+(homeHit.units>1?homeHit.units+' units':'single family')+'. '+FIT_TEXT[homeFit(homeHit)]+' on the current lot. Say "render '+homeHit.id+'" to draw it.')}
  const addM=t.match(/\badd (?:a |an |another |one more |two |2 )?([a-z0-9 \/]+?)(?:\s+(?:to|in|into|off|next|near|beside|on)\b.*)?$/),remM=t.match(/\b(?:remove|drop|delete|take out|get rid of) (?:the |a |an )?([a-z0-9 \/]+?)(?:\s+(?:room|from).*)?$/);
  if(!addM&&!remM&&/\b(add|remove|drop|delete)\b/.test(t)&&!dims){}
  if((addM&&!/sq|sf|square|light|bush|tree|driveway|fence|garage|shed|patio|deck|pool|hedge|lot/.test(t))||remM){const clean=x=>x.replace(/\broom\b/,'').replace(/^(?:a|an|the|another|one more|two|2)\s+/,'').trim();const adds=addM?addM[1].split(/\s*(?:,|and|&)\s*/).map(clean).filter(Boolean):[];const rems=remM?remM[1].split(/\s*(?:,|and|&)\s*/).map(clean).filter(Boolean):[];if(adds.length||rems.length){const r=editRooms(adds,rems);if(r)out.push(r);return out.join(' ')||null}}
@@ -1285,7 +1385,7 @@ const MODEL_KEY='planmill-model';
 function modelOpts(){const v=localStorage.getItem(MODEL_KEY)||'tier:default',eff=localStorage.getItem(MODEL_KEY+'-effort')||'';const o={};if(v==='inherit')o.modelTier='inherit';else if(v.startsWith('model:')){o.model=v.slice(6);o.modelTier='default'}else o.modelTier=v.slice(5);if(eff)o.effort=eff;return o}
 function context(){
  const l=s.lot,m=s.lotMeta,b=buildable(),p=presetFor(m.zoning,m.form);
- const homes=allHomes().map(h=>h.id+' '+ft2(h.w)+'x'+ft2(h.d)+' '+(h.sq||'?')+'sf '+(h.beds||'?')+'bd '+(h.units>1?h.units+'u':'sf')+' '+FIT_TEXT[fitOf(h.w,h.d)]).join('\n');
+ const homes=allHomes().map(h=>h.id+' '+ft2(h.w)+'x'+ft2(h.d)+' '+(h.sq||'?')+'sf '+(h.beds||'?')+'bd '+(h.units>1?h.units+'u':'sf')+' '+FIT_TEXT[homeFit(h)]).join('\n');
  const lots=s.lots.map(x=>x.addr+' ('+x.zip+'): '+x.size+'; ask '+x.ask+'; est sale '+x.sale+'; zoning '+x.z+' '+formName(x.f)+' ['+(x.source||'')+']; '+x.note).join('\n');
  return ['You are the Lot assistant inside Planmill Lot Studio, a lot-and-plan tool used by Chris Conley, an infill builder in Louisville, Kentucky. Today is '+new Date().toISOString().slice(0,10)+'.',
  'Style: direct expert peer, short answers, dollars and feet, no filler. Label facts as verified (from LOJIC/FEMA/LDC data below), reported (listing claims) or estimate. Never invent setbacks, zoning, prices or comps that are not below; say what must be checked instead. Reference saved lots by address when relevant. When Chris gives lot facts, apply them with the tools, then answer.',
@@ -1307,7 +1407,7 @@ const TOOLS=[
  {name:'resize_footprint',description:'Change the footprint. Give delta_sqft (+/- square feet, keeps proportions), or target_sqft, or explicit width/depth in feet. Rooms are kept and re-laid out. Returns new size and room sizes.',inputSchema:{type:'object',properties:{delta_sqft:{type:'number'},target_sqft:{type:'number'},width:{type:'number'},depth:{type:'number'}}},execute(i){const r=resizeFootprint({delta:i.delta_sqft,target:i.target_sqft,width:i.width,depth:i.depth});if(!r)throw Error('could not resize');return r}},
  {name:'edit_rooms',description:'Add and/or remove rooms in the current plan and redraw. add: list of {name, weight?} (weight 0.25-10 is the share of frontage; default by room type). remove: list of room names (partial match). Returns the new room list with sizes.',inputSchema:{type:'object',properties:{add:{type:'array',items:{type:'object',properties:{name:{type:'string'},weight:{type:'number'}},required:['name']}},remove:{type:'array',items:{type:'string'}}}},execute(i){const r=editRooms(Array.isArray(i.add)?i.add:[],Array.isArray(i.remove)?i.remove.map(String):[]);if(!r)throw Error('could not lay out');return r}},
  {name:'review_plan',description:'Rule-based review of the drawn rooms: too-small or too-narrow rooms, missing closet, bath, laundry, pantry, lot coverage. Returns text suggestions.',execute(){return suggestions()}},
- {name:'use_home',description:'Set only the house footprint (no rooms) to a saved home by plan id. place=true also positions it on the lot. Prefer render_home when Chris wants the plan drawn.',inputSchema:{type:'object',properties:{id:{type:'string'},place:{type:'boolean'}},required:['id']},execute(i){const h=allHomes().find(x=>x.id.toLowerCase()===String(i.id).toLowerCase());if(!h)throw Error('no saved home '+i.id);useHome(h,!!i.place);return h.id+' '+h.w+'x'+h.d+' set; fit '+FIT_TEXT[fitOf(h.w,h.d)]}},
+ {name:'use_home',description:'Set only the house footprint (no rooms) to a saved home by plan id. place=true also positions it on the lot. Prefer render_home when Chris wants the plan drawn.',inputSchema:{type:'object',properties:{id:{type:'string'},place:{type:'boolean'}},required:['id']},execute(i){const h=allHomes().find(x=>x.id.toLowerCase()===String(i.id).toLowerCase());if(!h)throw Error('no saved home '+i.id);useHome(h,!!i.place);return h.id+' '+h.w+'x'+h.d+' set; fit '+FIT_TEXT[homeFit(h)]}},
  {name:'lookup_address',description:'Query LOJIC (Louisville GIS) for an address: parcel id, zoning, form district, overlays, parcel area and estimated dimensions, FEMA flood zone. Takes 5-20 seconds. Returns the record text or the failure reason.',inputSchema:{type:'object',properties:{address:{type:'string'}},required:['address']},async execute(i){$('lsAddress').value=String(i.address);await lookup(String(i.address));const m=s.lotMeta;return m.parcel&&m.address.toUpperCase().startsWith(String(i.address).split(' ')[0])?lotRecordText(m):'Lookup failed: '+$('lsStatus').textContent}},
  {name:'save_lot',description:'Save the current lot and record into Saved lots. Optional note.',inputSchema:{type:'object',properties:{note:{type:'string'}}},execute(i){if(i.note)s.lotMeta.notes=((s.lotMeta.notes||'')+' '+String(i.note)).trim();saveCurrentLot();return 'saved'}},
  {name:'rotate_house',description:'Swap house width and depth (quarter turn).',execute(){rotateHouse();return s.w+'x'+s.d}},
@@ -1318,11 +1418,11 @@ async function askClaude(text){
  const turns=[{role:'user',content:context()}];
  for(const m of s.chat.slice(-14))if(!m.live)turns.push({role:m.who==='me'?'user':'assistant',content:m.text});
  if(turns[turns.length-1].role!=='user')turns.push({role:'user',content:text});
- const live={who:'bot',text:'Thinking…',live:true};s.chat.push(live);renderChat();
+ const owner=s.chat;const live={who:'bot',text:'Thinking…',live:true};s.chat.push(live);renderChat();
  chatCtl=new AbortController();$('lsStop').hidden=false;$('pjFill').disabled=true;
  const opts={...modelOpts(),signal:chatCtl.signal,tools:TOOLS,onText:({text})=>{live.text=text;renderChat()}};
  try{let r;try{r=await sampleFn(turns,opts)}catch(e1){if(e1?.code!=='tools_unavailable')throw e1;delete opts.tools;opts.cache=false;r=await sampleFn(turns,opts)}live.text=r.text+(r.truncated?' [cut short]':'');delete live.live;$('lsModelNote').textContent='Answered by '+(r.modelApplied||r.modelTierApplied+' tier');persist();renderChat()}
- catch(e){const code=e?.code||'upstream_error';if(e?.text){live.text=e.text;delete live.live}else s.chat.splice(s.chat.indexOf(live),1);
+ catch(e){if(owner!==s.chat)return;const code=e?.code||'upstream_error';if(e?.text){live.text=e.text;delete live.live}else if(s.chat.includes(live))s.chat.splice(s.chat.indexOf(live),1);
   if(['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed'].includes(code)){claudeChat=false;$('lsMode').textContent='Rule-based assistant (Claude not allowed for this page)';$('lsModelBar').hidden=true;const r=reply(text);if(r)say('bot',r)}
   else if(code==='cancelled'){persist();renderChat()}
   else if(code==='rate_limited'){say('bot','Claude is rate-limited right now'+(e.reason==='usage_limit'?' (your usage limit)':'')+'. Try again in a bit, or keep going with the built-in rules: '+reply(text))}
@@ -1349,9 +1449,9 @@ function renderLots(){
  $('lsLots').innerHTML=s.lots.map(l=>'<div class="lotcard'+(s.lotMeta.lotId===l.id?' on':'')+'" data-id="'+l.id+'"><button class="pick" data-act="load"><b>'+escapeHTML(l.addr)+'</b><span>'+escapeHTML((l.zip||'')+' · '+l.size)+'</span><span>Ask '+escapeHTML(l.ask||'—')+' · est. sale '+escapeHTML(l.sale||'—')+'</span><span class="minor">'+escapeHTML(l.note||'')+'</span></button><div class="lotfoot"><span class="chip">'+escapeHTML(l.tag||(l.z?l.z+' · '+formName(l.f):''))+'</span><span class="minor">'+escapeHTML(l.source||'')+'</span><button data-act="project">Use for project</button><button data-act="del" aria-label="Remove '+escapeHTML(l.addr)+'">Remove</button></div></div>').join('')||'<p class="minor">No saved lots yet.</p>';
 }
 function renderHomes(){
- const q=homeFilter.trim().toLowerCase(),homes=allHomes().filter(h=>(!q||(h.id+' '+h.name+' '+(h.note||'')).toLowerCase().includes(q))&&(!fitOnly||fitOf(h.w,h.d)==='fits'));
+ const q=homeFilter.trim().toLowerCase(),homes=allHomes().filter(h=>(!q||(h.id+' '+h.name+' '+(h.note||'')).toLowerCase().includes(q))&&(!fitOnly||homeFit(h)==='fits'));
  $('lsHomeCount').textContent=homes.length+' of '+allHomes().length+' saved homes'+(fitOnly?' · only plans that fit the current buildable rectangle':'');
- $('lsHomes').innerHTML=homes.map(h=>{const f=fitOf(h.w,h.d),k=Math.min(100/Math.max(h.w,h.d),60/Math.min(h.w,h.d)),pw=h.w*k,ph=h.d*k;return '<div class="homecard'+(s.lotMeta.home===h.id+' · '+h.name?' on':'')+'" data-id="'+escapeHTML(h.id)+'"><div class="bar"><span class="mono">'+escapeHTML(h.id)+'</span>'+tagHTML(f)+'</div>'+((typeof layoutThumb==='function'&&layoutThumb(h.id))||'<svg viewBox="0 0 120 80" width="120" height="80" aria-hidden="true"><rect x="'+(60-pw/2)+'" y="'+(40-ph/2)+'" width="'+pw+'" height="'+ph+'" fill="#e1ead6" stroke="#294e3a" stroke-width="1.5"/></svg>')+'<b>'+escapeHTML(h.name)+'</b><span>'+dim(h.w)+' × '+dim(h.d)+' · '+escapeHTML(h.sq||'?')+' sq ft · '+escapeHTML(h.beds||'?')+' bd · '+escapeHTML(h.stories||'?')+' story · '+(h.units>1?h.units+' units':'single family')+'</span><span class="minor">'+escapeHTML(h.note||'')+'</span><div class="inline"><button class="primary" data-act="render">Render plan</button><button data-act="place">Add to lot</button><button data-act="use">Footprint only</button>'+((typeof galleryFor==='function'&&galleryFor(h.id).length)?'<button data-act="gallery">Drawings ('+galleryFor(h.id).length+')</button>':'')+'<button data-act="project">Use in project</button>'+(h.mine?'<button data-act="delhome">Remove</button>':'')+'</div></div>'}).join('')||'<p class="minor">No homes match.</p>';
+ $('lsHomes').innerHTML=homes.map(h=>{const f=homeFit(h),k=Math.min(100/Math.max(h.w,h.d),60/Math.min(h.w,h.d)),pw=h.w*k,ph=h.d*k;return '<div class="homecard'+(s.lotMeta.home===h.id+' · '+h.name?' on':'')+'" data-id="'+escapeHTML(h.id)+'"><div class="bar"><span class="mono">'+escapeHTML(h.id)+'</span>'+tagHTML(f)+'</div>'+((typeof layoutThumb==='function'&&layoutThumb(h.id))||'<svg viewBox="0 0 120 80" width="120" height="80" aria-hidden="true"><rect x="'+(60-pw/2)+'" y="'+(40-ph/2)+'" width="'+pw+'" height="'+ph+'" fill="#e1ead6" stroke="#294e3a" stroke-width="1.5"/></svg>')+'<b>'+escapeHTML(h.name)+'</b><span>'+dim(h.w)+' × '+dim(h.d)+' · '+escapeHTML(h.sq||'?')+' sq ft · '+escapeHTML(h.beds||'?')+' bd · '+escapeHTML(h.stories||'?')+' story · '+(h.units>1?h.units+' units':'single family')+'</span><span class="minor">'+escapeHTML(h.note||'')+'</span><div class="inline"><button class="primary" data-act="place">Place on lot</button>'+((typeof galleryFor==='function'&&galleryFor(h.id).length)?'<button data-act="gallery">Drawings ('+galleryFor(h.id).length+')</button>':'')+'<button data-act="project">Use in project</button>'+(h.mine?'<button data-act="delhome">Remove</button>':'')+'</div></div>'}).join('')||'<p class="minor">No homes match.</p>';
 }
 function renderIntake(){
  const m=s.lotMeta;$('lsAddress').value=m.address||'';$('lsZoning').value=ZONES.includes(m.zoning)?m.zoning:'';$('lsForm').value=['N','TN'].includes(m.form)?m.form:m.form?'other':'';
@@ -1361,7 +1461,7 @@ function renderIntake(){
  $('lsRecord').innerHTML=rows.length?'<table>'+rows.map(r=>'<tr><th>'+escapeHTML(r[0])+'</th><td>'+escapeHTML(r[1])+'</td></tr>').join('')+'</table>':'<p class="minor">No Louisville record loaded. Type an address and press Pull from LOJIC. Nothing leaves your browser except the address query to LOJIC and the flood check to FEMA.</p>';
  $('lsApplyParcel').hidden=!m.estW;
  const links=[];const a=encodeURIComponent(m.address||'');links.push('<a target="_blank" rel="noopener" href="https://www.lojic.org/lojic-online">LOJIC Online map ↗</a>');links.push('<a target="_blank" rel="noopener" href="https://jeffersonpva.ky.gov/property-search/">Jefferson PVA search ↗</a>');links.push('<a target="_blank" rel="noopener" href="https://msc.fema.gov/portal/search?AddressQuery='+a+'">FEMA flood map ↗</a>');links.push('<a target="_blank" rel="noopener" href="https://codelibrary.amlegal.com/codes/louisvillemetro/latest/loukyldc/0-0-0-5529">LDC setback tables ↗</a>');if(m.lat)links.push('<a target="_blank" rel="noopener" href="https://www.google.com/maps/@?api=1&map_action=map&basemap=satellite&center='+m.lat+','+m.lon+'&zoom=19">Satellite view ↗</a>');$('lsLinks').innerHTML=links.join(' · ');
- const l=s.lot;$('lsLotLine').textContent=l?'Lot in Lot & site: '+l.w+' × '+l.d+' ft · setbacks '+l.front+'/'+l.left+'/'+l.right+'/'+l.rear+' · buildable '+buildable().join(' × ')+' ft · house '+s.w+' × '+s.d+' ft '+(fitOf(s.w,s.d)==='fits'?'fits':'does not fit as placed'):'No lot drawn yet. Pick a saved lot, apply a parcel, or type "lot is 60 x 150" in Projects.';
+ const l=s.lot;$('lsLotLine').textContent=l?'Lot in Lot & site: '+l.w+' × '+l.d+' ft · setbacks '+l.front+'/'+l.left+'/'+l.right+'/'+l.rear+' · buildable '+buildable().join(' × ')+' ft · '+lotHouseStatus():'No lot drawn yet. Pick a saved lot, apply a parcel, or type "lot is 60 x 150" in Projects.';
 }
 function renderChat(){const box=$('lsChat');box.innerHTML=s.chat.filter(m=>!m.text.startsWith('Lot assistant ready.')).map(m=>'<div class="msg '+m.who+'">'+escapeHTML(m.text)+'</div>').join('');$('lsClear').hidden=!box.childElementCount;box.scrollTop=box.scrollHeight;const last=[...s.chat].reverse().find(m=>m.who==='bot');$('drawReply').textContent=last?last.text:'';$('drawReply').hidden=!last}
 function renderLotStudio(){lsState();renderIntake();renderLots();renderHomes();renderChat()}
@@ -1380,7 +1480,7 @@ $('lsLots').onclick=e=>{const b=e.target.closest('button');if(!b)return;const ca
 $('lsHomes').onclick=e=>{const b=e.target.closest('button');if(!b)return;const card=b.closest('.homecard'),h=allHomes().find(x=>x.id===card.dataset.id);if(!h)return;if(b.dataset.act==='delhome'){s.homes=s.homes.filter(x=>x.id!==h.id);changed();return}if(b.dataset.act==='use')useHome(h,false);else renderHome(h,b.dataset.act==='place')};
 $('lsSearch').oninput=e=>{homeFilter=e.target.value;renderHomes()};
 $('lsFitOnly').onclick=()=>{fitOnly=!fitOnly;$('lsFitOnly').setAttribute('aria-pressed',fitOnly);renderHomes()};
-$('lsAddHome').onsubmit=e=>{e.preventDefault();const f=e.target,h={id:f.hid.value.trim().replace(/[^a-zA-Z0-9_-]/g,'-')||'MINE-'+(s.homes.length+1),name:f.hname.value.trim(),w:+f.hw.value,d:+f.hd.value,sq:f.hsq.value.trim(),beds:f.hbeds.value.trim(),stories:f.hstories.value.trim()||'1',units:+f.hunits.value||1,note:f.hnote.value.trim(),u:f.hurl.value.trim(),mine:true};if(!h.name||!(h.w>=8&&h.w<=200&&h.d>=8&&h.d<=200)){$('lsHomeErr').textContent='Give the home a name and 8–200 ft width and depth.';return}$('lsHomeErr').textContent='';if(allHomes().some(x=>x.id===h.id))h.id+='-'+uid().slice(-3);s.homes.unshift(h);f.reset();homeFilter='';$('lsSearch').value='';changed();say('bot','Saved '+h.name+' ('+h.w+' × '+h.d+' ft) to Saved homes. '+FIT_TEXT[fitOf(h.w,h.d)]+' on the current lot.')};
+$('lsAddHome').onsubmit=e=>{e.preventDefault();const f=e.target,h={id:f.hid.value.trim().replace(/[^a-zA-Z0-9_-]/g,'-')||'MINE-'+(s.homes.length+1),name:f.hname.value.trim(),w:+f.hw.value,d:+f.hd.value,sq:f.hsq.value.trim(),beds:f.hbeds.value.trim(),stories:f.hstories.value.trim()||'1',units:+f.hunits.value||1,note:f.hnote.value.trim(),u:f.hurl.value.trim(),mine:true};if(!h.name||!(h.w>=8&&h.w<=200&&h.d>=8&&h.d<=200)){$('lsHomeErr').textContent='Give the home a name and 8–200 ft width and depth.';return}$('lsHomeErr').textContent='';if(allHomes().some(x=>x.id===h.id))h.id+='-'+uid().slice(-3);s.homes.unshift(h);f.reset();homeFilter='';$('lsSearch').value='';changed();say('bot','Saved '+h.name+' ('+h.w+' × '+h.d+' ft) to Saved homes. '+FIT_TEXT[homeFit(h)]+' on the current lot.')};
 $('lsShrink').onclick=()=>{const r=resizeFootprint({delta:-100});if(r)say('bot',r)};$('lsGrow').onclick=()=>{const r=resizeFootprint({delta:100});if(r)say('bot',r)};$('lsSetSq').onclick=()=>{const v=+$('lsSq').value;if(v>=64){const r=resizeFootprint({target:v});if(r)say('bot',r)}};$('lsReview').onclick=()=>say('bot',suggestions());
 $('drawAskBtn').onclick=()=>{const v=$('drawAsk').value.trim();if(!v)return;$('drawAsk').value='';send(v)};$('drawAsk').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('drawAskBtn').click()}};
 // Hook into the engine: extend validation and redraw with every render.
@@ -1439,7 +1539,7 @@ function bestPlacement(v=s){const l=v.lot;if(!l)return null;const M=lotMask(l),P
  let minX=0,minY=0;for(const [x,y] of P.cond){minX=Math.min(minX,x);minY=Math.min(minY,y)}
  for(let y0=-minY;y0<=l.d;y0+=r){const ok=[];for(let x0=-minX;x0<=l.w;x0+=r)if(placementOK(M,x0,y0,P))ok.push(x0);if(ok.length)return [ok[Math.floor(ok.length/2)],y0]}
  return null}
-function placeBest(){const l=s.lot;if(!l)return 'No lot drawn yet.';const b=bestPlacement();if(!b)return 'This footprint does not fit anywhere inside the setbacks'+(l.poly?' of this lot shape':'')+'. Try Rotate house, a narrower plan, or a smaller footprint.';
+function placeBest(){if(s.project?.locked)return 'Lot locked. Unlock in Plan on lot first.';const l=s.lot;if(!l)return 'No lot drawn yet.';const b=bestPlacement();if(!b)return 'This footprint does not fit anywhere inside the setbacks'+(l.poly?' of this lot shape':'')+'. Try Rotate house, a narrower plan, or a smaller footprint.';
  l.x=ft2(b[0]);l.y=ft2(b[1]);saveLotInputs();changed();return 'Placed the house as close to the front setback as it fits: '+ft2(l.x)+' ft from the left line, '+ft2(l.y)+' ft back from the front line.'+porchNote()}
 function porchNote(){const l=s.lot;if(!l)return '';const P=housePieces();if(!P.porch.length)return '';const M=lotMask(l),out=clearancePorches(s,P.porch).filter(([x,y,w,h])=>!rectFree(M,l.x+x,l.y+y,w,h));return out.length?' '+out.length+' porch/deck area(s) sit inside a setback. Unenclosed porches may be allowed to encroach; confirm the LDC encroachment rule before relying on it.':''}
 function houseFits(){const l=s.lot;if(!l)return null;return placementOK(lotMask(l),l.x,l.y,housePieces())}
@@ -1748,13 +1848,15 @@ siteSheet=function(){const l=s.lot;if(!l)return _siteSheet();
  let runs='';for(let j=0;j<M.ny;j++){let i=0;while(i<M.nx){if(!M.m[j*M.nx+i]){i++;continue}let e=i;while(e<M.nx&&M.m[j*M.nx+e])e++;const [x,y]=P(i*M.r,(j+1)*M.r);runs+='M '+r2(x)+' '+r2(y)+' h '+r2((e-i)*M.r*k)+' v '+r2(M.r*k)+' h '+r2(-(e-i)*M.r*k)+' Z ';i=e}}
  svg+='<path d="'+runs+'" fill="#dfe8cf" stroke="none"/>';
  for(const e of M.edges){const [x,y]=P(...e.a),[X,Y]=P(...e.b);svg+='<text x="'+r2((x+X)/2)+'" y="'+r2((y+Y)/2-4)+'" font-size="9" text-anchor="middle" fill="#5e6e58">'+dim(e.len)+(e.sb?' · '+e.side+' '+e.sb+'′':'')+'</text>'}
- if(typeof currentFootprintFor==='function'&&!currentFootprintFor(s)){
+ if(typeof readyPlan==='function'?!readyPlan():typeof currentFootprintFor==='function'&&!currentFootprintFor(s)){
   svg+=yard2D(k);return {svg,msg:'Lot only · '+fmt(Math.abs(polyArea(poly)))+' ft². Select a home to check its placement.'}
  }
  const H=housePieces(),fits=placementOK(M,l.x,l.y,H);
+ svg+='<g class="refTrace">';
  for(const [x,y,w,h] of clearancePorches(s,H.porch)){const [px,py]=P(l.x+x,l.y+y+h);svg+='<rect x="'+r2(px)+'" y="'+r2(py)+'" width="'+r2(w*k)+'" height="'+r2(h*k)+'" fill="#d3e7ed" stroke="#6f9aa6"/>'}
  for(const [x,y,w,h] of H.cond){const [px,py]=P(l.x+x,l.y+y+h);svg+='<rect x="'+r2(px)+'" y="'+r2(py)+'" width="'+r2(w*k)+'" height="'+r2(h*k)+'" fill="'+(fits?'#bfd0b0':'#f0bfb0')+'" stroke="#294e3a" stroke-width=".8"/>'}
- svg+=label(a+l.w*k/2,b+22,'Front · '+(l.poly?'street side':dim(l.w)))+(l.poly?'':label(a+l.w*k/2,b-l.d*k-10,'Lot depth '+dim(l.d)));
+ svg+='</g>';
+ svg+=label(a+l.w*k/2,b+22,'Front · '+(l.poly?'street side':dim(l.w)))+(l.poly?'':label(a+l.w*k/2,b-l.d*k-20,'Lot depth '+dim(l.d)));
  const projection=projectionStudy(s);
  if(projection.envelope){
    const [x,y,w,h]=projection.envelope,[px,py]=P(x,y+h);
@@ -1853,7 +1955,7 @@ TOOLS.push(
  {name:'find_best_spot',description:'Move the house to the position closest to the front setback where the whole footprint (including L-shapes) sits inside the buildable area of the lot, centred side to side. Returns the position or why it does not fit.',execute(){return placeBest()}});
 function engineNote(){if(!s.layout)return 'Drawing engine: simple generator (one story, rectangular footprint 8-200 ft, 1-20 rooms in one or two rows with a 4 ft hall). Saved homes with digitized layouts render their real room layout instead.';const L=s.layout;return 'Drawing engine: digitized layout of '+L.id+' ('+(getLayoutRaw(L.id)?.src||'edited')+'), '+L.floors.length+' floor(s): '+L.floors.map((f,i)=>f.name+(i===(L.floor||0)?' [shown]':'')).join(', ')+'; '+(L.units>1?L.units+' units':'single family')+'. Use edit_layout to add, remove, rename or resize rooms; resize_footprint scales the whole layout proportionally.'+(s.lot?.poly?' Lot is irregular ('+s.lot.poly.length+' corners); fit checks use per-line setbacks.':'')}
 
-</script><script>const GALLERY_INDEX={"100381GHR":[{"f":"plans/100381GHR/01.jpg","label":"Exterior","kind":"ext"},{"f":"plans/100381GHR/02.jpg","label":"Interior","kind":"int"},{"f":"plans/100381GHR/03.jpg","label":"Interior","kind":"int"},{"f":"plans/100381GHR/04.jpg","label":"Interior","kind":"int"},{"f":"plans/100381GHR/05.jpg","label":"Elevation \u00b7 left","kind":"elev"},{"f":"plans/100381GHR/06.jpg","label":"Elevation \u00b7 right","kind":"elev"},{"f":"plans/100381GHR/07.jpg","label":"Elevation \u00b7 rear","kind":"elev"},{"f":"plans/100381GHR/08.png","label":"Floor plan \u00b7 main level","kind":"plan"}],"100322GHR":[{"f":"plans/100322GHR/01.jpg","label":"Exterior","kind":"ext"},{"f":"plans/100322GHR/02.jpg","label":"Elevation \u00b7 left","kind":"elev"},{"f":"plans/100322GHR/03.jpg","label":"Elevation \u00b7 rear","kind":"elev"},{"f":"plans/100322GHR/04.jpg","label":"Elevation \u00b7 right","kind":"elev"},{"f":"plans/100322GHR/05.png","label":"Floor plan \u00b7 main level","kind":"plan"},{"f":"plans/100322GHR/06.png","label":"Floor plan \u00b7 second level","kind":"plan"}],"100303GHR":[{"f":"plans/100303GHR/01.jpg","label":"Exterior","kind":"ext"},{"f":"plans/100303GHR/02.jpg","label":"Build photo","kind":"photo"},{"f":"plans/100303GHR/03.jpg","label":"Interior","kind":"int"},{"f":"plans/100303GHR/04.jpg","label":"Interior","kind":"int"},{"f":"plans/100303GHR/05.jpg","label":"Interior","kind":"int"},{"f":"plans/100303GHR/06.jpg","label":"Interior","kind":"int"},{"f":"plans/100303GHR/07.jpg","label":"Elevation \u00b7 front","kind":"elev"},{"f":"plans/100303GHR/08.jpg","label":"Elevation \u00b7 left","kind":"elev"},{"f":"plans/100303GHR/09.jpg","label":"Elevation \u00b7 rear","kind":"elev"},{"f":"plans/100303GHR/10.jpg","label":"Elevation \u00b7 right","kind":"elev"},{"f":"plans/100303GHR/11.png","label":"Floor plan \u00b7 main level","kind":"plan"}],"100354GHR":[{"f":"plans/100354GHR/01.jpg","label":"Exterior","kind":"ext"},{"f":"plans/100354GHR/02.png","label":"Floor plan \u00b7 main level","kind":"plan"},{"f":"plans/100354GHR/03.png","label":"Floor plan \u00b7 second level","kind":"plan"}],"100365GHR":[{"f":"plans/100365GHR/01.jpg","label":"Exterior","kind":"ext"},{"f":"plans/100365GHR/02.jpg","label":"Exterior","kind":"ext"},{"f":"plans/100365GHR/03.jpg","label":"Exterior","kind":"ext"},{"f":"plans/100365GHR/04.jpg","label":"Elevation \u00b7 left","kind":"elev"},{"f":"plans/100365GHR/05.jpg","label":"Elevation \u00b7 rear","kind":"elev"},{"f":"plans/100365GHR/06.jpg","label":"Elevation \u00b7 right","kind":"elev"},{"f":"plans/100365GHR/07.png","label":"Floor plan \u00b7 main level","kind":"plan"},{"f":"plans/100365GHR/08.png","label":"Floor plan \u00b7 second level","kind":"plan"}],"100329GHR":[{"f":"plans/100329GHR/01.jpg","label":"Exterior","kind":"ext"},{"f":"plans/100329GHR/02.jpg","label":"Exterior","kind":"ext"},{"f":"plans/100329GHR/03.jpg","label":"Elevation \u00b7 left","kind":"elev"},{"f":"plans/100329GHR/04.jpg","label":"Elevation \u00b7 rear","kind":"elev"},{"f":"plans/100329GHR/05.jpg","label":"Elevation \u00b7 right","kind":"elev"},{"f":"plans/100329GHR/06.png","label":"Floor plan \u00b7 main level","kind":"plan"},{"f":"plans/100329GHR/07.png","label":"Floor plan \u00b7 second level","kind":"plan"}],"38006LB":[{"f":"plans/38006LB/01.jpg","label":"Exterior","kind":"ext"},{"f":"plans/38006LB/02.jpg","label":"Exterior","kind":"ext"},{"f":"plans/38006LB/03.jpg","label":"Elevation \u00b7 rear","kind":"elev"},{"f":"plans/38006LB/04.png","label":"Floor plan \u00b7 main level","kind":"plan"},{"f":"plans/38006LB/05.png","label":"Floor plan \u00b7 second level","kind":"plan"}],"100307GHR":[{"f":"plans/100307GHR/01.jpg","label":"Exterior","kind":"ext"},{"f":"plans/100307GHR/02.jpg","label":"Elevation \u00b7 left","kind":"elev"},{"f":"plans/100307GHR/03.jpg","label":"Elevation \u00b7 rear","kind":"elev"},{"f":"plans/100307GHR/04.jpg","label":"Elevation \u00b7 right","kind":"elev"},{"f":"plans/100307GHR/05.png","label":"Floor plan \u00b7 main level","kind":"plan"},{"f":"plans/100307GHR/06.png","label":"Floor plan \u00b7 second level","kind":"plan"}],"100318GHR":[{"f":"plans/100318GHR/01.jpg","label":"Exterior","kind":"ext"},{"f":"plans/100318GHR/02.jpg","label":"Elevation \u00b7 left","kind":"elev"},{"f":"plans/100318GHR/03.jpg","label":"Elevation \u00b7 rear","kind":"elev"},{"f":"plans/100318GHR/04.jpg","label":"Elevation \u00b7 right","kind":"elev"},{"f":"plans/100318GHR/05.png","label":"Floor plan \u00b7 main level","kind":"plan"},{"f":"plans/100318GHR/06.png","label":"Floor plan \u00b7 second level","kind":"plan"}],"100317GHR":[{"f":"plans/100317GHR/01.jpg","label":"Exterior","kind":"ext"},{"f":"plans/100317GHR/02.jpg","label":"Exterior","kind":"ext"},{"f":"plans/100317GHR/03.jpg","label":"Exterior","kind":"ext"},{"f":"plans/100317GHR/04.jpg","label":"Elevation \u00b7 left","kind":"elev"},{"f":"plans/100317GHR/05.jpg","label":"Elevation \u00b7 rear","kind":"elev"},{"f":"plans/100317GHR/06.jpg","label":"Elevation \u00b7 right","kind":"elev"},{"f":"plans/100317GHR/07.png","label":"Floor plan \u00b7 main level","kind":"plan"},{"f":"plans/100317GHR/08.png","label":"Floor plan \u00b7 second level","kind":"plan"}],"100320GHR":[{"f":"plans/100320GHR/01.jpg","label":"Exterior","kind":"ext"},{"f":"plans/100320GHR/02.jpg","label":"Elevation \u00b7 left","kind":"elev"},{"f":"plans/100320GHR/03.jpg","label":"Elevation \u00b7 rear","kind":"elev"},{"f":"plans/100320GHR/04.jpg","label":"Elevation \u00b7 right","kind":"elev"},{"f":"plans/100320GHR/05.png","label":"Floor plan \u00b7 main level","kind":"plan"}],"85338MS":[{"f":"plans/85338MS/01.jpg","label":"Exterior","kind":"ext"},{"f":"plans/85338MS/02.jpg","label":"Exterior","kind":"ext"},{"f":"plans/85338MS/03.jpg","label":"Exterior","kind":"ext"},{"f":"plans/85338MS/04.jpg","label":"Elevation \u00b7 left","kind":"elev"},{"f":"plans/85338MS/05.jpg","label":"Elevation \u00b7 rear","kind":"elev"},{"f":"plans/85338MS/06.jpg","label":"Elevation \u00b7 right","kind":"elev"},{"f":"plans/85338MS/07.png","label":"Floor plan \u00b7 main level","kind":"plan"},{"f":"plans/85338MS/08.png","label":"Floor plan \u00b7 second level","kind":"plan"}],"420163WNT":[{"f":"plans/420163WNT/01.jpg","label":"Exterior","kind":"ext"},{"f":"plans/420163WNT/02.jpg","label":"Elevation \u00b7 front","kind":"elev"},{"f":"plans/420163WNT/03.jpg","label":"Elevation \u00b7 left","kind":"elev"},{"f":"plans/420163WNT/04.jpg","label":"Elevation \u00b7 rear","kind":"elev"},{"f":"plans/420163WNT/05.jpg","label":"Elevation \u00b7 right","kind":"elev"},{"f":"plans/420163WNT/06.png","label":"Floor plan \u00b7 main level","kind":"plan"}],"100310GHR":[{"f":"plans/100310GHR/01.jpg","label":"Exterior","kind":"ext"},{"f":"plans/100310GHR/02.jpg","label":"Exterior","kind":"ext"},{"f":"plans/100310GHR/03.jpg","label":"Elevation \u00b7 left","kind":"elev"},{"f":"plans/100310GHR/04.jpg","label":"Elevation \u00b7 rear","kind":"elev"},{"f":"plans/100310GHR/05.jpg","label":"Elevation \u00b7 right","kind":"elev"},{"f":"plans/100310GHR/06.png","label":"Floor plan \u00b7 main level","kind":"plan"}],"67838MG":[{"f":"plans/67838MG/01.jpg","label":"Exterior","kind":"ext"},{"f":"plans/67838MG/02.jpg","label":"Exterior","kind":"ext"},{"f":"plans/67838MG/03.jpg","label":"Exterior","kind":"ext"},{"f":"plans/67838MG/04.jpg","label":"Exterior","kind":"ext"},{"f":"plans/67838MG/05.jpg","label":"Elevation \u00b7 front","kind":"elev"},{"f":"plans/67838MG/06.jpg","label":"Elevation \u00b7 left","kind":"elev"},{"f":"plans/67838MG/07.jpg","label":"Elevation \u00b7 rear","kind":"elev"},{"f":"plans/67838MG/08.jpg","label":"Elevation \u00b7 right","kind":"elev"},{"f":"plans/67838MG/09.png","label":"Floor plan \u00b7 main level","kind":"plan"},{"f":"plans/67838MG/10.png","label":"Floor plan \u00b7 second level","kind":"plan"}],"100324GHR":[{"f":"plans/100324GHR/01.jpg","label":"Exterior","kind":"ext"},{"f":"plans/100324GHR/02.jpg","label":"Exterior","kind":"ext"},{"f":"plans/100324GHR/03.jpg","label":"Exterior","kind":"ext"},{"f":"plans/100324GHR/04.jpg","label":"Build photo","kind":"photo"},{"f":"plans/100324GHR/05.jpg","label":"Build photo","kind":"photo"},{"f":"plans/100324GHR/06.jpg","label":"Interior","kind":"int"},{"f":"plans/100324GHR/07.jpg","label":"Interior","kind":"int"},{"f":"plans/100324GHR/08.jpg","label":"Elevation \u00b7 left","kind":"elev"},{"f":"plans/100324GHR/09.jpg","label":"Elevation \u00b7 rear","kind":"elev"},{"f":"plans/100324GHR/10.jpg","label":"Elevation \u00b7 right","kind":"elev"},{"f":"plans/100324GHR/11.png","label":"Floor plan \u00b7 main level","kind":"plan"}],"680677VR":[{"f":"plans/680677VR/01.jpg","label":"Exterior","kind":"ext"},{"f":"plans/680677VR/02.jpg","label":"Elevation \u00b7 front","kind":"elev"},{"f":"plans/680677VR/03.jpg","label":"Elevation \u00b7 rear","kind":"elev"},{"f":"plans/680677VR/04.jpg","label":"Elevation \u00b7 left","kind":"elev"},{"f":"plans/680677VR/05.jpg","label":"Elevation \u00b7 right","kind":"elev"},{"f":"plans/680677VR/06.png","label":"Floor plan \u00b7 main level","kind":"plan"}],"420007WNT":[{"f":"plans/420007WNT/01.jpg","label":"Exterior","kind":"ext"},{"f":"plans/420007WNT/02.jpg","label":"Elevation \u00b7 front","kind":"elev"},{"f":"plans/420007WNT/03.jpg","label":"Elevation \u00b7 left","kind":"elev"},{"f":"plans/420007WNT/04.jpg","label":"Elevation \u00b7 rear","kind":"elev"},{"f":"plans/420007WNT/05.jpg","label":"Elevation \u00b7 right","kind":"elev"},{"f":"plans/420007WNT/06.png","label":"Floor plan \u00b7 main level","kind":"plan"}],"267104SPK":[{"f":"plans/267104SPK/01.jpg","label":"Exterior","kind":"ext"},{"f":"plans/267104SPK/02.jpg","label":"Exterior","kind":"ext"},{"f":"plans/267104SPK/03.jpg","label":"Exterior","kind":"ext"},{"f":"plans/267104SPK/04.jpg","label":"Exterior","kind":"ext"},{"f":"plans/267104SPK/05.png","label":"Floor plan \u00b7 main level","kind":"plan"}],"46434LA":[{"f":"plans/46434LA/01.jpg","label":"Exterior","kind":"ext"},{"f":"plans/46434LA/02.jpg","label":"Aerial render","kind":"ext"},{"f":"plans/46434LA/03.jpg","label":"Exterior","kind":"ext"},{"f":"plans/46434LA/04.jpg","label":"Exterior","kind":"ext"},{"f":"plans/46434LA/05.png","label":"Floor plan \u00b7 main level","kind":"plan"},{"f":"plans/46434LA/06.png","label":"Floor plan \u00b7 second level","kind":"plan"}],"430823SNG":[{"f":"plans/430823SNG/01.jpg","label":"Exterior","kind":"ext"},{"f":"plans/430823SNG/02.jpg","label":"Exterior","kind":"ext"},{"f":"plans/430823SNG/03.jpg","label":"Exterior","kind":"ext"},{"f":"plans/430823SNG/04.jpg","label":"Exterior","kind":"ext"},{"f":"plans/430823SNG/05.jpg","label":"Exterior","kind":"ext"},{"f":"plans/430823SNG/06.jpg","label":"Exterior","kind":"ext"},{"f":"plans/430823SNG/07.jpg","label":"Exterior","kind":"ext"},{"f":"plans/430823SNG/08.jpg","label":"Exterior","kind":"ext"},{"f":"plans/430823SNG/09.jpg","label":"Exterior","kind":"ext"},{"f":"plans/430823SNG/10.jpg","label":"Exterior","kind":"ext"},{"f":"plans/430823SNG/11.jpg","label":"Elevation \u00b7 front","kind":"elev"},{"f":"plans/430823SNG/12.jpg","label":"Elevation \u00b7 left","kind":"elev"},{"f":"plans/430823SNG/13.jpg","label":"Elevation \u00b7 rear","kind":"elev"},{"f":"plans/430823SNG/14.jpg","label":"Elevation \u00b7 right","kind":"elev"},{"f":"plans/430823SNG/15.png","label":"Floor plan \u00b7 main level","kind":"plan"},{"f":"plans/430823SNG/16.png","label":"Floor plan \u00b7 second level","kind":"plan"}],"677000NWL":[{"f":"plans/677000NWL/01.jpg","label":"Exterior","kind":"ext"},{"f":"plans/677000NWL/02.jpg","label":"Exterior","kind":"ext"},{"f":"plans/677000NWL/03.jpg","label":"Exterior","kind":"ext"},{"f":"plans/677000NWL/04.jpg","label":"Exterior","kind":"ext"},{"f":"plans/677000NWL/05.jpg","label":"Elevation \u00b7 front","kind":"elev"},{"f":"plans/677000NWL/06.jpg","label":"Elevation \u00b7 left","kind":"elev"},{"f":"plans/677000NWL/07.jpg","label":"Elevation \u00b7 rear","kind":"elev"},{"f":"plans/677000NWL/08.jpg","label":"Elevation \u00b7 right","kind":"elev"},{"f":"plans/677000NWL/09.png","label":"Floor plan \u00b7 main level","kind":"plan"}],"865001SHW":[{"f":"plans/865001SHW/01.jpg","label":"Exterior","kind":"ext"},{"f":"plans/865001SHW/02.jpg","label":"Exterior","kind":"ext"},{"f":"plans/865001SHW/03.jpg","label":"Exterior","kind":"ext"},{"f":"plans/865001SHW/04.jpg","label":"Exterior","kind":"ext"},{"f":"plans/865001SHW/05.jpg","label":"Exterior","kind":"ext"},{"f":"plans/865001SHW/06.jpg","label":"Exterior","kind":"ext"},{"f":"plans/865001SHW/07.jpg","label":"Interior","kind":"int"},{"f":"plans/865001SHW/08.jpg","label":"Interior","kind":"int"},{"f":"plans/865001SHW/09.jpg","label":"Interior","kind":"int"},{"f":"plans/865001SHW/10.jpg","label":"Interior","kind":"int"},{"f":"plans/865001SHW/11.png","label":"Floor plan \u00b7 main level","kind":"plan"}],"405072FDC":[{"f":"plans/405072FDC/01.jpg","label":"Exterior","kind":"ext"},{"f":"plans/405072FDC/02.jpg","label":"Exterior","kind":"ext"},{"f":"plans/405072FDC/03.jpg","label":"Exterior","kind":"ext"},{"f":"plans/405072FDC/04.jpg","label":"Elevation \u00b7 front","kind":"elev"},{"f":"plans/405072FDC/05.jpg","label":"Elevation \u00b7 left","kind":"elev"},{"f":"plans/405072FDC/06.jpg","label":"Elevation \u00b7 rear","kind":"elev"},{"f":"plans/405072FDC/07.jpg","label":"Elevation \u00b7 right","kind":"elev"},{"f":"plans/405072FDC/08.png","label":"Floor plan \u00b7 main level","kind":"plan"}],"420116WNT":[{"f":"plans/420116WNT/01.jpg","label":"Exterior","kind":"ext"},{"f":"plans/420116WNT/02.jpg","label":"Elevation \u00b7 front","kind":"elev"},{"f":"plans/420116WNT/03.jpg","label":"Elevation \u00b7 left","kind":"elev"},{"f":"plans/420116WNT/04.jpg","label":"Elevation \u00b7 rear","kind":"elev"},{"f":"plans/420116WNT/05.jpg","label":"Elevation \u00b7 right","kind":"elev"},{"f":"plans/420116WNT/06.png","label":"Floor plan \u00b7 main level","kind":"plan"}],"421038HFC":[{"f":"plans/421038HFC/01.jpg","label":"Exterior","kind":"ext"},{"f":"plans/421038HFC/02.png","label":"Floor plan \u00b7 main level","kind":"plan"}],"25039DH":[{"f":"plans/25039DH/01.jpg","label":"Exterior","kind":"ext"},{"f":"plans/25039DH/02.jpg","label":"Exterior","kind":"ext"},{"f":"plans/25039DH/03.jpg","label":"Elevation \u00b7 front","kind":"elev"},{"f":"plans/25039DH/04.jpg","label":"Build photo","kind":"photo"},{"f":"plans/25039DH/05.jpg","label":"Build photo","kind":"photo"},{"f":"plans/25039DH/06.jpg","label":"Build photo","kind":"photo"},{"f":"plans/25039DH/07.jpg","label":"Build photo","kind":"photo"},{"f":"plans/25039DH/08.jpg","label":"Build photo","kind":"photo"},{"f":"plans/25039DH/09.jpg","label":"Build photo","kind":"photo"},{"f":"plans/25039DH/10.jpg","label":"Build photo","kind":"photo"},{"f":"plans/25039DH/11.jpg","label":"Build photo","kind":"photo"},{"f":"plans/25039DH/12.jpg","label":"Build photo","kind":"photo"},{"f":"plans/25039DH/13.jpg","label":"Build photo","kind":"photo"},{"f":"plans/25039DH/14.jpg","label":"Build photo","kind":"photo"},{"f":"plans/25039DH/15.jpg","label":"Build photo","kind":"photo"},{"f":"plans/25039DH/16.jpg","label":"Build photo","kind":"photo"},{"f":"plans/25039DH/17.jpg","label":"Build photo","kind":"photo"},{"f":"plans/25039DH/18.jpg","label":"Build photo","kind":"photo"},{"f":"plans/25039DH/19.jpg","label":"Build photo","kind":"photo"},{"f":"plans/25039DH/20.jpg","label":"Build photo","kind":"photo"},{"f":"plans/25039DH/21.jpg","label":"Build photo","kind":"photo"},{"f":"plans/25039DH/22.jpg","label":"Build photo","kind":"photo"},{"f":"plans/25039DH/23.jpg","label":"Build photo","kind":"photo"},{"f":"plans/25039DH/24.jpg","label":"Build photo","kind":"photo"},{"f":"plans/25039DH/25.jpg","label":"Build photo","kind":"photo"},{"f":"plans/25039DH/26.jpg","label":"Build photo","kind":"photo"},{"f":"plans/25039DH/27.jpg","label":"Build photo","kind":"photo"},{"f":"plans/25039DH/28.png","label":"Floor plan \u00b7 main level","kind":"plan"}],"421024HFC":[{"f":"plans/421024HFC/01.jpg","label":"Exterior","kind":"ext"},{"f":"plans/421024HFC/02.jpg","label":"Elevation \u00b7 front","kind":"elev"},{"f":"plans/421024HFC/03.jpg","label":"Elevation \u00b7 left","kind":"elev"},{"f":"plans/421024HFC/04.jpg","label":"Elevation \u00b7 right","kind":"elev"},{"f":"plans/421024HFC/05.jpg","label":"Elevation \u00b7 rear","kind":"elev"},{"f":"plans/421024HFC/06.png","label":"Floor plan \u00b7 main level","kind":"plan"}],"12727MA":[{"f":"plans/12727MA/01.jpg","label":"Exterior","kind":"ext"},{"f":"plans/12727MA/02.jpg","label":"Elevation \u00b7 rear","kind":"elev"},{"f":"plans/12727MA/03.png","label":"Floor plan \u00b7 main level","kind":"plan"},{"f":"plans/12727MA/04.png","label":"Basement stair plan","kind":"plan"}],"380025ASH":[{"f":"plans/380025ASH/01.jpg","label":"Exterior","kind":"ext"},{"f":"plans/380025ASH/02.jpg","label":"Elevation \u00b7 front","kind":"elev"},{"f":"plans/380025ASH/03.jpg","label":"Elevation \u00b7 left","kind":"elev"},{"f":"plans/380025ASH/04.jpg","label":"Elevation \u00b7 rear","kind":"elev"},{"f":"plans/380025ASH/05.jpg","label":"Elevation \u00b7 right","kind":"elev"},{"f":"plans/380025ASH/06.png","label":"Floor plan \u00b7 main level","kind":"plan"}],"421010HFC":[{"f":"plans/421010HFC/01.jpg","label":"Exterior","kind":"ext"},{"f":"plans/421010HFC/02.jpg","label":"Exterior","kind":"ext"},{"f":"plans/421010HFC/03.jpg","label":"Elevation \u00b7 front","kind":"elev"},{"f":"plans/421010HFC/04.jpg","label":"Elevation \u00b7 left","kind":"elev"},{"f":"plans/421010HFC/05.jpg","label":"Elevation \u00b7 rear","kind":"elev"},{"f":"plans/421010HFC/06.jpg","label":"Elevation \u00b7 right","kind":"elev"},{"f":"plans/421010HFC/07.png","label":"Floor plan \u00b7 main level","kind":"plan"}],"85384MS":[{"f":"plans/85384MS/01.jpg","label":"Exterior","kind":"ext"},{"f":"plans/85384MS/02.png","label":"Floor plan \u00b7 main level","kind":"plan"},{"f":"plans/85384MS/03.png","label":"Floor plan \u00b7 second level","kind":"plan"}],"85375MS":[{"f":"plans/85375MS/01.jpg","label":"Exterior","kind":"ext"},{"f":"plans/85375MS/02.png","label":"Floor plan \u00b7 main level","kind":"plan"},{"f":"plans/85375MS/03.png","label":"Floor plan \u00b7 second level","kind":"plan"},{"f":"plans/85375MS/04.png","label":"Floor plan \u00b7 third level","kind":"plan"}],"85379MS":[{"f":"plans/85379MS/01.jpg","label":"Exterior","kind":"ext"},{"f":"plans/85379MS/02.png","label":"Floor plan \u00b7 main level","kind":"plan"},{"f":"plans/85379MS/03.png","label":"Floor plan \u00b7 second level","kind":"plan"},{"f":"plans/85379MS/04.png","label":"Floor plan \u00b7 third level","kind":"plan"}],"52535WM":[{"f":"plans/52535WM/01.jpg","label":"Exterior","kind":"ext"},{"f":"plans/52535WM/02.jpg","label":"Exterior","kind":"ext"},{"f":"plans/52535WM/03.jpg","label":"Exterior","kind":"ext"},{"f":"plans/52535WM/04.jpg","label":"Exterior","kind":"ext"},{"f":"plans/52535WM/05.jpg","label":"Exterior","kind":"ext"},{"f":"plans/52535WM/06.jpg","label":"Exterior","kind":"ext"},{"f":"plans/52535WM/07.jpg","label":"Exterior","kind":"ext"},{"f":"plans/52535WM/08.jpg","label":"Exterior","kind":"ext"},{"f":"plans/52535WM/09.jpg","label":"Interior","kind":"int"},{"f":"plans/52535WM/10.jpg","label":"Interior","kind":"int"},{"f":"plans/52535WM/11.jpg","label":"Interior","kind":"int"},{"f":"plans/52535WM/12.jpg","label":"Interior","kind":"int"},{"f":"plans/52535WM/13.jpg","label":"Interior","kind":"int"},{"f":"plans/52535WM/14.jpg","label":"Interior","kind":"int"},{"f":"plans/52535WM/15.png","label":"Floor plan \u00b7 main level","kind":"plan"}],"680684VR":[{"f":"plans/680684VR/01.jpg","label":"Exterior","kind":"ext"},{"f":"plans/680684VR/02.jpg","label":"Elevation \u00b7 front","kind":"elev"},{"f":"plans/680684VR/03.jpg","label":"Elevation \u00b7 left","kind":"elev"},{"f":"plans/680684VR/04.jpg","label":"Elevation \u00b7 rear","kind":"elev"},{"f":"plans/680684VR/05.jpg","label":"Elevation \u00b7 right","kind":"elev"},{"f":"plans/680684VR/06.png","label":"Floor plan \u00b7 main level","kind":"plan"}],"420145WNT":[{"f":"plans/420145WNT/01.jpg","label":"Exterior","kind":"ext"},{"f":"plans/420145WNT/02.jpg","label":"Elevation \u00b7 front","kind":"elev"},{"f":"plans/420145WNT/03.jpg","label":"Elevation \u00b7 left","kind":"elev"},{"f":"plans/420145WNT/04.jpg","label":"Elevation \u00b7 rear","kind":"elev"},{"f":"plans/420145WNT/05.jpg","label":"Elevation \u00b7 right","kind":"elev"},{"f":"plans/420145WNT/06.png","label":"Floor plan \u00b7 main level","kind":"plan"}],"52401WM":[{"f":"plans/52401WM/01.jpg","label":"Exterior","kind":"ext"},{"f":"plans/52401WM/02.jpg","label":"Exterior","kind":"ext"},{"f":"plans/52401WM/03.jpg","label":"Exterior","kind":"ext"},{"f":"plans/52401WM/04.jpg","label":"Exterior","kind":"ext"},{"f":"plans/52401WM/05.jpg","label":"Exterior","kind":"ext"},{"f":"plans/52401WM/06.jpg","label":"Exterior","kind":"ext"},{"f":"plans/52401WM/07.jpg","label":"Exterior","kind":"ext"},{"f":"plans/52401WM/08.jpg","label":"Exterior","kind":"ext"},{"f":"plans/52401WM/09.png","label":"Floor plan \u00b7 main level","kind":"plan"}],"52375WM":[{"f":"plans/52375WM/01.jpg","label":"Exterior","kind":"ext"},{"f":"plans/52375WM/02.jpg","label":"Exterior","kind":"ext"},{"f":"plans/52375WM/03.jpg","label":"Exterior","kind":"ext"},{"f":"plans/52375WM/04.jpg","label":"Exterior","kind":"ext"},{"f":"plans/52375WM/05.jpg","label":"Exterior","kind":"ext"},{"f":"plans/52375WM/06.jpg","label":"Exterior","kind":"ext"},{"f":"plans/52375WM/07.jpg","label":"Exterior","kind":"ext"},{"f":"plans/52375WM/08.jpg","label":"Exterior","kind":"ext"},{"f":"plans/52375WM/09.png","label":"Floor plan \u00b7 main level","kind":"plan"}]};
+</script><script>const GALLERY_INDEX={"100381GHR":[{"f":"plans/100381GHR/01.jpg","label":"Exterior","kind":"ext"},{"f":"plans/100381GHR/02.jpg","label":"Interior","kind":"int"},{"f":"plans/100381GHR/03.jpg","label":"Interior","kind":"int"},{"f":"plans/100381GHR/04.jpg","label":"Interior","kind":"int"},{"f":"plans/100381GHR/05.jpg","label":"Elevation \u00b7 left","kind":"elev"},{"f":"plans/100381GHR/06.jpg","label":"Elevation \u00b7 right","kind":"elev"},{"f":"plans/100381GHR/07.jpg","label":"Elevation \u00b7 rear","kind":"elev"},{"f":"plans/100381GHR/08.png","label":"Floor plan \u00b7 main level","kind":"plan"}],"100322GHR":[{"f":"plans/100322GHR/01.jpg","label":"Exterior","kind":"ext"},{"f":"plans/100322GHR/02.jpg","label":"Elevation \u00b7 left","kind":"elev"},{"f":"plans/100322GHR/03.jpg","label":"Elevation \u00b7 rear","kind":"elev"},{"f":"plans/100322GHR/04.jpg","label":"Elevation \u00b7 right","kind":"elev"},{"f":"plans/100322GHR/05.png","label":"Floor plan \u00b7 main level","kind":"plan"},{"f":"plans/100322GHR/06.png","label":"Floor plan \u00b7 second level","kind":"plan"}],"100303GHR":[{"f":"plans/100303GHR/01.jpg","label":"Exterior","kind":"ext"},{"f":"plans/100303GHR/02.jpg","label":"Build photo","kind":"photo"},{"f":"plans/100303GHR/03.jpg","label":"Interior","kind":"int"},{"f":"plans/100303GHR/04.jpg","label":"Interior","kind":"int"},{"f":"plans/100303GHR/05.jpg","label":"Interior","kind":"int"},{"f":"plans/100303GHR/06.jpg","label":"Interior","kind":"int"},{"f":"plans/100303GHR/07.jpg","label":"Elevation \u00b7 front","kind":"elev"},{"f":"plans/100303GHR/08.jpg","label":"Elevation \u00b7 left","kind":"elev"},{"f":"plans/100303GHR/09.jpg","label":"Elevation \u00b7 rear","kind":"elev"},{"f":"plans/100303GHR/10.jpg","label":"Elevation \u00b7 right","kind":"elev"},{"f":"plans/100303GHR/11.png","label":"Floor plan \u00b7 main level","kind":"plan"}],"100354GHR":[{"f":"plans/100354GHR/01.jpg","label":"Exterior","kind":"ext"},{"f":"plans/100354GHR/02.png","label":"Floor plan \u00b7 main level","kind":"plan"},{"f":"plans/100354GHR/03.png","label":"Floor plan \u00b7 second level","kind":"plan"}],"100365GHR":[{"f":"plans/100365GHR/01.jpg","label":"Exterior","kind":"ext"},{"f":"plans/100365GHR/02.jpg","label":"Exterior","kind":"ext"},{"f":"plans/100365GHR/03.jpg","label":"Exterior","kind":"ext"},{"f":"plans/100365GHR/04.jpg","label":"Elevation \u00b7 left","kind":"elev"},{"f":"plans/100365GHR/05.jpg","label":"Elevation \u00b7 rear","kind":"elev"},{"f":"plans/100365GHR/06.jpg","label":"Elevation \u00b7 right","kind":"elev"},{"f":"plans/100365GHR/07.png","label":"Floor plan \u00b7 main level","kind":"plan"},{"f":"plans/100365GHR/08.png","label":"Floor plan \u00b7 second level","kind":"plan"}],"100329GHR":[{"f":"plans/100329GHR/01.jpg","label":"Exterior","kind":"ext"},{"f":"plans/100329GHR/02.jpg","label":"Exterior","kind":"ext"},{"f":"plans/100329GHR/03.jpg","label":"Elevation \u00b7 left","kind":"elev"},{"f":"plans/100329GHR/04.jpg","label":"Elevation \u00b7 rear","kind":"elev"},{"f":"plans/100329GHR/05.jpg","label":"Elevation \u00b7 right","kind":"elev"},{"f":"plans/100329GHR/06.png","label":"Floor plan \u00b7 main level","kind":"plan"},{"f":"plans/100329GHR/07.png","label":"Floor plan \u00b7 second level","kind":"plan"}],"38006LB":[{"f":"plans/38006LB/01.jpg","label":"Exterior","kind":"ext"},{"f":"plans/38006LB/02.jpg","label":"Exterior","kind":"ext"},{"f":"plans/38006LB/03.jpg","label":"Elevation \u00b7 rear","kind":"elev"},{"f":"plans/38006LB/04.png","label":"Floor plan \u00b7 main level","kind":"plan"},{"f":"plans/38006LB/05.png","label":"Floor plan \u00b7 second level","kind":"plan"}],"100307GHR":[{"f":"plans/100307GHR/01.jpg","label":"Exterior","kind":"ext"},{"f":"plans/100307GHR/02.jpg","label":"Elevation \u00b7 left","kind":"elev"},{"f":"plans/100307GHR/03.jpg","label":"Elevation \u00b7 rear","kind":"elev"},{"f":"plans/100307GHR/04.jpg","label":"Elevation \u00b7 right","kind":"elev"},{"f":"plans/100307GHR/05.png","label":"Floor plan \u00b7 main level","kind":"plan"},{"f":"plans/100307GHR/06.png","label":"Floor plan \u00b7 second level","kind":"plan"}],"100318GHR":[{"f":"plans/100318GHR/01.jpg","label":"Exterior","kind":"ext"},{"f":"plans/100318GHR/02.jpg","label":"Elevation \u00b7 left","kind":"elev"},{"f":"plans/100318GHR/03.jpg","label":"Elevation \u00b7 rear","kind":"elev"},{"f":"plans/100318GHR/04.jpg","label":"Elevation \u00b7 right","kind":"elev"},{"f":"plans/100318GHR/05.png","label":"Floor plan \u00b7 main level","kind":"plan"},{"f":"plans/100318GHR/06.png","label":"Floor plan \u00b7 second level","kind":"plan"}],"100317GHR":[{"f":"plans/100317GHR/01.jpg","label":"Exterior","kind":"ext"},{"f":"plans/100317GHR/02.jpg","label":"Exterior","kind":"ext"},{"f":"plans/100317GHR/03.jpg","label":"Exterior","kind":"ext"},{"f":"plans/100317GHR/04.jpg","label":"Elevation \u00b7 left","kind":"elev"},{"f":"plans/100317GHR/05.jpg","label":"Elevation \u00b7 rear","kind":"elev"},{"f":"plans/100317GHR/06.jpg","label":"Elevation \u00b7 right","kind":"elev"},{"f":"plans/100317GHR/07.png","label":"Floor plan \u00b7 main level","kind":"plan"},{"f":"plans/100317GHR/08.png","label":"Floor plan \u00b7 second level","kind":"plan"}],"100320GHR":[{"f":"plans/100320GHR/01.jpg","label":"Exterior","kind":"ext"},{"f":"plans/100320GHR/02.jpg","label":"Elevation \u00b7 left","kind":"elev"},{"f":"plans/100320GHR/03.jpg","label":"Elevation \u00b7 rear","kind":"elev"},{"f":"plans/100320GHR/04.jpg","label":"Elevation \u00b7 right","kind":"elev"},{"f":"plans/100320GHR/05.png","label":"Floor plan \u00b7 main level","kind":"plan"}],"85338MS":[{"f":"plans/85338MS/01.jpg","label":"Exterior","kind":"ext"},{"f":"plans/85338MS/02.jpg","label":"Exterior","kind":"ext"},{"f":"plans/85338MS/03.jpg","label":"Exterior","kind":"ext"},{"f":"plans/85338MS/04.jpg","label":"Elevation \u00b7 left","kind":"elev"},{"f":"plans/85338MS/05.jpg","label":"Elevation \u00b7 rear","kind":"elev"},{"f":"plans/85338MS/06.jpg","label":"Elevation \u00b7 right","kind":"elev"},{"f":"plans/85338MS/07.png","label":"Floor plan \u00b7 main level","kind":"plan"},{"f":"plans/85338MS/08.png","label":"Floor plan \u00b7 second level","kind":"plan"}],"420163WNT":[{"f":"plans/420163WNT/01.jpg","label":"Exterior","kind":"ext"},{"f":"plans/420163WNT/02.jpg","label":"Elevation \u00b7 front","kind":"elev"},{"f":"plans/420163WNT/03.jpg","label":"Elevation \u00b7 left","kind":"elev"},{"f":"plans/420163WNT/04.jpg","label":"Elevation \u00b7 rear","kind":"elev"},{"f":"plans/420163WNT/05.jpg","label":"Elevation \u00b7 right","kind":"elev"},{"f":"plans/420163WNT/06.png","label":"Floor plan \u00b7 main level","kind":"plan"}],"100310GHR":[{"f":"plans/100310GHR/01.jpg","label":"Exterior","kind":"ext"},{"f":"plans/100310GHR/02.jpg","label":"Exterior","kind":"ext"},{"f":"plans/100310GHR/03.jpg","label":"Elevation \u00b7 left","kind":"elev"},{"f":"plans/100310GHR/04.jpg","label":"Elevation \u00b7 rear","kind":"elev"},{"f":"plans/100310GHR/05.jpg","label":"Elevation \u00b7 right","kind":"elev"},{"f":"plans/100310GHR/06.png","label":"Floor plan \u00b7 main level","kind":"plan"}],"67838MG":[{"f":"plans/67838MG/01.jpg","label":"Exterior","kind":"ext"},{"f":"plans/67838MG/02.jpg","label":"Exterior","kind":"ext"},{"f":"plans/67838MG/03.jpg","label":"Exterior","kind":"ext"},{"f":"plans/67838MG/04.jpg","label":"Exterior","kind":"ext"},{"f":"plans/67838MG/05.jpg","label":"Elevation \u00b7 front","kind":"elev"},{"f":"plans/67838MG/06.jpg","label":"Elevation \u00b7 left","kind":"elev"},{"f":"plans/67838MG/07.jpg","label":"Elevation \u00b7 rear","kind":"elev"},{"f":"plans/67838MG/08.jpg","label":"Elevation \u00b7 right","kind":"elev"},{"f":"plans/67838MG/09.png","label":"Floor plan \u00b7 main level","kind":"plan"},{"f":"plans/67838MG/10.png","label":"Floor plan \u00b7 second level","kind":"plan"}],"100324GHR":[{"f":"plans/100324GHR/01.jpg","label":"Exterior","kind":"ext"},{"f":"plans/100324GHR/02.jpg","label":"Exterior","kind":"ext"},{"f":"plans/100324GHR/03.jpg","label":"Exterior","kind":"ext"},{"f":"plans/100324GHR/04.jpg","label":"Build photo","kind":"photo"},{"f":"plans/100324GHR/05.jpg","label":"Build photo","kind":"photo"},{"f":"plans/100324GHR/06.jpg","label":"Interior","kind":"int"},{"f":"plans/100324GHR/07.jpg","label":"Interior","kind":"int"},{"f":"plans/100324GHR/08.jpg","label":"Elevation \u00b7 left","kind":"elev"},{"f":"plans/100324GHR/09.jpg","label":"Elevation \u00b7 rear","kind":"elev"},{"f":"plans/100324GHR/10.jpg","label":"Elevation \u00b7 right","kind":"elev"},{"f":"plans/100324GHR/11.png","label":"Floor plan \u00b7 main level","kind":"plan"}],"680677VR":[{"f":"plans/680677VR/01.jpg","label":"Exterior","kind":"ext"},{"f":"plans/680677VR/02.jpg","label":"Elevation \u00b7 front","kind":"elev"},{"f":"plans/680677VR/03.jpg","label":"Elevation \u00b7 rear","kind":"elev"},{"f":"plans/680677VR/04.jpg","label":"Elevation \u00b7 left","kind":"elev"},{"f":"plans/680677VR/05.jpg","label":"Elevation \u00b7 right","kind":"elev"},{"f":"plans/680677VR/06.png","label":"Floor plan \u00b7 main level","kind":"plan"}],"420007WNT":[{"f":"plans/420007WNT/01.jpg","label":"Exterior","kind":"ext"},{"f":"plans/420007WNT/02.jpg","label":"Elevation \u00b7 front","kind":"elev"},{"f":"plans/420007WNT/03.jpg","label":"Elevation \u00b7 left","kind":"elev"},{"f":"plans/420007WNT/04.jpg","label":"Elevation \u00b7 rear","kind":"elev"},{"f":"plans/420007WNT/05.jpg","label":"Elevation \u00b7 right","kind":"elev"},{"f":"plans/420007WNT/06.png","label":"Floor plan \u00b7 main level","kind":"plan"}],"267104SPK":[{"f":"plans/267104SPK/01.jpg","label":"Exterior","kind":"ext"},{"f":"plans/267104SPK/02.jpg","label":"Exterior","kind":"ext"},{"f":"plans/267104SPK/03.jpg","label":"Exterior","kind":"ext"},{"f":"plans/267104SPK/04.jpg","label":"Exterior","kind":"ext"},{"f":"plans/267104SPK/05.png","label":"Floor plan \u00b7 main level","kind":"plan"}],"46434LA":[{"f":"plans/46434LA/01.jpg","label":"Exterior","kind":"ext"},{"f":"plans/46434LA/02.jpg","label":"Aerial render","kind":"ext"},{"f":"plans/46434LA/03.jpg","label":"Exterior","kind":"ext"},{"f":"plans/46434LA/04.jpg","label":"Exterior","kind":"ext"},{"f":"plans/46434LA/05.png","label":"Floor plan \u00b7 main level","kind":"plan"},{"f":"plans/46434LA/06.png","label":"Floor plan \u00b7 second level","kind":"plan"}],"430823SNG":[{"f":"plans/430823SNG/01.jpg","label":"Exterior","kind":"ext"},{"f":"plans/430823SNG/02.jpg","label":"Interior","kind":"int"},{"f":"plans/430823SNG/03.jpg","label":"Interior","kind":"int"},{"f":"plans/430823SNG/04.jpg","label":"Interior","kind":"int"},{"f":"plans/430823SNG/05.jpg","label":"Interior","kind":"int"},{"f":"plans/430823SNG/06.jpg","label":"Interior","kind":"int"},{"f":"plans/430823SNG/07.jpg","label":"Interior","kind":"int"},{"f":"plans/430823SNG/08.jpg","label":"Interior","kind":"int"},{"f":"plans/430823SNG/09.jpg","label":"Interior","kind":"int"},{"f":"plans/430823SNG/10.jpg","label":"Interior","kind":"int"},{"f":"plans/430823SNG/11.jpg","label":"Elevation \u00b7 front","kind":"elev"},{"f":"plans/430823SNG/12.jpg","label":"Elevation \u00b7 left","kind":"elev"},{"f":"plans/430823SNG/13.jpg","label":"Elevation \u00b7 rear","kind":"elev"},{"f":"plans/430823SNG/14.jpg","label":"Elevation \u00b7 right","kind":"elev"},{"f":"plans/430823SNG/15.png","label":"Floor plan \u00b7 main level","kind":"plan"},{"f":"plans/430823SNG/16.png","label":"Floor plan \u00b7 second level","kind":"plan"}],"677000NWL":[{"f":"plans/677000NWL/01.jpg","label":"Exterior","kind":"ext"},{"f":"plans/677000NWL/02.jpg","label":"Interior","kind":"int"},{"f":"plans/677000NWL/03.jpg","label":"Exterior","kind":"ext"},{"f":"plans/677000NWL/04.jpg","label":"Exterior","kind":"ext"},{"f":"plans/677000NWL/05.jpg","label":"Elevation \u00b7 front","kind":"elev"},{"f":"plans/677000NWL/06.jpg","label":"Elevation \u00b7 left","kind":"elev"},{"f":"plans/677000NWL/07.jpg","label":"Elevation \u00b7 rear","kind":"elev"},{"f":"plans/677000NWL/08.jpg","label":"Elevation \u00b7 right","kind":"elev"},{"f":"plans/677000NWL/09.png","label":"Floor plan \u00b7 main level","kind":"plan"}],"865001SHW":[{"f":"plans/865001SHW/01.jpg","label":"Exterior","kind":"ext"},{"f":"plans/865001SHW/02.jpg","label":"Exterior","kind":"ext"},{"f":"plans/865001SHW/03.jpg","label":"Exterior","kind":"ext"},{"f":"plans/865001SHW/04.jpg","label":"Exterior","kind":"ext"},{"f":"plans/865001SHW/05.jpg","label":"Exterior","kind":"ext"},{"f":"plans/865001SHW/06.jpg","label":"Exterior","kind":"ext"},{"f":"plans/865001SHW/07.jpg","label":"Interior","kind":"int"},{"f":"plans/865001SHW/08.jpg","label":"Interior","kind":"int"},{"f":"plans/865001SHW/09.jpg","label":"Interior","kind":"int"},{"f":"plans/865001SHW/10.jpg","label":"Interior","kind":"int"},{"f":"plans/865001SHW/11.png","label":"Floor plan \u00b7 main level","kind":"plan"}],"405072FDC":[{"f":"plans/405072FDC/01.jpg","label":"Exterior","kind":"ext"},{"f":"plans/405072FDC/02.jpg","label":"Exterior","kind":"ext"},{"f":"plans/405072FDC/03.jpg","label":"Exterior","kind":"ext"},{"f":"plans/405072FDC/04.jpg","label":"Elevation \u00b7 front","kind":"elev"},{"f":"plans/405072FDC/05.jpg","label":"Elevation \u00b7 left","kind":"elev"},{"f":"plans/405072FDC/06.jpg","label":"Elevation \u00b7 rear","kind":"elev"},{"f":"plans/405072FDC/07.jpg","label":"Elevation \u00b7 right","kind":"elev"},{"f":"plans/405072FDC/08.png","label":"Floor plan \u00b7 main level","kind":"plan"}],"420116WNT":[{"f":"plans/420116WNT/01.jpg","label":"Exterior","kind":"ext"},{"f":"plans/420116WNT/02.jpg","label":"Elevation \u00b7 front","kind":"elev"},{"f":"plans/420116WNT/03.jpg","label":"Elevation \u00b7 left","kind":"elev"},{"f":"plans/420116WNT/04.jpg","label":"Elevation \u00b7 rear","kind":"elev"},{"f":"plans/420116WNT/05.jpg","label":"Elevation \u00b7 right","kind":"elev"},{"f":"plans/420116WNT/06.png","label":"Floor plan \u00b7 main level","kind":"plan"}],"421038HFC":[{"f":"plans/421038HFC/01.jpg","label":"Exterior","kind":"ext"},{"f":"plans/421038HFC/02.png","label":"Floor plan \u00b7 main level","kind":"plan"}],"25039DH":[{"f":"plans/25039DH/01.jpg","label":"Exterior","kind":"ext"},{"f":"plans/25039DH/02.jpg","label":"Exterior","kind":"ext"},{"f":"plans/25039DH/03.jpg","label":"Elevation \u00b7 front","kind":"elev"},{"f":"plans/25039DH/04.jpg","label":"Build photo","kind":"photo"},{"f":"plans/25039DH/05.jpg","label":"Build photo","kind":"photo"},{"f":"plans/25039DH/06.jpg","label":"Build photo","kind":"photo"},{"f":"plans/25039DH/07.jpg","label":"Build photo","kind":"photo"},{"f":"plans/25039DH/08.jpg","label":"Build photo","kind":"photo"},{"f":"plans/25039DH/09.jpg","label":"Build photo","kind":"photo"},{"f":"plans/25039DH/10.jpg","label":"Build photo","kind":"photo"},{"f":"plans/25039DH/11.jpg","label":"Build photo","kind":"photo"},{"f":"plans/25039DH/12.jpg","label":"Build photo","kind":"photo"},{"f":"plans/25039DH/13.jpg","label":"Build photo","kind":"photo"},{"f":"plans/25039DH/14.jpg","label":"Build photo","kind":"photo"},{"f":"plans/25039DH/15.jpg","label":"Build photo","kind":"photo"},{"f":"plans/25039DH/16.jpg","label":"Build photo","kind":"photo"},{"f":"plans/25039DH/17.jpg","label":"Build photo","kind":"photo"},{"f":"plans/25039DH/18.jpg","label":"Build photo","kind":"photo"},{"f":"plans/25039DH/19.jpg","label":"Build photo","kind":"photo"},{"f":"plans/25039DH/20.jpg","label":"Build photo","kind":"photo"},{"f":"plans/25039DH/21.jpg","label":"Build photo","kind":"photo"},{"f":"plans/25039DH/22.jpg","label":"Build photo","kind":"photo"},{"f":"plans/25039DH/23.jpg","label":"Build photo","kind":"photo"},{"f":"plans/25039DH/24.jpg","label":"Build photo","kind":"photo"},{"f":"plans/25039DH/25.jpg","label":"Build photo","kind":"photo"},{"f":"plans/25039DH/26.jpg","label":"Build photo","kind":"photo"},{"f":"plans/25039DH/27.jpg","label":"Build photo","kind":"photo"},{"f":"plans/25039DH/28.png","label":"Floor plan \u00b7 main level","kind":"plan"}],"421024HFC":[{"f":"plans/421024HFC/01.jpg","label":"Exterior","kind":"ext"},{"f":"plans/421024HFC/02.jpg","label":"Elevation \u00b7 front","kind":"elev"},{"f":"plans/421024HFC/03.jpg","label":"Elevation \u00b7 left","kind":"elev"},{"f":"plans/421024HFC/04.jpg","label":"Elevation \u00b7 right","kind":"elev"},{"f":"plans/421024HFC/05.jpg","label":"Elevation \u00b7 rear","kind":"elev"},{"f":"plans/421024HFC/06.png","label":"Floor plan \u00b7 main level","kind":"plan"}],"12727MA":[{"f":"plans/12727MA/01.jpg","label":"Exterior","kind":"ext"},{"f":"plans/12727MA/02.jpg","label":"Elevation \u00b7 rear","kind":"elev"},{"f":"plans/12727MA/03.png","label":"Floor plan \u00b7 main level","kind":"plan"},{"f":"plans/12727MA/04.png","label":"Basement stair plan","kind":"plan"}],"380025ASH":[{"f":"plans/380025ASH/01.jpg","label":"Exterior","kind":"ext"},{"f":"plans/380025ASH/02.jpg","label":"Elevation \u00b7 front","kind":"elev"},{"f":"plans/380025ASH/03.jpg","label":"Elevation \u00b7 left","kind":"elev"},{"f":"plans/380025ASH/04.jpg","label":"Elevation \u00b7 rear","kind":"elev"},{"f":"plans/380025ASH/05.jpg","label":"Elevation \u00b7 right","kind":"elev"},{"f":"plans/380025ASH/06.png","label":"Floor plan \u00b7 main level","kind":"plan"}],"421010HFC":[{"f":"plans/421010HFC/01.jpg","label":"Exterior","kind":"ext"},{"f":"plans/421010HFC/02.jpg","label":"Exterior","kind":"ext"},{"f":"plans/421010HFC/03.jpg","label":"Elevation \u00b7 front","kind":"elev"},{"f":"plans/421010HFC/04.jpg","label":"Elevation \u00b7 left","kind":"elev"},{"f":"plans/421010HFC/05.jpg","label":"Elevation \u00b7 rear","kind":"elev"},{"f":"plans/421010HFC/06.jpg","label":"Elevation \u00b7 right","kind":"elev"},{"f":"plans/421010HFC/07.png","label":"Floor plan \u00b7 main level","kind":"plan"}],"85384MS":[{"f":"plans/85384MS/01.jpg","label":"Exterior","kind":"ext"},{"f":"plans/85384MS/02.png","label":"Floor plan \u00b7 main level","kind":"plan"},{"f":"plans/85384MS/03.png","label":"Floor plan \u00b7 second level","kind":"plan"}],"85375MS":[{"f":"plans/85375MS/01.jpg","label":"Exterior","kind":"ext"},{"f":"plans/85375MS/02.png","label":"Floor plan \u00b7 main level","kind":"plan"},{"f":"plans/85375MS/03.png","label":"Floor plan \u00b7 second level","kind":"plan"},{"f":"plans/85375MS/04.png","label":"Floor plan \u00b7 third level","kind":"plan"}],"85379MS":[{"f":"plans/85379MS/01.jpg","label":"Exterior","kind":"ext"},{"f":"plans/85379MS/02.png","label":"Floor plan \u00b7 main level","kind":"plan"},{"f":"plans/85379MS/03.png","label":"Floor plan \u00b7 second level","kind":"plan"},{"f":"plans/85379MS/04.png","label":"Floor plan \u00b7 third level","kind":"plan"}],"52535WM":[{"f":"plans/52535WM/01.jpg","label":"Exterior","kind":"ext"},{"f":"plans/52535WM/02.jpg","label":"Exterior","kind":"ext"},{"f":"plans/52535WM/03.jpg","label":"Exterior","kind":"ext"},{"f":"plans/52535WM/04.jpg","label":"Exterior","kind":"ext"},{"f":"plans/52535WM/05.jpg","label":"Exterior","kind":"ext"},{"f":"plans/52535WM/06.jpg","label":"Exterior","kind":"ext"},{"f":"plans/52535WM/07.jpg","label":"Exterior","kind":"ext"},{"f":"plans/52535WM/08.jpg","label":"Interior \u00b7 overhead","kind":"int"},{"f":"plans/52535WM/09.jpg","label":"Interior","kind":"int"},{"f":"plans/52535WM/10.jpg","label":"Interior","kind":"int"},{"f":"plans/52535WM/11.jpg","label":"Interior","kind":"int"},{"f":"plans/52535WM/12.jpg","label":"Interior","kind":"int"},{"f":"plans/52535WM/13.jpg","label":"Interior","kind":"int"},{"f":"plans/52535WM/14.jpg","label":"Interior","kind":"int"},{"f":"plans/52535WM/15.png","label":"Floor plan \u00b7 main level","kind":"plan"}],"680684VR":[{"f":"plans/680684VR/01.jpg","label":"Exterior","kind":"ext"},{"f":"plans/680684VR/02.jpg","label":"Elevation \u00b7 front","kind":"elev"},{"f":"plans/680684VR/03.jpg","label":"Elevation \u00b7 left","kind":"elev"},{"f":"plans/680684VR/04.jpg","label":"Elevation \u00b7 rear","kind":"elev"},{"f":"plans/680684VR/05.jpg","label":"Elevation \u00b7 right","kind":"elev"},{"f":"plans/680684VR/06.png","label":"Floor plan \u00b7 main level","kind":"plan"}],"420145WNT":[{"f":"plans/420145WNT/01.jpg","label":"Exterior","kind":"ext"},{"f":"plans/420145WNT/02.jpg","label":"Elevation \u00b7 front","kind":"elev"},{"f":"plans/420145WNT/03.jpg","label":"Elevation \u00b7 left","kind":"elev"},{"f":"plans/420145WNT/04.jpg","label":"Elevation \u00b7 rear","kind":"elev"},{"f":"plans/420145WNT/05.jpg","label":"Elevation \u00b7 right","kind":"elev"},{"f":"plans/420145WNT/06.png","label":"Floor plan \u00b7 main level","kind":"plan"}],"52401WM":[{"f":"plans/52401WM/01.jpg","label":"Exterior","kind":"ext"},{"f":"plans/52401WM/02.jpg","label":"Exterior","kind":"ext"},{"f":"plans/52401WM/03.jpg","label":"Exterior","kind":"ext"},{"f":"plans/52401WM/04.jpg","label":"Exterior","kind":"ext"},{"f":"plans/52401WM/05.jpg","label":"Exterior","kind":"ext"},{"f":"plans/52401WM/06.jpg","label":"Exterior","kind":"ext"},{"f":"plans/52401WM/07.jpg","label":"Exterior","kind":"ext"},{"f":"plans/52401WM/08.jpg","label":"Interior \u00b7 overhead","kind":"int"},{"f":"plans/52401WM/09.png","label":"Floor plan \u00b7 main level","kind":"plan"}],"52375WM":[{"f":"plans/52375WM/01.jpg","label":"Exterior","kind":"ext"},{"f":"plans/52375WM/02.jpg","label":"Exterior","kind":"ext"},{"f":"plans/52375WM/03.jpg","label":"Exterior","kind":"ext"},{"f":"plans/52375WM/04.jpg","label":"Exterior","kind":"ext"},{"f":"plans/52375WM/05.jpg","label":"Exterior","kind":"ext"},{"f":"plans/52375WM/06.jpg","label":"Exterior","kind":"ext"},{"f":"plans/52375WM/07.jpg","label":"Exterior","kind":"ext"},{"f":"plans/52375WM/08.jpg","label":"Interior \u00b7 overhead","kind":"int"},{"f":"plans/52375WM/09.png","label":"Floor plan \u00b7 main level","kind":"plan"}]};
 
 </script><script>// Keep each property in its own workspace. Never borrow geometry or underwriting from another address.
 let lookupGeneration=0;
@@ -2009,8 +2111,8 @@ function openGallery(id,startKind,previewOnly=false){
  const info=(h.w?dim(h.w)+' × '+dim(h.d)+' · ':'')+(h.sq?h.sq+' sq ft · ':'')+(h.beds?h.beds+' bd · ':'')+(h.stories?h.stories+' story':'');
  pmOpen(h.id+' · '+(h.name||'')+(info?' — '+info:''),wrap,previewOnly?[]:[
   pmBtn('Use in project',false,()=>{pmClose(null);pjChoosePlan(h.id)}),
-  pmBtn('Render plan',false,()=>{pmClose(null);renderHome(h,false)}),
-  pmBtn('Add to lot',true,()=>{pmClose(null);renderHome(h,true)})],true);
+
+  pmBtn('Place on lot',true,()=>{pmClose(null);placeReference(h.id)})],true);
  galleryKeys=e=>{if(e.key==='ArrowLeft'){e.preventDefault();show(idx-1)}if(e.key==='ArrowRight'){e.preventDefault();show(idx+1)}};
  setKind(kind);
 }
@@ -2028,7 +2130,7 @@ function openRefPicker(tab='homes'){
   const t=q.value.trim().toLowerCase();
   if(tab==='homes'){
    const homes=allHomes().filter(h=>!t||[h.id,h.name,h.note,h.beds+' bd',h.sq].join(' ').toLowerCase().includes(t));
-   grid.innerHTML=homes.map(h=>{const f=fitOf(h.w,h.d),th=galleryThumb(h.id);return '<div class="homecard'+(s.project?.plan===h.id?' on':'')+'" data-id="'+escapeHTML(h.id)+'"><div class="bar"><span class="mono">'+escapeHTML(h.id)+'</span>'+tagHTML(f)+'</div>'+(th?'<img class="refthumb" loading="lazy" alt="" src="'+th+'">':'')+((typeof layoutThumb==='function'&&layoutThumb(h.id))||'')+'<b>'+escapeHTML(h.name)+'</b><span>'+dim(h.w)+' × '+dim(h.d)+' · '+escapeHTML(h.sq||'?')+' sq ft · '+escapeHTML(h.beds||'?')+' bd · '+(h.units>1?h.units+' units':'single family')+'</span><div class="inline"><button class="primary" data-act="choose">Use in project</button><button data-act="render">Render plan</button><button data-act="place">Add to lot</button>'+(galleryFor(h.id).length?'<button data-act="gallery">Drawings ('+galleryFor(h.id).length+')</button>':'')+'</div></div>'}).join('')||'<p class="minor">No saved homes match.</p>';
+   grid.innerHTML=homes.map(h=>{const f=homeFit(h),th=galleryThumb(h.id);return '<div class="homecard'+(s.project?.plan===h.id?' on':'')+'" data-id="'+escapeHTML(h.id)+'"><div class="bar"><span class="mono">'+escapeHTML(h.id)+'</span>'+tagHTML(f)+'</div>'+(th?'<img class="refthumb" loading="lazy" alt="" src="'+th+'">':'')+((typeof layoutThumb==='function'&&layoutThumb(h.id))||'')+'<b>'+escapeHTML(h.name)+'</b><span>'+dim(h.w)+' × '+dim(h.d)+' · '+escapeHTML(h.sq||'?')+' sq ft · '+escapeHTML(h.beds||'?')+' bd · '+(h.units>1?h.units+' units':'single family')+'</span><div class="inline"><button class="primary" data-act="choose">Use in project</button><button data-act="place">Place on lot</button>'+(galleryFor(h.id).length?'<button data-act="gallery">Drawings ('+galleryFor(h.id).length+')</button>':'')+'</div></div>'}).join('')||'<p class="minor">No saved homes match.</p>';
    grid.querySelectorAll('img.refthumb').forEach(im=>imgFallback(im,''));
   }else{
    const lots=s.lots.filter(l=>!t||[l.addr,l.zip,l.tag,l.z,l.note].join(' ').toLowerCase().includes(t));
@@ -2042,7 +2144,7 @@ function openRefPicker(tab='homes'){
   const h=allHomes().find(x=>x.id===id);if(!h)return;
   if(b.dataset.act==='gallery'){openGallery(h.id);return}
   pmClose(null);
-  if(b.dataset.act==='choose')pjChoosePlan(h.id);else renderHome(h,b.dataset.act==='place')};
+  if(b.dataset.act==='choose')pjChoosePlan(h.id);else placeReference(h.id)};
  pmOpen('Saved references',wrap,null,true);draw();
 }
 
@@ -2093,19 +2195,19 @@ function pjOpen(id){
 function pjCreate(name,state){const now=Date.now(),p={id:'p'+uid(),name,addr:'',plan:'',created:now,updated:now,state:JSON.stringify(state)};projects.unshift(p);return p}
 async function pjNew(){const name=await pmPrompt('New project','Project name (address or nickname)','');if(!name)return;pjFlush();const v=blankState(name);v.lotMeta={address:'',zip:'',zoning:'',form:'',source:''};v.chat=undefined;const p=pjCreate(name,{});activeId=p.id;s=v;lsState();pjProject();p.state=JSON.stringify(pjState());pjSaveLocal();pjCloud(p);pjApply(s);$('pjDetails').focus()}
 async function pjRestartPlan(){if(!await pmConfirm('Restart plan','Remove the house plan from “'+s.title+'” and start the plan over? The lot, Louisville record, notes and chat stay.','Restart plan'))return;
- const keep={deal:s.deal,lot:s.lot,lotMeta:s.lotMeta,project:{...pjProject(),plan:''},chat:s.chat,yard:s.yard,refs:s.refs,title:s.title,bids:s.bids};
+ const keep={deal:s.deal,lot:s.lot,lotMeta:{...s.lotMeta,home:''},project:{...pjProject(),plan:'',drawn:false,custom:false},chat:s.chat,yard:s.yard,refs:s.refs,title:s.title};
  const v={...structuredClone(initial),...Object.fromEntries(Object.entries(keep).filter(([,x])=>x!==undefined)),lots:s.lots,homes:s.homes,customLayouts:s.customLayouts};v.brief='';
- if(v.lot){v.lot={...v.lot};v.lot.x=Math.max(0,ft2(v.lot.left+(v.lot.w-v.lot.left-v.lot.right-v.w)/2));v.lot.y=v.lot.front}
- pjApply(v);say('bot','Plan restarted. The lot and your notes are still here. Choose a saved reference or describe the house you want.')}
-async function pjClear(){if(!await pmConfirm('Clear project','Clear everything in “'+s.title+'”: lot, Louisville record, plan, notes and chat? Saved lots and saved homes are not touched.','Clear project'))return;
- const v=blankState(s.title);v.lotMeta={address:'',zip:'',zoning:'',form:'',source:''};pjApply(v)}
+ if(v.lot&&!v.project.locked){v.lot={...v.lot};v.lot.x=Math.max(0,ft2(v.lot.left+(v.lot.w-v.lot.left-v.lot.right-v.w)/2));v.lot.y=v.lot.front}
+ pjApply(v);pjFlush();say('bot','Plan restarted. The lot and your notes are still here. Choose a saved reference or describe the house you want.')}
+async function pjClear(){if(!await pmConfirm('Reset project','Clear the lot, design, budget, quotes, notes and chat in “'+s.title+'”? Saved lots, homes, files and saved renders stay available.','Reset project'))return;
+ resetWorkspace()}
 async function pjDelete(id=activeId){const p=projects.find(x=>x.id===id);if(!p)return;if(!await pmConfirm('Delete project','Delete “'+p.name+'”? This cannot be undone.','Delete'))return;
  projects=projects.filter(x=>x!==p);if(pjDb)pjDb.doc(p.id).delete().catch(()=>{});
  if(id===activeId){activeId=null;if(projects.length)pjOpen(projects[0].id);else{const q=pjCreate('Untitled project',{});activeId=q.id;s=blankState(q.name);q.state=JSON.stringify(pjState());pjSaveLocal();pjApply(s)}}else{pjSaveLocal();renderProjects()}}
 function pjDuplicate(){pjFlush();const p=projects.find(x=>x.id===activeId);if(!p)return;const v=JSON.parse(p.state);v.title='Copy of '+p.name;v.project={...(v.project||{}),name:v.title};const q=pjCreate(v.title,v);q.addr=p.addr;q.plan=p.plan;activeId=q.id;pjSaveLocal();pjCloud(q);pjOpen(q.id)}
 
 /* lot and plan choices from the project form */
-function pjChoosePlan(id){const h=allHomes().find(x=>x.id===id);if(!h)return;pjProject().plan=h.id;persist();renderProjects();$('notice').textContent='Plan '+h.id+' set for this project. Press Build it to draw it on the lot.';if($('projects').hidden)document.querySelector('[data-page=projects]').click()}
+function pjChoosePlan(id){const h=allHomes().find(x=>x.id===id);if(!h)return;pjProject().plan=h.id;persist();renderProjects();$('notice').textContent='Plan '+h.id+' set for this project. Press Place on lot to draw it on the lot.';if($('projects').hidden)document.querySelector('[data-page=projects]').click()}
 function pjUseLot(l){selectLot(l);if($('projects').hidden)document.querySelector('[data-page=projects]').click()}
 /* Build it: lot → Louisville lookup (if needed) → plan → placement */
 async function pjBuild(){
@@ -2116,10 +2218,10 @@ async function pjBuild(){
   else if(P.lotW>0&&P.lotD>0){
    enteredDimensions();log('Lot drawn '+s.lot.w+' × '+s.lot.d+' ft · '+(s.lot.poly?'saved parcel outline':'rectangular estimate')+' · '+(m.zoning||'R-4 placeholder')+' · check setbacks.')}
   else log('No lot yet: add a lot size, pick a saved lot, or give an address and press Pull lot from LOJIC.');
-  if(P.plan){const h=allHomes().find(x=>x.id===P.plan);if(h){if(!s.layout||s.layout.id!==h.id)renderHome(h,!!s.lot);if(s.lot&&typeof placeBest==='function'){const r=placeBest();if(r)log(r)}log('Plan '+h.id+(s.layout?' · saved layout':' · concept only')+'. '+($('fit')?.textContent||''))}else log('Plan '+P.plan+' is not in your saved references.')}
+  if(P.plan){const h=allHomes().find(x=>x.id===P.plan);if(h){if(!s.layout||s.layout.id!==h.id)renderHome(h,!!s.lot);if(s.lot&&!P.locked){if(fitReference(s)){saveLotInputs();log('Placed including traced porches.')}else{const r=placeBest();if(r)log(r)}}log('Plan '+h.id+(s.layout?' · saved layout':' · concept only')+'. '+($('fit')?.textContent||''))}else log('Plan '+P.plan+' is not in your saved references.')}
   else log('No plan chosen. Press Choose from saved references.');
   changed();
-  if(s.lot&&P.plan){showSitePlan();$('notice').textContent='Built: '+steps.join(' ')}
+  if(P.plan){showSitePlan();$('notice').textContent='Built: '+steps.join(' ')}
  }catch(e){log('Stopped: '+(e?.message||e))}
  finally{$('pjBuild').disabled=false;}
 }
@@ -2134,10 +2236,10 @@ function renderProjects(){
  const P=pjProject(),m=s.lotMeta||{};renderProjectList();pjStoreNote();
  $('pjTitle').textContent=s.title;
  const set=(id,v)=>{const el=$(id);if(el&&document.activeElement!==el)el.value=v??''};
- $('pjW').readOnly=$('pjD').readOnly=!!s.lot?.poly;set('pjName',s.title);set('pjAddress',m.address);set('pjZip',m.zip);set('pjZoning',ZONES.includes(m.zoning)?m.zoning:'');set('pjForm',['N','TN'].includes(m.form)?m.form:'');set('pjW',P.lotW);set('pjD',P.lotD);set('pjAsk',m.ask);set('pjSale',m.sale);set('pjNotes',P.notes);set('pjDetails',P.draft);
+ $('pjW').readOnly=$('pjD').readOnly=!!s.lot?.poly;set('pjName',s.title===initial.title||s.title==='Untitled project'?'':s.title);set('pjAddress',m.address);set('pjZip',m.zip);set('pjZoning',ZONES.includes(m.zoning)?m.zoning:'');set('pjForm',['N','TN'].includes(m.form)?m.form:'');set('pjW',P.lotW);set('pjD',P.lotD);set('pjAsk',m.ask);set('pjSale',m.sale);set('pjNotes',P.notes);set('pjDetails',P.draft);
  $('pjLot').innerHTML='<option value="">— none —</option>'+s.lots.map(l=>'<option value="'+escapeHTML(l.id)+'">'+escapeHTML(l.addr+(l.size?' · '+l.size:''))+'</option>').join('');$('pjLot').value=s.lots.some(l=>l.id===(P.lotId||m.lotId))?(P.lotId||m.lotId):'';
  const h=allHomes().find(x=>x.id===P.plan),th=h&&galleryThumb(h.id);const drawn=h&&s.layout?.id===h.id;
- $('pjPlan').innerHTML=h?(th?'<img alt="" src="'+th+'">':'')+'<div><b>'+escapeHTML(h.id)+' · '+escapeHTML(h.name)+'</b><span class="minor">'+dim(drawn?s.w:h.w)+' × '+dim(drawn?s.d:h.d)+' · '+escapeHTML(h.sq||'?')+' sq ft · '+escapeHTML(h.beds||'?')+' bd · '+(drawn&&s.lot?(houseFits()?(porchNote()?'Main fit · porch conflict':'Fits at placement'):'Setback conflict'):tagHTML(fitOf(h.w,h.d)))+'</span></div>':'<span class="minor">No plan chosen yet.</span>';
+ $('pjPlan').innerHTML=h?(th?'<img alt="" src="'+th+'">':'')+'<div><b>'+escapeHTML(h.id)+' · '+escapeHTML(h.name)+'</b><span class="minor">'+dim(drawn?s.w:h.w)+' × '+dim(drawn?s.d:h.d)+' · '+escapeHTML(h.sq||'?')+' sq ft · '+escapeHTML(h.beds||'?')+' bd · '+(drawn&&s.lot?(houseFits()?(porchNote()?'Main fit · porch conflict':'Fits at placement'):'Setback conflict'):tagHTML(homeFit(h)))+'</span></div>':'<span class="minor">No plan chosen yet.</span>';
  $('pjPlan').querySelectorAll('img').forEach(im=>imgFallback(im,''));
  $('pjGallery').hidden=!(h&&galleryFor(h.id).length);$('pjGallery').textContent=h?'Drawings ('+galleryFor(h.id).length+')':'Drawings';
  const rec=m.parcel?'Parcel '+m.parcel+' · '+(m.zoning||'?')+' · '+formName(m.form)+(m.area?' · '+fmt(m.area)+' sq ft':''):(m.lotId?'Saved lot · '+(m.source||''):'No Louisville record loaded.');
@@ -2156,7 +2258,7 @@ $('pjChoose').onclick=()=>openRefPicker('homes');$('pjChooseLot').onclick=()=>op
 $('pjGallery').onclick=()=>{const p=pjProject().plan;if(p)openGallery(p)};
 $('pjLojic').onclick=async()=>{const a=s.lotMeta.address;if(!a){$('pjFillMsg').textContent='Add the address first.';return}$('pjLojic').disabled=true;try{if(!await lookup(a))return;if(s.lotMeta.estW){applyParcel();pjProject().lotW=s.lotMeta.estW;pjProject().lotD=s.lotMeta.estD;persist()}}finally{$('pjLojic').disabled=false;renderProjects()}};
 $('pjToPlan').onclick=()=>document.querySelector('[data-page=drawing]').click();
-$('pjToSite').onclick=()=>showSitePlan();
+
 
 document.querySelector('[data-page=projects]').addEventListener('click',renderProjects);
 
@@ -2166,7 +2268,7 @@ $('lsHomes').onclick=async e=>{const b=e.target.closest('button');if(!b)return;c
  if(b.dataset.act==='delhome'){if(!await pmConfirm('Remove saved home','Remove '+h.name+' from your saved homes?','Remove'))return;s.homes=s.homes.filter(x=>x.id!==h.id);changed();return}
  if(b.dataset.act==='gallery'){openGallery(h.id);return}
  if(b.dataset.act==='project'){pjChoosePlan(h.id);return}
- if(b.dataset.act==='use')useHome(h,false);else renderHome(h,b.dataset.act==='place')};
+ placeReference(h.id)};
 
 /* start-up: load projects, adopt the current work as the first project, then sync with the Claude account */
 // Validate and draw only after geometry, the layout tools and lot extensions exist.
@@ -2731,6 +2833,82 @@ function contractorSheet(engine,v){
  download('Design review - '+name+' - '+rev+'.html',content,'text/html;charset=utf-8')
 }
 
+// Visual observations from the local publisher gallery. No measurement inputs.
+const visualNotes={
+ "100381GHR": "Pair of forward gables over the outer window bays. Keep the entries recessed together beneath the long main roof.",
+ "100322GHR": "Flat-topped street parapet with two recessed upper bays. The rear elevation reveals a pitched roof behind it.",
+ "100303GHR": "Two front gables above separate outer porches, a lower central window pair and a transverse main roof. Check the two porch projections separately.",
+ "100354GHR": "Stepped rectangular street facade and recessed lower entry. Roof behind the parapet is unconfirmed.",
+ "100365GHR": "Two-storey composition with an offset front gable, flat window bay and sheltered entry. Preserve the upper balcony.",
+ "100329GHR": "Long front-to-back gable and a shallow central entry canopy. Check the upper open areas before filling any floor.",
+ "38006LB": "Paired main gables, two small entry canopies and two open rear patios. Check the mirrored stairs.",
+ "100307GHR": "Two tall front gables with lower adjoining roof wings. Use the rear elevation for the reduced rear mass.",
+ "100318GHR": "Very narrow gable with deep overhang, expressed rafters and upper porch. Keep the street entrance below.",
+ "100317GHR": "Tall asymmetric front opening under a single gable. Preserve the stacked porch, balcony and external side stair.",
+ "100320GHR": "Two overlapping front gables with staggered heights. Keep both entry doors and rear deck line.",
+ "85338MS": "Narrow two-storey front gable with a separate lower porch canopy and small entry gable.",
+ "420163WNT": "Long transverse main roof with paired doors along the porch. Preserve the side roof extensions.",
+ "100310GHR": "Hipped main mass with a projecting central front gable and covered outer entrances.",
+ "67838MG": "Long duplex with end gables and opposed entries. Turn the landscape sheet counterclockwise to align the stair side with the left of the saved trace.",
+ "100324GHR": "Overlapping entry gables in front of a transverse roof. Check the paired outer entry doors, not a garage opening.",
+ "680677VR": "Offset porch gable in front of the main gable. Screen the two documented porch edges and keep pitch unverified.",
+ "420007WNT": "Long ridge parallel to the street and full-width sheltered porch. Check the rear projection and the left and right elevations.",
+ "267104SPK": "Simple front gable with a smaller peaked entrance hood. Check the blank side wall against the side photo.",
+ "46434LA": "Steep transverse main roof and projecting open porch gable. Check the loft and rear projection against the aerial view.",
+ "430823SNG": "Right cross-gable over the two-level bay. Lower shed canopy over the left porch. Keep the rear deck open and the optional awning separate.",
+ "677000NWL": "Full front gable above a recessed covered porch. Preserve the offset posts and the opposite blank side.",
+ "865001SHW": "Low hipped metal roof with a smaller entry hip. Preserve the facade recess and rear patio.",
+ "405072FDC": "Long metal roof with a centered timber porch gable. The rear porch is a separate projection.",
+ "420116WNT": "One narrow front gable spanning the full porch with centered steps. Long side elevations run back from the street.",
+ "421038HFC": "Split sloping roof silhouettes meet at a raised vertical step. Keep the sheltered entrance on the right.",
+ "25039DH": "Transverse main roof and centered porch gable with open sides. Check front and rear outdoor spaces separately.",
+ "421024HFC": "Large forward gable to the left, recessed porch to the right and a transverse roof behind.",
+ "12727MA": "Layered gable ends with exposed brackets over the porch. The basement stair image is a variant, not an upper floor.",
+ "380025ASH": "Asymmetric hip with a prominent right front gable. Keep the left porch recess and right-hand projection.",
+ "421010HFC": "Opposing shed slopes at different ridge heights, taller on the left. Compare both side silhouettes and the rear step.",
+ "85384MS": "Narrow two-level home with rising shed roof, lower entry canopy and rear garage. Check vehicle access separately.",
+ "85375MS": "Three-level paired homes with garage doors below a projecting middle floor. Preserve the central raised roof plane.",
+ "85379MS": "Narrow three-level facade with an angled shed top and vertical screen over the garage. Check rear suite access.",
+ "52535WM": "Wide single level with hip roof and two small gabled entrance projections. Use overhead view to locate valleys.",
+ "680684VR": "Long side gable with separate mirrored doors under one continuous eave. Preserve spacing between entries.",
+ "420145WNT": "Transverse metal roof with a lower paired entry canopy and separate rear porches. Check the side shed extensions.",
+ "52401WM": "Cottage Duplex. Hip roof with a smaller forward entry gable. Use the original interactive study as an additional reference and check the two offices.",
+ "52375WM": "Pair of compact front gables and entry hoods. Use the aerial reference to check the main ridge and returns."
+};
+function renderInstructions(v,cfg,data){
+ const id=v.layout?.id||v.project?.plan;
+ return [id?'Plan '+id:'Custom design',cfg.style+' finish',data.floors.length+' floors',cfg.view+' view',
+ v.lot?'Lot '+v.lot.w+' × '+v.lot.d+' ft. Front, left, right, rear setbacks in feet '+[v.lot.front,v.lot.left,v.lot.right,v.lot.rear].join(', ')+'.':'',
+ visualNotes[id]?'Original design cues. '+visualNotes[id]+' Preserve any intentional design edits visible in this view.':cfg.roof+' roof'].filter(Boolean).join(' · ')
+}
+
+// Explicit source pages checked separately. Never infer a PDF from the designer suffix.
+const designerExamples=[
+ [["100303GHR","100381GHR","100354GHR","100365GHR","100322GHR","100329GHR","100307GHR","100318GHR","100320GHR","100317GHR","100324GHR","100310GHR"],9,"https://assets.architecturaldesigns.com/designer_included/1135/GHR_Sample_Plan_Set.pdf"],
+ [["85338MS","85375MS","85384MS","85379MS"],6,"https://assets.architecturaldesigns.com/designer_included/151/MS_-_Sample_Plan.pdf"],
+ [["420163WNT","420007WNT","420116WNT","420145WNT"],7,"https://assets.architecturaldesigns.com/designer_included/713/WNT_Sample_Plan.pdf"],
+ [["680677VR"],7,"https://assets.architecturaldesigns.com/designer_included/106/VR_-_Sample_Plan.pdf"],
+ [["677000NWL"],8,"https://assets.architecturaldesigns.com/designer_included/908/NWL-SamplePlan.pdf"],
+ [["46434LA"],16,"https://assets.architecturaldesigns.com/designer_included/109/LA_Sample_Secured.pdf"],
+ [["267104SPK"],5,"https://assets.architecturaldesigns.com/designer_included/927/SPK_-_Sample_Plan.pdf"],
+ [["12727MA"],11,"https://assets.architecturaldesigns.com/designer_included/22/MA_Sample_Plan.pdf"],
+ [["421038HFC","421024HFC","421010HFC"],7,"https://assets.architecturaldesigns.com/designer_included/1434/HFC_Sample_Plan.pdf"],
+ [["52535WM","52375WM","52401WM"],15,"https://assets.architecturaldesigns.com/designer_included/12/WM_Sample_Plan_Set_WaterMark.pdf"]
+];
+function publisherLinks(root,id){
+ root.replaceChildren();
+ const h=catalog.find(h=>h.id===id);
+ if(!h)return;
+ const pdf=designerExamples.find(([ids])=>ids.includes(id));
+ function link(label,url){
+  const a=studioEl('a','',label);
+  a.href=url;a.target='_blank';a.rel='noopener noreferrer';root.append(a)
+ }
+ link('Publisher page · '+id,h.u);
+ if(pdf)link('Designer sample ↗ · '+pdf[1]+' pages',pdf[2]);
+ root.append(studioEl('div','minor',pdf?'This sample illustrates the designer’s sheet format. Verify the plan number and revision before pricing.':'No sample verified for this plan. Check the publisher page for current drawings.'))
+}
+
 function designData(v,p=v.presentation){
  const l=v.lot,m=l&&lotMask(l),parts=l&&piecesFor(v),has=currentFootprintFor(v);
  const conflicts=[],check=rows=>rows.filter(([x,y,w,d])=>!rectFree(m,l.x+x,l.y+y,w,d)).map(([x,y,w,d])=>[l.x+x,l.y+y,w,d]);
@@ -2763,7 +2941,7 @@ function alternative(base,id){
   Object.assign(v,next)
  }
  v.lotMeta.home=id+' · '+h.name;
- if(v.lot){const b=bestPlacement(v);v.lot.x=b?.[0]??Math.max(0,(v.lot.w-v.w)/2);v.lot.y=b?.[1]??v.lot.front}
+ if(v.lot&&!v.project.locked){const b=bestPlacement(v);v.lot.x=b?.[0]??Math.max(0,(v.lot.w-v.w)/2);v.lot.y=b?.[1]??v.lot.front}
  return v
 }
 function studioMedia(url,label){
@@ -2849,6 +3027,7 @@ async function openDesign(floorView=false){
   else{host.hidden=false;q('.stWorld').classList.remove('empty')}
   const rev=studyRevision(v,cfg),checks=Object.values(cfg.checks||{}),flags=checks.filter(x=>x.rev===rev&&x.status==='Mismatch').length;
   q('.stReview').textContent=(data.frame?(ranchPlan(v)?'Plan gables · visual approximation. ':'Scaled gables · verify against revised plans. '):'Generic roof · no elevation match. ')+(flags?flags+' flagged. ':'')+(checks.some(x=>x.rev!==rev)?'Design changed. Recheck. ':'')+'Pitch and heights unverified.';
+  if(visualNotes[v.project.plan])q('.stReview').textContent+=' Original reference · '+visualNotes[v.project.plan];
   q('.stCompare').disabled=cfg.cut>=0;
   if(q('.stSheet'))q('.stSheet').hidden=cfg.cut>=0||!has;
   q('.stProjection').hidden=!has;q('.stProjection strong').textContent=(data.label||'')+(ranchPlan(v)?' Porch offset differs by 6 in. Both positions screened.':ranchPlan(v,true)?' Scaled porch. Both positions screened.':'');
@@ -2874,7 +3053,7 @@ async function openDesign(floorView=false){
   const module=await import('./engine.js'+(window.studioRetry?'?retry='+window.studioRetry:''));if(closed)return;engine=module.mount(host);
   if(s.project.plan&&s.layout?.id!==s.project.plan&&getLayoutRaw(s.project.plan)){v=alternative(s,s.project.plan);design.value=s.project.plan}
   else if(s.project.plan&&!s.layout&&!s.lotMeta.home)v=alternative(s,s.project.plan);
-  if(projectPreset(v.lotMeta)&&!v.lot?.poly&&v.project.lotW&&v.project.lotD&&(!v.lot||v.lot.w!==+v.project.lotW||v.lot.d!==+v.project.lotD)){
+  if(!v.project.locked&&projectPreset(v.lotMeta)&&!v.lot?.poly&&v.project.lotW&&v.project.lotD&&(!v.lot||v.lot.w!==+v.project.lotW||v.lot.d!==+v.project.lotD)){
    const pre=projectPreset(v.lotMeta),[left,right]=sidePair(pre),w=+v.project.lotW,d=+v.project.lotD;
    if(w<=left+right||d<=pre[0]+pre[2])throw Error('Setbacks exceed the entered dimensions. Check Lot & site.');v.lot={w,d,left,right,front:pre[0],rear:pre[2],x:Math.max(0,(w-v.w)/2),y:pre[0]}
   }
@@ -2920,7 +3099,12 @@ async function openDesign(floorView=false){
    if(!v.layout){note.textContent='Choose a saved floor layout to rotate the building.';return}
    v.layout.rot=((v.layout.rot||0)+1)%4;[v.w,v.d]=[v.d,v.w];update(false)
   });
-  if(v.lotMeta.parcel==='114100520271'&&v.lot?.poly&&v.lot.left===15){
+  if(v.project.locked){
+   for(const el of panel.querySelectorAll('#stX,#stY,.stPlace button'))el.disabled=true;
+   const locked=studioEl('div','stLockNote','Lot locked');
+   locked.append(pmBtn('Plan on lot',false,()=>{dlg.close();showSitePlan()}));q('.stLot').prepend(locked)
+  }
+  if(!v.project.locked&&v.lotMeta.parcel==='114100520271'&&v.lot?.poly&&v.lot.left===15){
    const scenario=studioEl('select');scenario.setAttribute('aria-label','Setback scenario');
    scenario.add(new Option('R-1 study · right 30 ft','30'));scenario.add(new Option('What-if · right 15 ft','15'));
    if(![15,30].includes(v.lot.right))scenario.add(new Option('Current · '+v.lot.right+' ft',String(v.lot.right)));
@@ -2932,6 +3116,7 @@ async function openDesign(floorView=false){
   action('.stEnd','Save design to project',()=>{
    if(pid!==activeId||modelMode){note.textContent='Return to the property model before saving.';return}
    if(!v.lot&&!currentFootprintFor(v)){note.textContent='Select a design or enter the parcel dimensions.';return}
+   if(s.project.locked&&JSON.stringify(v.lot)!==JSON.stringify(s.lot)){note.textContent='Lot locked. Reopen the saved placement.';return}
    const out={...s};for(const k of ['w','d','rooms','scheme','layout','brief','lot'])out[k]=structuredClone(v[k]);
    out.project={...s.project,plan:v.project.plan,drawn:!!data.floors.length};out.lotMeta={...s.lotMeta,home:v.lotMeta.home};
    out.presentation={...cfg};
@@ -2954,7 +3139,7 @@ async function openDesign(floorView=false){
     }
     contractorSheet(engine,s)
   },'stSheet');
-  if(!engine.soft)action('.stEnd','AI concept',()=>realism(engine,pid,cfg.style+' finish, '+cfg.roof+' roof, '+data.floors.length+' floors, '+cfg.view+' view',refreshRefs));
+  if(!engine.soft)action('.stEnd','AI concept',()=>realism(engine,pid,renderInstructions(v,cfg,data),refreshRefs));
   update(false);refreshRefs()
  }catch(e){fail(e)}
 }
@@ -3017,7 +3202,7 @@ function renderLayoutPanel(){
  const L=s.layout,on=!!L,id=s.project?.plan,raw=id&&getLayoutRaw(id);
  const pending=!!raw&&L?.id!==id;
  floorPage.classList.toggle('hasPlan',on);
- floorPage.querySelector('.sheet').hidden=pending;floorPage.querySelector('aside').hidden=pending;
+ floorPage.querySelector('.sheet').hidden=pending;floorPage.querySelector('.planrow aside').hidden=pending;
  $('pendingPlan').hidden=!pending;
  if(pending){
    const box=$('pendingPlan');box.replaceChildren(studioEl('h2','','Plan '+id+' selected'),
@@ -3317,6 +3502,7 @@ function applyData(text,{values,work,warnings}){
  if(match&&activeId!==match.id){pjOpen(match.id);if(activeId!==match.id)throw Error('Could not open that project.')}
  else if(address&&!match&&s.lotMeta.address)routeProperty(address,parcel);
  // Keep the original thread on its property, even if this message opened another one.
+ if(s.project.locked&&['lotW','lotD','zoning','form',...sides].some(k=>k in values))throw Error('Lot locked. Unlock in Plan on lot before changing setbacks or dimensions.');
  const before=structuredClone(pjState()),changes=[];
  const P=pjProject(),m=s.lotMeta;
  function assign(obj,k,value,label=labels[k]||k){
@@ -3360,6 +3546,7 @@ function applyData(text,{values,work,warnings}){
     const next=alternative(s,plan);check(next);
     changes.push('plan · '+(P.plan?P.plan+' → ':'')+plan);
     s=next;
+    if(s.lot&&!s.project.locked)fitReference(s);
     if(!s.layout)warnings.push('Only a concept footprint is available for this plan.');
     if(s.lot)warnings.push(designData(s).fit+'.')
    }
@@ -3433,7 +3620,8 @@ function assess(l,homes){
  if(!sides.every(k=>Number.isFinite(yard[k])&&yard[k]>=0)){out.reason='Check setbacks.';return out}
  const poly=!!yard.poly;
  const rects=poly?lotMask(yard).rects:[[l.w-yard.left-yard.right,l.d-yard.front-yard.rear]];
- out.basis=poly?'outline grid':l.shape&&!yard.chatPreset?'saved setbacks':'preset setbacks';
+ out.basis=poly?'mapped outline':l.shape&&!yard.chatPreset?'saved setbacks':'preset setbacks';
+ out.yards='Setbacks in ft · front '+yard.front+' · left '+yard.left+' · right '+yard.right+' · rear '+yard.rear;
  if(preset&&(l.w<preset[4]||(l.area||l.w*l.d)<preset[3]))out.flags.push('Below preset minimum lot size or width');
  if(/assum|reported by listing/i.test(l.source||''))out.flags.push('Confirm zoning');
  for(const h of homes){
@@ -3455,7 +3643,8 @@ function assess(l,homes){
 }
 const el=(type,txt,cls)=>{const e=document.createElement(type);if(cls)e.className=cls;e.textContent=txt;return e};
 function openLot(l){
- if(l.pid)pjOpen(l.pid);
+ if(l.pid&&l.pid!==activeId)pjOpen(l.pid);
+ else if(l.pid===activeId)return;
  else {
   const ref=s.lots.find(x=>x.id===l.id);
   if(!ref||l.ambiguous){status.textContent='Select a specific property in Projects.';return}
@@ -3599,7 +3788,7 @@ async function completeSizes(text,all,targets){
   if(canUndo)undo.after=fingerprint()
  }finally{if(pendingLookup===group)stopLookup()}
 }
-$('lsStop').onclick=()=>{stopLookup();status.textContent='Stopped. Saved dimensions are unchanged.'};
+$('lsStop').onclick=()=>{if(chatCtl){chatCtl.abort();return}stopLookup();status.textContent='Stopped. Saved dimensions are unchanged.'};
 function showMatches(text,all,completed=null,refresh=false){
  const lower=text.toLowerCase(),ids=wordIds(text),lots=inventory();
  const byAddress=lots.filter(l=>lower.includes(l.addr.toLowerCase())||text.match(ADDR_RE)&&propertyKey(text.match(ADDR_RE)[0])===propertyKey(l.addr));
@@ -3627,7 +3816,7 @@ function showMatches(text,all,completed=null,refresh=false){
  const good=rows.filter(r=>r.options.length),first=pairs.find(r=>r.o);
  const title=cheap?'Sorted by asking price.':first?'Start with '+first.l.addr+' · '+first.o.h.id+'.':'No confirmed footprint match.';
  const reason=rows.length===1?rows[0].options.length+' of '+homes.length+' footprints fit.':good.length+' of '+rows.length+' lots have a candidate across '+homes.length+' plans.';
- const message=title+' '+reason+'\n'+(cheap?'': 'Ranked by lot issues, orientation, number of fits and extra space. ')+
+ const message=title+' '+reason+(first?.yards?'\n'+first.yards+'. '+first.o.w+' × '+first.o.d+' ft within '+ft2(first.o.W)+' × '+ft2(first.o.D)+' ft.'+(first.o.turn?' Requires a quarter turn.':''):'')+'\n'+(cheap?'': 'Ranked by lot issues, orientation, number of fits and extra space. ')+
   'Includes known porches. Verify frontage, zoning and access before pricing.';
  if(refresh&&s.chat.at(-1)?.who==='bot'&&s.chat.at(-1).comparison){
   s.chat.at(-1).text=message;persist();renderChat()
@@ -3649,9 +3838,11 @@ function showMatches(text,all,completed=null,refresh=false){
     if(!o.h.traced)card.append(el('small','Footprint only. No traced floor plan.'));
     if(galleryFor(o.h.id).length)line.append(pmBtn('View drawings',false,()=>openGallery(o.h.id,'plan',l.pid!==activeId)));
    }else card.append(el('div',r.reason));
+   if(r.yards)card.append(el('small',r.yards,'refMatch'));
    if(r.flags.length)card.append(el('small',r.flags.join(' · '),'pcFlag'));
-   if(l.pid!==activeId&&!l.ambiguous&&(l.pid||l.id))line.prepend(pmBtn('Open lot',false,()=>{openLot(l);submit('Which plans fit this lot?')}));
-   else if(l.pid===activeId&&o)line.prepend(pmBtn('Use plan '+o.h.id,false,()=>submit('Use plan '+o.h.id)));
+   if(o&&!l.ambiguous&&(l.pid||l.id))line.prepend(pmBtn('Place '+o.h.id,true,()=>{if(l.pid!==activeId)openLot(l);if(l.pid===activeId||sameProperty(s.lotMeta,l.addr,l.parcel))placeReference(o.h.id,o.turn)}));
+   if(l.pid!==activeId&&!l.ambiguous&&(l.pid||l.id))line.append(pmBtn('Open lot',false,()=>{openLot(l);submit('Which plans fit this lot?')}));
+   else if(l.pid===activeId&&!o&&s.lot)line.append(pmBtn('Special render',false,()=>pageButton('render').click()));
    if(line.childElementCount)card.append(line);
    results.append(card);shown++
   }
@@ -3689,16 +3880,50 @@ function submit(raw,fromBox=false){
  const otherLot=/^(?:open|load|use|switch to|pull up)\s+(?:the )?(?:saved )?(?:lot )?(.+?)\.?$/i.exec(text);
  const numbered=lower.match(/^(?:open|use|load|show) (?:the )?(?:lot |option |#)?(first|second|third|\d{1,2})(?: one)?$/);
  try{
+  if(/^(?:please )?(?:reset|clear)(?: this| my| the)? project[.!]?$/i.test(text)){pjClear();return}
+  if(/^(?:please )?(?:reset|clear|restart)(?: this| my| the)? (?:floor )?plan[.!]?$/i.test(text)){pjRestartPlan();return}
+  if(/^(?:open |show |start )?(?:the )?(?:special render|3d studio|custom render)(?:ing)?[.!]?$/i.test(text)){pageButton('render').click();return}
+  if(/^(?:open |show )?(?:the )?(?:original )?cottage duplex(?: model)?[.!]?$/i.test(text)){$('rdCottage').click();return}
+  const request=lower.replace(/^please /,'');
+  const place=/^(?:put|place|use|add|apply|load|show)\b/.test(request)&&!/[;$\n?]/.test(request);
+  const ids=wordIds(text);
+  const best=place&&/\b(best|first|top|recommended)\b/.test(request)&&/\b(plan|home|fit|house|match)\b/.test(request);
+  const explicit=place&&ids.length===1&&/\b(?:place|put|on|onto|lot|parcel)\b/.test(request);
+  if(explicit||best){
+   const address=text.match(ADDR_RE)?.[0];
+   const lots=inventory(),matches=address?lots.filter(l=>propertyKey(l.addr)===propertyKey(address)):namedLots(text,lots);
+   if(matches.length>1||matches[0]?.ambiguous)throw Error('Choose one lot by full address first.');
+   if(address&&!matches.length)throw Error('Send the new address first so I can look up that lot.');
+   if(matches[0]&&matches[0].pid!==activeId)openLot(matches[0]);
+   if(!matches.length&&/\b(?:on|onto)\s+(?!this |my |the (?:current )?lot|lot\b|current lot)/i.test(request))throw Error('I could not match the lot. Use its full address.');
+   if(explicit){say('me',text);placeReference(ids[0].id);return}
+   // Recheck the current yards before applying a previous suggestion.
+   const candidates=allHomes().filter(h=>!request.includes('duplex')||h.units===2);
+   const choices=assess(projectLot(s,activeId),candidates.map(envelope)).options;
+   const suggested=prior.find(r=>r.o&&r.l.pid===activeId)?.o;
+   const rec=choices.find(o=>o.h.id===suggested?.h.id)||choices[0];
+   say('me',text);
+   if(!rec){showMatches('Which plans fit this lot?',false);return}
+   placeReference(rec.h.id,rec.turn);return
+  }
+  const intro=/^(?:here(?: is|'s)|this is|check out|look at|i have|i found|consider)\b/i.test(text);
+  if(intro&&!/[$=;]|\b(?:asking|arv|sale|offer|closing|quote|\d+ *[x×] *\d+)\b/i.test(text)){
+   const addr=text.match(ADDR_RE)?.[0],lots=inventory();
+   const hits=addr?lots.filter(l=>propertyKey(l.addr)===propertyKey(addr)):namedLots(text,lots);
+   if(hits.length>1||hits[0]?.ambiguous)throw Error('More than one property matches. Enter a full address and parcel ID.');
+   if(hits.length===1){openLot(hits[0]);say('me',text);showMatches(text,false);return}
+  }
   if(numbered&&prior.length){
    const n=({first:1,second:2,third:3})[numbered[1]]||+numbered[1],pick=prior[n-1];
    if(!pick)throw Error('Choose one of the listed options.');
    if(pick.l.pid!==activeId)openLot(pick.l);
-   else if(pick.o)submit('Use plan '+pick.o.h.id);
+   if(pick.o&&lower.startsWith('use'))placeReference(pick.o.h.id,pick.o.turn);
+   else showMatches('Which plans fit this lot?',false);
    return
   }
   if(otherLot&&!wordIds(text).length&&!/[,;:=$\n]/.test(text)&&!ask){
    const name=propertyKey(otherLot[1]),hits=inventory().filter(l=>propertyKey(l.addr).includes(name));
-   if(hits.length===1){openLot(hits[0]);say('me',text);say('bot','Opened '+propName(s)+'.\n'+summarize());return}
+   if(hits.length===1){openLot(hits[0]);say('me',text);showMatches('Which plans fit this lot?',false);return}
    if(hits.length>1)throw Error('Several lots match. Send the full saved address.')
   }
   const readOnly=ask||/^(?:summary|status|missing|help|saved lots|best fit|roi|profit|budget|recommendations?)\b/i.test(text)||compare&&!/[$:=\n,]|\b(?:update|set|use|build|asking|lot is|lot \d+|price|sale|arv)\b/i.test(text);
@@ -3749,6 +3974,17 @@ input.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDe
 input.addEventListener('input',()=>{input.style.height='auto';input.style.height=Math.min(220,Math.max(input.scrollHeight,68))+'px'});
 document.querySelectorAll('[data-ask]').forEach(b=>b.onclick=()=>submit(b.dataset.ask));
 $('lsClear').onclick=()=>{s.chat=[];resetResults();persist();renderChat()};
+// The picker and chat use the same setback screen with the same porch allowance.
+const envelopes=new Map();
+window.referenceFit=h=>{
+ if(!s.lot)return 'unknown';
+ const key=JSON.stringify([h.id,h.w,h.d]);
+ if(!envelopes.has(key))envelopes.set(key,envelope(h));
+ const screen=assess(projectLot(s,activeId),[envelopes.get(key)]);
+ const pick=screen.options[0];
+ return pick?(pick.turn?'turn':'fits'):screen.yards?'no':'unknown'
+};
+window.resetProjectChat=()=>{undo=null;resetResults()};
 const previousRender=renderProjects;
 let resultOwner=activeId;
 renderProjects=function(){
@@ -3768,7 +4004,7 @@ const _drawSite=drawSite;
 drawSite=function(){
  _drawSite();
  const l=s.lot,btn=$('siteZoom');if(!btn)return;
- btn.hidden=!l;if(!l||site3)return;
+ btn.hidden=!l||!readyPlan();if(!l||site3||!readyPlan())return;
  const auto=l.w*l.d>8*Math.max(1,s.w*s.d),on=siteZoom??auto;btn.setAttribute('aria-pressed',on);btn.textContent=on?'Whole lot':'House close-up';
  if(!on)return;
  const k=yardScale(),m=Math.max(14,Math.max(l.left,l.right,l.front)+6);
@@ -3786,6 +4022,7 @@ const lotFields=()=>[...document.querySelectorAll('#parcel input,#parcel button,
 function applyLock(){
  const locked=!!s.project?.locked;
  for(const el of lotFields())el.disabled=locked;
+ for(const el of document.querySelectorAll('#pjW,#pjD,#pjZoning,#pjForm,#pjLojic,#lsPull,#lsPresetApply,#lsApplyParcel,#lsZoning,#lsForm,#lsRotate,#lsShrink,#lsGrow,#lsSetSq'))el.disabled=locked;
  for(const b of [$('lotLock'),$('rdLock')])if(b){b.textContent=locked?'Unlock lot':'Lock lot';b.setAttribute('aria-pressed',locked)}
  const note=$('lotError');if(note&&locked)note.textContent='Lot locked for rendering. Unlock it to change dimensions or setbacks.';else if(note&&/Lot locked/.test(note.textContent))note.textContent='';
 }
@@ -3797,7 +4034,7 @@ function toggleLock(){
 }
 $('lotLock').onclick=toggleLock;$('rdLock').onclick=toggleLock;
 $('rdToPlan').onclick=showSitePlan;
-$('rdOpen').onclick=()=>{if(s.lot&&!s.project?.locked)toggleLock();openDesign()};
+$('rdOpen').onclick=()=>{openDesign()};
 // Saved renders: IndexedDB in this browser, per project. Falls back to memory when the viewer blocks storage.
 const RD={db:null,mem:[],ok:null};
 function rdOpenDb(){
@@ -3833,12 +4070,12 @@ async function renderRenderTab(){
  if(!$('render'))return;
  const P=s.project||{},plan=P.plan||s.layout?.id||'',checks=[
   [!!s.lot,s.lot?'Lot '+ft2(s.lot.w)+' × '+ft2(s.lot.d)+' ft'+(s.lotMeta?.parcel?' · parcel '+s.lotMeta.parcel:''):'No lot yet. Pull it from LOJIC or pick a saved lot.'],
-  [!!plan,plan?'Plan '+plan+' · '+ft2(s.w)+' × '+ft2(s.d)+' ft':'No plan on the lot yet.'],
+  [readyPlan(),readyPlan()?(plan?'Plan '+plan:'Custom design')+' · '+ft2(s.w)+' × '+ft2(s.d)+' ft':plan?'Load selected plan '+plan+' before review.':'No plan on the lot yet.'],
   [!!P.locked,P.locked?'Lot locked '+new Date(P.locked.at).toLocaleDateString():'Lot not locked. Lock it before final renders.']];
  $('rdChecks').innerHTML=checks.map(([ok,t])=>'<li class="'+(ok?'ok':'todo')+'">'+escapeHTML(t)+'</li>').join('');
  let fitText='';try{fitText=$('fit').textContent}catch{}
- if(s.lot&&fitText)$('rdChecks').insertAdjacentHTML('beforeend','<li class="'+(/crosses|outside|conflict/i.test(fitText)?'todo':'ok')+'">'+escapeHTML(fitText.split('. ')[0])+'.</li>');
- $('rdOpen').textContent=s.lot&&!P.locked?'Lock lot & open 3D studio':'Open 3D studio';
+ if(s.lot&&readyPlan()&&fitText)$('rdChecks').insertAdjacentHTML('beforeend','<li class="'+(/crosses|outside|conflict/i.test(fitText)?'todo':'ok')+'">'+escapeHTML(fitText.split('. ')[0])+'.</li>');
+ $('rdOpen').textContent='Open 3D studio';
  applyLock();
  const pid=activeId,list=(await rdAll(pid)).sort((a,b)=>b.created-a.created);if(pid!==activeId)return;
  rdUrls.splice(0).forEach(u=>URL.revokeObjectURL(u));
@@ -3860,4 +4097,293 @@ async function renderRenderTab(){
 document.querySelector('nav.tabs [data-page=render]').addEventListener('click',renderRenderTab);
 document.querySelector('nav.tabs [data-page=drawing]').addEventListener('click',()=>{try{drawSite()}catch{}applyLock()});
 setTimeout(()=>{try{applyLock()}catch{}},0);
+
+// Reference views do not mount WebGL, generate images or read measurements from pixels.
+const pageButton=name=>document.querySelector('nav.tabs [data-page="'+name+'"]');
+const activePlan=()=>s.project?.plan||s.layout?.id||'';
+function readyPlan(v=s){
+ const id=v.project?.plan;
+ return currentFootprintFor(v)&&(!id||v.layout?.id===id||!v.layout&&v.lotMeta?.home?.startsWith(id+' · '))
+}
+function unchangedReference(v){
+ const L=v.layout,raw=L&&getLayoutRaw(L.id);
+ if(!raw||!galleryFor(L.id).length||!readyPlan(v))return false;
+ const source=expandLayout(raw),odd=L.rot%2;
+ return v.w===(odd?source.D:source.W)&&v.d===(odd?source.W:source.D)&&
+  JSON.stringify(L.floors)===JSON.stringify(source.floors)&&!edits({...v,layout:{...L,floor:0}}).length
+}
+function referencePhoto(id,kind,label,preview=false){
+ const it=galleryFor(id).find(x=>x.kind===kind);
+ if(!it)return;
+ const button=pmBtn('',false,()=>openGallery(id,kind,preview));button.className='refPhoto';
+ const im=new Image();im.alt=id+' · '+it.label;im.src=it.f;im.loading='lazy';
+ im.onerror=()=>{button.classList.add('refMissing');im.replaceWith(studioEl('small','','Image unavailable. Restore your local gallery.'))};
+ button.append(im,studioEl('span','',label));return button
+}
+function originalPanel(){
+ const id=activePlan(),home=allHomes().find(x=>x.id===id),root=$('refOriginal');
+ const m=s.lotMeta,l=s.lot;
+ $('refAddress').textContent=[m.address||s.title,l&&l.w+' × '+l.d+' ft lot',m.mapped&&'Map estimate',m.zoning].filter(Boolean).join('  ·  ');
+ $('refTitle').textContent=home?'Plan '+id+(home.units===2?' · Duplex':home.units>2?' · '+home.units+' units':''):readyPlan()?'Custom plan':l?'Choose a home for this lot':'Start with a saved lot or home';
+ $('matchHere').textContent=l?'Find plans that fit':'Match saved lots';
+ const key=JSON.stringify([activeId,id,readyPlan(),s.lot?.w,s.lot?.d,s.project?.locked,home?.w,home?.d,s.w,s.d,unchangedReference(s)]);
+ if(root.dataset.key===key)return;
+ root.replaceChildren();root.dataset.key=key;
+ if(!home)return;
+ const images=studioEl('div','refImages');
+ for(const [kind,label] of [['ext','Exterior'],['plan','Original floor plan'],['elev','Elevations'],['int','Interiors']]){
+  const b=referencePhoto(id,kind,label,true);if(b)images.append(b)
+ }
+ if(images.childElementCount)root.append(images);
+ const meta=studioEl('div','refMeta');
+ const info=studioEl('div');
+ info.append(studioEl('strong','',home.name),studioEl('div','minor','Published footprint '+dim(home.w)+' × '+dim(home.d)+(home.sq?' · '+home.sq+' ft²':'')+(home.beds?' · '+home.beds+' bedrooms':'')));
+ const selected=readyPlan();
+ if(!selected)info.append(studioEl('p','refWarn','Selection pending. Load this home to replace the drawing.'));
+ else if(!unchangedReference(s))info.append(studioEl('p','refWarn',images.childElementCount?'Edited design. The publisher images show the original.':'Custom design. Check dimensions against your drawings.'));
+ if(selected&&s.layout&&s.lot&&!s.project?.locked)meta.append(pmBtn('Fit including porches',false,()=>{const ok=fitReference(s);if(ok){saveLotInputs();changed()}else $('fit').textContent='No placement clears all mapped setbacks in this orientation. Try another plan or Special render.'}));
+ if(!selected)meta.append(pmBtn('Load selected home',true,()=>placeReference(id)));
+ meta.prepend(info);root.append(meta)
+}
+// Place the original sheet in the trace envelope as a visual guide only.
+// The independent wall and porch geometry remains the basis of all site checks.
+let refLayer=true;
+function paintReference(){
+ const svg=$('siteSvg'),l=s.lot,button=$('siteLayer'),note=$('layerNote');
+ $('siteEmpty').hidden=!!l;svg.style.display=l?'':'none';
+ $('lotLock').hidden=!l;$('siteMode').hidden=!l&&!readyPlan();
+ $('siteZoom').hidden=!l||!readyPlan();$('sampleLot').hidden=!!l;
+ button.hidden=true;note.hidden=true;
+ if(!l){$('rise').value='';return}if(site3)return;
+ if(!readyPlan()){$('fit').textContent='Lot only. Choose a saved home to check the footprint.';return}
+ const L=s.layout,im=L&&galleryFor(L.id).find(i=>i.kind==='plan');
+ if(!im||!unchangedReference(s))return;
+ button.hidden=false;button.textContent=refLayer?'Show trace':'Show original';button.setAttribute('aria-pressed',refLayer);
+ if(!refLayer)return;
+ const source=expandLayout(getLayoutRaw(L.id)),rects=source.floors[0].rooms.flatMap(r=>r.rects);
+ const x=Math.min(...rects.map(r=>r[0])),y=Math.min(...rects.map(r=>r[1]));
+ const w=Math.max(...rects.map(r=>r[0]+r[2]))-x,h=Math.max(...rects.map(r=>r[1]+r[3]))-y;
+ const {pt}=layoutXf(s),k=yardScale(),[u,v]=pt(0,0),[a,b]=pt(1,0),[c,d]=pt(0,1);
+ const pic=document.createElementNS('http://www.w3.org/2000/svg','image');
+ const sideways=L.id==='67838MG';
+ const transform='matrix('+[k*(a-u),k*(b-v),k*(c-u),k*(d-v),75+(l.x+u)*k,327-(l.y+s.d-v)*k].join(' ')+')'+(sideways?' translate('+x+' '+(y+h)+') rotate(-90)':'');
+ for(const [name,val] of Object.entries({x:sideways?0:x,y:sideways?0:y,width:sideways?h:w,height:sideways?w:h,transform,href:im.f,preserveAspectRatio:'xMidYMid meet','pointer-events':'none','aria-label':L.id+' original floor plan guide'}))pic.setAttribute(name,val);
+ const trace=svg.querySelector('.refTrace');
+ // Keep the measured geometry visible until the publisher sheet is available.
+ pic.addEventListener('load',()=>{if(pic.isConnected&&trace)trace.style.display='none'});
+ pic.addEventListener('error',()=>{if(!pic.isConnected)return;if(trace)trace.style.display='';pic.remove();button.hidden=true;note.textContent='Source image unavailable. Showing the saved trace.'});
+ svg.append(pic);note.hidden=false;
+ note.textContent='Original sheet aligned with the home. Image margins are approximate. Use Show trace to check walls and setbacks.'
+}
+$('siteLayer').onclick=()=>{refLayer=!refLayer;drawSite()};
+const drawReferenceBase=drawSite;
+drawSite=function(){drawReferenceBase();paintReference()};
+
+// Prefer a position that clears all traced walls and projections. Never resize a plan.
+function fitReference(v){
+ if(!v.lot||v.project.locked)return false;
+ const l=v.lot,M=lotMask(l),parts=piecesFor(v);
+ const all=parts.cond.concat(clearancePorches(v,parts.porch));
+ const left=Math.min(...all.map(r=>r[0])),front=Math.min(...all.map(r=>r[1]));
+ const right=Math.max(...all.map(r=>r[0]+r[2])),rear=Math.max(...all.map(r=>r[1]+r[3]));
+ const x0=Math.max(0,-left),x1=l.w-right;
+ for(let y=Math.max(0,-front);y<=l.d-rear+1e-6;y+=M.r){
+  const xs=[];
+  for(let x=x0;x<=x1+1e-6;x+=M.r){
+   if(all.every(([a,b,w,d])=>rectFree(M,x+a,y+b,w,d)))xs.push(x)
+  }
+  if(xs.length){l.x=ft2(xs[Math.floor(xs.length/2)]);l.y=ft2(y);return true}
+ }
+ return false
+}
+async function placeReference(id,turn=false){
+ const h=allHomes().find(x=>x.id===id),owner=activeId;
+ if(!h)return false;
+ if(!getLayoutRaw(id)){
+  $('notice').textContent='No saved room layout for '+id+'. Use Special render for a custom study.';pageButton('render').click();
+  $('customSpace').textContent='No traced floor plan for '+id+'. Use the custom studio to study its footprint.';return false
+ }
+ const reuse=s.layout?.id===id;
+ if(!reuse&&(s.layout||s.project.drawn)&&!await pmConfirm('Switch design','Replace your current drawing with '+id+'? The lot and budget stay with this project.','Use '+id))return false;
+ if(owner!==activeId)return false;
+ const v=reuse?s:alternative(s,id);
+ v.project.plan=id;v.project.custom=false;
+ if(turn&&!reuse){v.layout.rot=1;[v.w,v.d]=[v.d,v.w]}
+ if(v.lot&&!v.project.locked)fitReference(v);
+ check(v);s=v;refLayer=true;siteZoom=null;firstPoint=null;floorUndo=null;
+ controls();changed();pjFlush();renderProjects();showSitePlan();
+ const msg='Plan '+id+' · '+(s.lot?(houseFits()&&!porchNote()?'Walls and traced porches clear the mapped setbacks. Verify access and roof projections.':'Placement conflict. Choose another saved plan or review a custom study.'):'Choose a lot to check placement.');
+ $('notice').textContent=msg;say('bot',msg);return true
+}
+function specialInfo(){
+ const id=activePlan(),root=$('rdSource'),l=s.lot;root.replaceChildren();
+ const photo=id&&referencePhoto(id,'ext','Original · '+id,true);
+ if(photo)root.append(photo);
+ const links=studioEl('div','publisherLinks');
+ publisherLinks(links,id);publisherLinks($('estimateLinks'),id);
+ if(links.childElementCount)root.append(links);
+ if(visualNotes[id])root.append(studioEl('p','minor','Check the original · '+visualNotes[id]));
+ const rect=l&&lotMask(l).rects[0];
+ $('customSpace').textContent=l?('Lot '+l.w+' × '+l.d+' ft. '+(rect?'Largest clear rectangle on the setback grid is about '+rect.map(ft2).join(' × ')+' ft. Choose dimensions for your design.':'No clear rectangle. Verify setbacks.')):'Choose a lot to check clearances, or study a design on its own.';
+ $('rdLock').hidden=!l;
+}
+function emptyState(){
+ const ready=readyPlan(),custom=s.project.custom&&!s.layout;
+ const empty=!ready&&!activePlan();
+ $('drawing').querySelector('.planrow').hidden=empty&&!custom;
+ $('noDrawing').hidden=!empty||custom;
+ $('drawing').querySelector('.sheet').classList.toggle('emptySheet',empty);
+ $('drawing').querySelector('.planrow').classList.toggle('customBlank',empty&&custom);
+ if(empty){
+  $('plan').replaceChildren();$('model').replaceChildren();$('metrics').replaceChildren();
+  if(!custom){$('width').value='';$('depth').value='';$('brief').value='';$('rooms').replaceChildren()}
+  if(s.title==='Untitled project'||s.title===initial.title){$('pjName').value='';$('titleField').value=''}
+ }
+ for(const id of ['cad','printTop','printSet','siteCad'])$(id).disabled=!ready;
+ for(const id of ['estimate','quotes','sheets']){
+  const pane=$(id);pane.classList.toggle('awaitPlan',!ready&&!usingTrace());
+  if(!pane.querySelector('.refAwait')){
+   const n=studioEl('div','refAwait');n.append(studioEl('h3','','Choose a design first'),pmBtn('Plan on lot',false,showSitePlan));pane.append(n)
+  }
+ }
+ if(!ready&&!usingTrace())for(const id of ['bom','bids','book','basis','scope'])$(id).replaceChildren();
+ if(ready&&holdTakeoff(s)&&!usingTrace()){
+  $('bom').replaceChildren();
+  $('basis').textContent='Supplier counts pending. The selected reference is an approximate trace. Attach dimensioned, revision-matched sheets for an independent takeoff.';
+  $('bids').querySelectorAll('td').forEach(td=>{if(!td.querySelector('input')&&/pieces|stud|plate/i.test(td.textContent))td.title='Independent counts required.'})
+ }
+ originalPanel();applyLock();specialInfo()
+}
+const originalRender=render;
+render=function(){originalRender();emptyState()};
+const referenceApply=pjApply;
+pjApply=function(v){
+ siteZoom=null;site3=false;refLayer=true;floorUndo=null;
+ $('pen').value='Select';$('yardTool').value='Place house';$('polyInput').value='';$('lotError').textContent='';
+ $('lsSq').value='';$('drawAsk').value='';$('pjDetails').style.height='';
+ referenceApply(v);renderDeal();emptyState();
+ if(!$('render').hidden)renderRenderTab()
+};
+function resetWorkspace(){
+ chatCtl?.abort();chatCtl=null;window.resetProjectChat?.();
+ clearTimeout(pjTimer);lookupGeneration++;
+ for(const id of ['pjSearch','lsSearch','pjName','pjNotes','pjDetails','pjAddress','pjZip','pjW','pjD','pjAsk','pjSale','titleField','brief','lsAddress','drawAsk','lsSq','polyInput','dlNewScope','dlNewEst','look','yardW','yardD','rise','flOwner']){
+  if($(id))$(id).value=''
+ }
+ for(const id of ['pjSteps','notice','err','lsStatus','pjFillMsg','polyMsg','lotError','lsHomeErr','drawReply','rdGallery','pcResults','editHint','feedback'])if($(id))$(id).replaceChildren();
+ homeFilter='';fitOnly=false;$('lsFitOnly').setAttribute('aria-pressed','false');$('lsAddHome').reset();
+ $('pjFill').disabled=false;$('pjBuild').disabled=false;$('pjLojic').disabled=false;
+ const v=blankState('Untitled project');v.lotMeta={address:'',zip:'',zoning:'',form:'',source:''};v.chat=[];
+ pjApply(v);pjFlush();renderProjects();emptyState();$('pjDetails').focus()
+}
+function customStart(){
+ if(readyPlan()||activePlan()){
+  pjRestartPlan().then(()=>{if(!activePlan()&&!readyPlan())customStart()});return
+ }
+ s.project.custom=true;pageButton('drawing').click();emptyState();
+ for(const id of ['width','depth','brief'])$(id).value='';
+ $('rooms').replaceChildren();$('brief').focus();$('generatorBrief').scrollIntoView({block:'center'})
+}
+$('customBrief').onclick=customStart;
+$('specialHere').onclick=()=>pageButton('render').click();
+$('rdCottage').onclick=()=>{
+ const d=studioDialog('stMedia','Original Cottage Duplex · 2303 W Chestnut'),frame=studioEl('iframe');
+ frame.title='Cottage Duplex';frame.src='cottage/index.html';d.append(frame)
+};
+$('chooseFloor').onclick=$('browseHere').onclick=()=>openRefPicker('homes');
+$('resetHere').onclick=pjClear;
+$('searchSite').onclick=()=>pageButton('findlots').click();
+$('savedSite').onclick=()=>openRefPicker('lots');
+pageButton('drawing').addEventListener('click',emptyState);
+pageButton('render').addEventListener('click',specialInfo);
+const originalProjects=renderProjects;
+renderProjects=function(){originalProjects();if(s.title==='Untitled project'||s.title===initial.title)$('pjName').value=''};
+const chatPanel=document.querySelector('.projectChat'),chatAnchor=document.createComment('Project assistant');
+chatPanel.before(chatAnchor);
+function dockChat(open){
+ const away=$('projects').hidden;
+ $('chatDock').hidden=!away;$('chatDock').setAttribute('aria-expanded',String(open&&away));
+ $('chatDock').textContent=open&&away?'Close chat':'Project chat';
+ chatPanel.classList.toggle('chatFloating',open&&away);
+ if(open&&away)document.body.append(chatPanel);else chatAnchor.after(chatPanel);
+ if(open){renderChat();$('pjDetails').focus()}
+}
+$('chatDock').onclick=()=>dockChat(!chatPanel.classList.contains('chatFloating'));
+document.querySelectorAll('nav.tabs [data-page]').forEach(btn=>btn.addEventListener('click',()=>dockChat(false)));
+$('matchHere').onclick=()=>{dockChat(true);document.querySelectorAll('.pcQuick button')[s.lot?1:0].click()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&chatPanel.classList.contains('chatFloating'))dockChat(false)});
+dockChat(false);drawSite();emptyState()
+
+// Display a known teaching set. No measurement, quote, project binding, printing or file changes.
+const sampleTopics=[
+ ['General notes & front elevation','Check drawing identification, wall details and the notes that govern lumber. The plan number is obscured here.'],
+ ['Other elevations','Compare ridge directions, porch returns and openings on all sides. Request actual dimensions for pricing.'],
+ ['First floor','Separate living area, garage, covered porches and openings. Request wall types, headers and bearing information.'],
+ ['Second floor','Separate the optional bonus room. Confirm floor openings, stair and bearing lines.'],
+ ['Typical section','Confirm assembly layers, plate heights and member schedules on the project section.'],
+ ['Foundation choices','Identify the selected option before pricing sill plates, rim and floor framing. Do not combine alternatives.'],
+ ['Roof plan','Request the exact revision of the framing plan, including ridges, valleys, slope, overhangs and truss package.'],
+ ['Slab foundation','Cross-check garage, porch and slab steps with the floor plan. Confirm which detail applies.'],
+ ['Building section','Verify the floor levels, garage ceiling and optional room against the selected design.'],
+ ['Straps & hold-downs','Request the actual hardware schedule, location tags and counts. A detail does not establish quantity.'],
+ ['Foundation details','Identify the applicable detail callouts and anchorage schedule for this site.'],
+ ['Stairs, rails & exterior decks','Keep covered porches and exposed decks separate. Request stair, railing and exterior lumber specifications.'],
+ ['Shear walls','Check the project-specific wall schedule and marked locations before pricing panels or fasteners.'],
+ ['Walls & beams','Request the span, bearing and connection schedule for beams, openings and headers.'],
+ ['Roof details','Resolve roof intersections, eave assemblies and bearing with the project roof and framing sheets.']
+];
+async function sampleReader(host,bytes){
+ const bar=studioEl('div','wmBar'),picker=studioEl('select'),zoom=studioEl('select'),area=studioEl('div','wmSheet'),note=studioEl('p','wmNote'),status=studioEl('span','minor');
+ picker.setAttribute('aria-label','Sample sheet');zoom.setAttribute('aria-label','Reading zoom');
+ sampleTopics.forEach(([name],i)=>picker.add(new Option((i+1)+' · '+name,String(i+1))));
+ for(const n of [1,1.5,2,3,4])zoom.add(new Option(n===1?'Fit width':n*100+'%',n));
+ const previous=pmBtn('‹',false,()=>{picker.selectedIndex--;draw()}),next=pmBtn('›',false,()=>{picker.selectedIndex++;draw()});
+ previous.setAttribute('aria-label','Previous sheet');next.setAttribute('aria-label','Next sheet');
+ const original=pmBtn('Show original',false,()=>{reading=!reading;draw()});
+ bar.append(previous,picker,next,zoom,original,status);
+ const warning=studioEl('div','wmBanner','SAMPLE  /  NOT FOR CONSTRUCTION    ·    Plan ID unavailable    ·    Study only');
+ host.append(warning,bar,note,area);
+ let pdf,reading=true,seq=0,task;
+ async function draw(){
+  const token=++seq,n=+picker.value;
+  note.textContent=sampleTopics[n-1][1];previous.disabled=n===1;next.disabled=n===sampleTopics.length;
+  original.textContent=reading?'Show original':'Reading view';
+  if(!pdf)return;
+  task?.cancel();status.textContent='Opening sheet…';
+  try{
+   const sheet=await pdf.getPage(n),layers=await pdf.getOptionalContentConfig({intent:'display'});
+   const ids=Array.from(layers).filter(([,g])=>g.name==='Watermark').map(([id])=>id);
+   original.hidden=!ids.length;
+   if(reading)for(const id of ids)layers.setVisibility(id,false);
+   if(token!==seq)return;
+   const canvas=document.createElement('canvas'),base=sheet.getViewport({scale:1});
+   const width=Math.min(4200,Math.max(1600,(area.clientWidth||1050)*devicePixelRatio*(+zoom.value)));
+   const view=sheet.getViewport({scale:width/base.width});
+   canvas.width=view.width;canvas.height=view.height;canvas.style.width=100*(+zoom.value)+'%';
+   task=sheet.render({canvasContext:canvas.getContext('2d'),viewport:view,optionalContentConfigPromise:Promise.resolve(layers)});
+   await task.promise;if(token!==seq)return;
+   area.replaceChildren(canvas);area.scrollTo(0,0);status.textContent=n+' / '+pdf.numPages
+  }catch(e){if(token===seq)console.error('Reader',e.message);if(token===seq)status.textContent='Sheet unavailable. Try another page.'}
+ }
+ zoom.onchange=picker.onchange=draw;
+ host.closest('dialog')?.addEventListener('close',()=>{seq++;task?.cancel();pdf?.destroy()},{once:true});
+ draw();
+ try{
+  const data=await bytes();
+  const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',data)),b=>b.toString(16).padStart(2,'0')).join('');
+  if(hash!=='1ff335fbdbeee45ef32a307660a3a9cf98be56a6fc784afea00d973a0d99a8a5')throw Error();
+  const lib=await pdfModule();pdf=await lib.getDocument({data,isEvalSupported:false}).promise;await draw()
+ }catch(e){console.warn('Sample unavailable',e.message);
+  original.hidden=zoom.hidden=true;
+  area.textContent='This copy has no local WM sample. The sheet guide above is still available.'
+ }
+}
+$('sampleGuide').onclick=()=>{
+ const dialog=studioDialog('sampleDialog','Sample plan set · Lumber review');
+ sampleReader(dialog,async()=>{
+  const file=await fetch(filePath('plan/WM-SAMPLE/Plan/WM-Sample.pdf'));
+  if(!file.ok)throw Error();
+  return new Uint8Array(await file.arrayBuffer())
+ })
+};
 </script></html>

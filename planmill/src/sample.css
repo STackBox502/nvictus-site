@@ -1,0 +1,17 @@
+.sampleAccess,.wmBar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin:0 0 12px}
+.sampleAccess{background:#eef2e8;border:1px solid #cfdcca;border-radius:10px;padding:16px}
+.sampleAccess p{margin:4px 0 0}
+dialog.pmStudio.sampleDialog{width:min(1380px,97vw);max-height:96dvh;overflow:auto;background:white;color:#16382f}
+.wmBanner{background:#f8ecd5;color:#72401e;font-size:13px;font-weight:700;letter-spacing:.04em;padding:10px 16px}
+.wmBar{justify-content:flex-start;margin:14px 16px 0}
+.wmBar select{width:auto;max-width:100%;margin:0}
+.wmBar button{min-width:40px}
+.wmSheet{width:100%;max-height:calc(96dvh - 224px);min-height:200px;overflow:auto;overscroll-behavior:contain;background:#f4f5ef}
+.wmSheet canvas{display:block;max-width:none}
+.wmNote{font-size:14px;margin:10px 16px;line-height:1.35}
+@media(max-width:680px){.wmBar{gap:5px}.wmBar select:first-of-type{max-width:calc(100% - 96px)}.wmSheet{max-height:55dvh}}
+@media print{.sampleDialog,.sampleAccess{display:none!important}}
+
+.publisherLinks:not(:empty){display:flex;gap:6px 18px;flex-wrap:wrap;margin:8px 0;font-size:14px}
+.publisherLinks a{color:#185842;font-weight:600;text-underline-offset:3px}
+.publisherLinks .minor{flex-basis:100%}
