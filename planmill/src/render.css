@@ -1,0 +1,8 @@
+.planlot{display:grid;gap:22px}.planlot>.layout{margin:0}
+.siteBtns{gap:8px;flex-wrap:wrap}#lotLock[aria-pressed=true]{background:#1d483b;color:#fff;border-color:#1d483b}
+.rdChecks{list-style:none;padding:0;margin:14px 0;display:grid;gap:6px}.rdChecks li{padding:8px 12px;border-radius:8px;background:#eef3ec}
+.rdChecks li.ok::before{content:"✓  ";color:#1d6b4f;font-weight:700}.rdChecks li.todo{background:#fbf1e4}.rdChecks li.todo::before{content:"•  ";color:#b4601c;font-weight:700}
+.rdHead{margin:22px 0 10px;font-weight:600}.rdGallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.rdGallery figure{margin:0;background:#fff;border:1px solid #dfe3da;border-radius:10px;overflow:hidden}.rdGallery img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;background:#eef}
+.rdGallery figcaption{font-size:12px;padding:8px 10px 2px;color:#46574f}.rdGallery .inline{padding:6px 10px 10px;gap:6px}.rdGallery button{padding:5px 9px;font-size:12px}
+dialog.rdView img{max-width:min(92vw,1600px);max-height:80dvh;display:block;margin:0 auto 12px}

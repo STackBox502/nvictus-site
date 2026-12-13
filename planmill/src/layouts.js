@@ -239,7 +239,7 @@ function renderLayoutHome(h,place){
  s=next;firstPoint=null;s.lotMeta.home=name;if(typeof pjProject==='function')pjProject().plan=h.id;controls();
  const A=layoutAreas(L),tot=A.reduce((a,f)=>a+f.cond,0);
  let msg='Rendered '+h.id+' from its '+(raw.expanded?'saved':'published')+' floor plan: '+dim(L.W)+' × '+dim(L.D)+' conditioned footprint, '+fmt(tot)+' sf heated across '+L.floors.length+' floor'+(L.floors.length>1?'s ('+L.floors.map(f=>f.name).join(', ')+')':'')+'. '+(raw.notes||'')+' Rooms: '+roomReport()+'. Drag a wall with the Select tool, or say "add a closet to bedroom 2", "make the kitchen 2 ft wider", "mirror it".';
- if(place&&s.lot){msg+=' '+placeBest();document.querySelector('[data-page=site]').click()}else{if(place)msg+=' Enter a lot or pick a saved lot and I will place it.';changed();document.querySelector('[data-page=drawing]').click()}
+ if(place&&s.lot){msg+=' '+placeBest();showSitePlan()}else{if(place)msg+=' Enter a lot or pick a saved lot and I will place it.';changed();document.querySelector('[data-page=drawing]').click()}
  say('bot',msg)}
 function saveLayoutAsHome(name){if(!s.layout)return 'Render a saved home first, then save your edited version.';
  const L=structuredClone(s.layout),xf=layoutXf(s);

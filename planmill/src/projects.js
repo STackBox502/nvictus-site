@@ -155,7 +155,7 @@ async function pjBuild(){
   if(P.plan){const h=allHomes().find(x=>x.id===P.plan);if(h){if(!s.layout||s.layout.id!==h.id)renderHome(h,!!s.lot);if(s.lot&&typeof placeBest==='function'){const r=placeBest();if(r)log(r)}log('Plan '+h.id+(s.layout?' · saved layout':' · concept only')+'. '+($('fit')?.textContent||''))}else log('Plan '+P.plan+' is not in your saved references.')}
   else log('No plan chosen. Press Choose from saved references.');
   changed();
-  if(s.lot&&P.plan){document.querySelector('[data-page=site]').click();$('notice').textContent='Built: '+steps.join(' ')}
+  if(s.lot&&P.plan){showSitePlan();$('notice').textContent='Built: '+steps.join(' ')}
  }catch(e){log('Stopped: '+(e?.message||e))}
  finally{$('pjBuild').disabled=false;}
 }
@@ -192,7 +192,7 @@ $('pjChoose').onclick=()=>openRefPicker('homes');$('pjChooseLot').onclick=()=>op
 $('pjGallery').onclick=()=>{const p=pjProject().plan;if(p)openGallery(p)};
 $('pjLojic').onclick=async()=>{const a=s.lotMeta.address;if(!a){$('pjFillMsg').textContent='Add the address first.';return}$('pjLojic').disabled=true;try{if(!await lookup(a))return;if(s.lotMeta.estW){applyParcel();pjProject().lotW=s.lotMeta.estW;pjProject().lotD=s.lotMeta.estD;persist()}}finally{$('pjLojic').disabled=false;renderProjects()}};
 $('pjToPlan').onclick=()=>document.querySelector('[data-page=drawing]').click();
-$('pjToSite').onclick=()=>document.querySelector('[data-page=site]').click();
+$('pjToSite').onclick=()=>showSitePlan();
 
 document.querySelector('[data-page=projects]').addEventListener('click',renderProjects);
 
@@ -217,7 +217,7 @@ controls();render();
 renderProjects();
 // reopen the tab you were last on (Projects the first time)
 document.querySelectorAll('nav.tabs [data-page]').forEach(b=>b.addEventListener('click',()=>{try{localStorage.setItem('planmill-tab',b.dataset.page)}catch{}}));
-try{const last=localStorage.getItem('planmill-tab');const b=last&&document.querySelector('nav.tabs [data-page="'+last+'"]');if(b&&last!=='projects')b.click()}catch{}
+try{const last=({site:'drawing'})[localStorage.getItem('planmill-tab')]||localStorage.getItem('planmill-tab');const b=last&&document.querySelector('nav.tabs [data-page="'+last+'"]');if(b&&last!=='projects')b.click()}catch{}
 if(typeof window.claude!=='undefined'&&window.claude.use)(async()=>{
  try{
   const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db||!user)return;

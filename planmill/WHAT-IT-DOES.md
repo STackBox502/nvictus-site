@@ -21,10 +21,10 @@ Live app: https://claude.ai/artifact/Eff1GztjRobdvHsWHzeisn
 |---|---|
 | Projects | Project list, intake form, Fill fields, saved references, Build it, Restart plan, Clear project |
 | Deal & budget | Underwriting per project: asking, resale, closing, contingency, holding, financing, loan. Work priced by scope with actual > selected quote > estimate. Portfolio ranking across projects, daily-update import with change log and undo |
+| 3D render | Works on the locked lot. Checklist (lot, plan, lock, setback fit), opens the 3D studio, and keeps every render you save for this project (view, download, delete). Renders are stored in this browser |
 | Find lots | Live LOJIC inventory of government-owned parcels (Landbank, urban renewal, all Metro). Start a project from a row and the app pulls parcel + zoning |
-| Floor plan | Real layouts of the saved plans, or a generated layout from a brief. Room editor, wall drag, floors, mirror, chat edits, fixtures (kitchen, bath, lighting) |
+| Plan on lot | The house on its lot in one place. Top: lot outline including odd shapes, setbacks on every side, buildable area, best placement, driveway, landscaping, fences, lights, pool, DXF, with a house close-up for long lots and **Lock lot**. Below: the real floor plan of the saved home, room editor, wall drag, floors, mirror, chat edits, fixtures |
 | Lot studio | Saved lots and homes with fit badges, LOJIC lookup (parcel, zoning, form district, overlays), Louisville zoning setback presets, lot assistant chat (Claude inside the app, with a model picker) |
-| Lot & site | Lot outline including odd shapes, setbacks on every side, buildable area, best placement, driveway, landscaping, fences, lights, pool, 3D site, DXF |
 | Design references | Import plan PDFs, trace them, calibrate scale, and review the 39 plan studies |
 | Drawing set | Concept sheets: plans per floor, elevations, site plan. Printable |
 | Lumber takeoff | Studs, plates and headers from the wall layout, with waste % and 2×4/2×6 options |

@@ -210,6 +210,10 @@ async function openDesign(floorView=false){
    if(modelMode){note.textContent='Return to a project camera to export.';return}
    exportConcept(engine,v,cfg,a)
   });
+  action('.stEnd','Save render',()=>{
+   if(modelMode){note.textContent='Return to a project camera to save a render.';return}
+   saveRender(engine.capture(),{pid,plan:v.project.plan||'',view:cfg.view,style:cfg.style}).then(kept=>{note.textContent=kept?'Render saved to this project. See the 3D render tab.':'Render kept until you close this viewer. Download it from the 3D render tab.'}).catch(e=>{note.textContent='Could not save the render: '+(e?.message||e)})
+  },'stSave');
   action('.stEnd','Contractor sheet',()=>{
     if(modelMode||cfg.cut>=0||!data.floors.length){note.textContent='Open a house exterior first.';return}
     if(bidRevision({...v,presentation:cfg})!==bidRevision(s)||JSON.stringify(cfg.checks)!==JSON.stringify(s.presentation?.checks)){

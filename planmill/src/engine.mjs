@@ -16,7 +16,7 @@ const schemes={
   Cedar:['#bd8559','#384443','#2e494b']
 };
 // Partition the union of room rectangles into roof sections without bridging open courtyards.
-function roofParts(cells){
+function roofPartsRows(cells){
  const x=[...new Set(cells.flatMap(c=>[c.x,c.x+c.w].map(a=>+a.toFixed(3))))].sort((a,b)=>a-b);
  const y=[...new Set(cells.flatMap(c=>[c.y,c.y+c.h].map(a=>+a.toFixed(3))))].sort((a,b)=>a-b);
  const filled=y.slice(1).map((Y,j)=>x.slice(1).map((X,i)=>cells.some(c=>c.x<(x[i]+X)/2&&(x[i]+X)/2<c.x+c.w&&c.y<(Y+y[j])/2&&(Y+y[j])/2<c.y+c.h)));
@@ -33,6 +33,42 @@ function roofParts(cells){
  }
  return list
 }
+// Rows-first and columns-first partitions; keep the one whose smallest section is largest (no thin slivers).
+// Strips: neighbouring columns with the same covered spans merge into one section (a wing becomes its own gable).
+function stripParts(cells){
+ const xs=[...new Set(cells.flatMap(c=>[c.x,c.x+c.w]).map(a=>+a.toFixed(3)))].sort((a,b)=>a-b);
+ const ys=[...new Set(cells.flatMap(c=>[c.y,c.y+c.h]).map(a=>+a.toFixed(3)))].sort((a,b)=>a-b);
+ const spans=i=>{const m=(xs[i]+xs[i+1])/2,out=[];let s=null;
+   for(let j=0;j<ys.length-1;j++){const on=cells.some(c=>m>c.x&&m<c.x+c.w&&(ys[j]+ys[j+1])/2>c.y&&(ys[j]+ys[j+1])/2<c.y+c.h);
+     if(on&&s===null)s=ys[j];if(!on&&s!==null){out.push([s,ys[j]]);s=null}}
+   if(s!==null)out.push([s,ys[ys.length-1]]);return out};
+ const list=[];let start=0,prev=null;
+ for(let i=0;i<=xs.length-1;i++){
+   const cur=i<xs.length-1?JSON.stringify(spans(i)):null;
+   if(i&&cur!==prev){for(const [a,b] of JSON.parse(prev))list.push([xs[start],a,xs[i]-xs[start],b-a]);start=i}
+   prev=cur;if(i===0)start=0
+ }
+ return list
+}
+function roofParts(cells){
+ const T2=l=>l.map(([x,y,w,h])=>[y,x,h,w]),flip=cells.map(c=>({x:c.y,y:c.x,w:c.h,h:c.w}));
+ const options=[roofPartsRows(cells),T2(roofPartsRows(flip)),stripParts(cells),T2(stripParts(flip))].filter(l=>l.length);
+ const score=l=>Math.min(...l.map(([,,w,h])=>Math.min(w,h)*w*h))/Math.sqrt(l.length);
+ return options.reduce((a,b)=>score(b)>score(a)*1.05?b:a)
+}
+const inside=(cells,x,y)=>cells.some(c=>x>c.x&&x<c.x+c.w&&y>c.y&&y<c.y+c.h);
+// Parts of rectangles not covered by another set of rectangles (grid split on all edges).
+function exposed(cells,cover){
+ const xs=[...new Set(cells.flatMap(c=>[c.x,c.x+c.w]).concat(cover.flatMap(c=>[c.x,c.x+c.w])).map(a=>+a.toFixed(3)))].sort((a,b)=>a-b);
+ const ys=[...new Set(cells.flatMap(c=>[c.y,c.y+c.h]).concat(cover.flatMap(c=>[c.y,c.y+c.h])).map(a=>+a.toFixed(3)))].sort((a,b)=>a-b);
+ const out=[];
+ for(let j=0;j<ys.length-1;j++)for(let i=0;i<xs.length-1;i++){
+   const mx=(xs[i]+xs[i+1])/2,my=(ys[j]+ys[j+1])/2;
+   if(inside(cells,mx,my)&&!inside(cover,mx,my))out.push({x:xs[i],y:ys[j],w:xs[i+1]-xs[i],h:ys[j+1]-ys[j]})
+ }
+ return out
+}
+const isOpenDeck=c=>c.porch&&/deck|patio|terrace/i.test(c.name||'');
 export function mount(host){
  let renderer,soft=false;
  try{renderer=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true,powerPreference:'high-performance'});
@@ -116,24 +152,38 @@ export function mount(host){
      const o=mesh(g,c);o.position.set(x+(j?Math.sin(j*2)*r*.5:0),h+r*(1.7+j*.19),z+(j?Math.cos(j*2)*r*.5:0));o.rotation.y=j*1.21
    }
  }
- function roofSection([x,z,w,d],height,porch=false){
+ // Local frame whose x axis is the slope direction. Turned a quarter for slopes that run front to back.
+ function frame(q,slopeAlongX){
+   if(slopeAlongX)return {p:building,X:q[0],Z:q[1],W:q[2],D:q[3]};
+   const g=new T.Group();g.rotation.y=Math.PI/2;g.position.set(q[0],0,q[1]+q[3]);building.add(g);
+   return {p:g,X:0,Z:0,W:q[3],D:q[2]}
+ }
+ // Single-slope roof for porches and one-story parts, high edge against the taller wall (side x0, x1, z0 or z1).
+ function shed(q,height,hi,maxRise=3.2){
+   const [,roof]=schemes[opts.style],f=frame(q,hi==='x0'||hi==='x1'),highAt0=hi==='x0'||hi==='z1';
+   const {p,X,Z,W,D}=f,rise=Math.max(.6,Math.min(W*.3,maxRise)),angle=Math.atan2(rise,W),len=Math.hypot(W,rise)+.9;
+   box(X+W/2+(highAt0?.45:-.45),height+rise/2+.12,Z+D/2,len,.3,D+.9,roof,highAt0?-angle:angle,p);
+   box(highAt0?X+W+.42:X-.42,height-.06,Z+D/2,.22,.42,D+.9,trim,0,p)
+ }
+ function roofSection(q,height,porch=false){
+   const side=!porch&&q[2]>q[3]*1.2,f=frame(q,!side),P=f.p,x=f.X,z=f.Z,w=f.W,d=f.D;
    const [wall,roof]=schemes[opts.style],a=x+w/2,b=z+d/2;
    const flat=opts.roof==='Flat'||w<3||d<3;
-   if(flat){box(a,height+.15,b,w+.65,.38,d+.65,roof);return}
+   if(flat){box(a,height+.15,b,w+.65,.38,d+.65,roof,0,P);return}
    const rise=Math.min(w*(porch?.17:opts.roof==='Steep'?.39:.265),12),theta=Math.atan2(rise,w*.5);
    for(const k of [-1,1]){
      const faceZ=b+k*d/2;
-     const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute([x,height,faceZ,x+w,height,faceZ,a,height+rise,faceZ],3));g.computeVertexNormals();mesh(g,porch?trim:wall,building);
-     box(a,height,faceZ,w,.28,.27,trim);
-     if(!soft&&rise>3)for(let i=0;i<5;i++)box(a,height+rise*.39+i*.2,faceZ,1.9-i*.22,.105,.19,roofTrim)
+     const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute([x,height,faceZ,x+w,height,faceZ,a,height+rise,faceZ],3));g.computeVertexNormals();mesh(g,porch?trim:wall,P);
+     box(a,height,faceZ,w,.28,.27,trim,0,P);
+     if(!soft&&rise>3)for(let i=0;i<5;i++)box(a,height+rise*.39+i*.2,faceZ,1.9-i*.22,.105,.19,roofTrim,0,P)
    }
    for(const sign of [-1,1]){
      const mid=a+sign*w*.25,len=Math.hypot(w*.5,rise)+1.42;
-     box(mid,height+rise*.5,b,len,.34,d+1.85,roof,-sign*theta);
-     for(const k of [-1,1])box(mid,height+rise*.5-.14,b+k*(d/2+.95),len,.35,.16,trim,-sign*theta);
-     if(!soft)for(let i=0;i<d+1;i+=2.1)box(mid,height+rise*.5+.19,z-.54+i,len,.06,.055,roofTrim,-sign*theta)
+     box(mid,height+rise*.5,b,len,.34,d+1.85,roof,-sign*theta,P);
+     for(const k of [-1,1])box(mid,height+rise*.5-.14,b+k*(d/2+.95),len,.35,.16,trim,-sign*theta,P);
+     if(!soft)for(let i=0;i<d+1;i+=2.1)box(mid,height+rise*.5+.19,z-.54+i,len,.06,.055,roofTrim,-sign*theta,P)
    }
-   box(a,height+rise+.19,b,.42,.21,d+1.95,roofTrim)
+   box(a,height+rise+.19,b,.42,.21,d+1.95,roofTrim,0,P)
  }
  function floor(g,index,showRoof){
    const guided=!!input.frame,base=index*10,high=guided?8.82:9.65,cut=opts.cut>=0,wallH=cut&&opts.cut===index?3.6:high,[paint,,accent]=schemes[opts.style];
@@ -146,16 +196,18 @@ export function mount(host){
      }
      box(x,base-.18,z,c.w,.38,c.h,c.porch?'#af8867':g.palette?.[i]||(['bath','garage'].includes(c.role)?'#b4c2be':c.hall?'#c6ae93':'#e5cda7'));
      if(!index)box(x,base-.93,z,c.w-.04,(guided?1.5:1.1)+Math.abs(input.yard.rise||0),c.h-.04,guided?'#c4beb2':'#978b79');
-     if(!guided&&c.porch&&!index&&z>input.d*.75){
+     if(!guided&&c.porch&&!isOpenDeck(c)&&!index&&z>input.d*.75){
        for(let n=0;n<2;n++)box(x,-.24-n*.43,z+c.h/2+.5+n,Math.min(c.w,5.5),.46,1.12,'#bca489')
      }
-     if(!guided&&c.porch&&!cut){
+     if(!guided&&c.porch&&!cut&&!isOpenDeck(c)){
        for(const sign of [-1,1]){
          const px=x+sign*Math.max(0,c.w/2-.39),pz=z+(z>=input.d/2?1:-1)*(c.h/2-.37);
-         box(px,4.5+base,pz,.41,9,.41,trim);box(px,1+base,pz,.84,2,.84,'#b2a695')
+         box(px,4+base,pz,.41,8,.41,trim);box(px,1+base,pz,.84,2,.84,'#b2a695')
        }
-       box(x,base+8.8,z,c.w+.5,.58,c.h+.4,trim);
-       roofSection([c.x,c.y,c.w,c.h],base+9.1,true)
+       const house=cells.filter(o=>!o.porch),q=[c.x,c.y,c.w,c.h],m=.4;
+       const hi=inside(house,c.x+c.w/2,c.y-m)?'z0':inside(house,c.x+c.w/2,c.y+c.h+m)?'z1':inside(house,c.x-m,c.y+c.h/2)?'x0':inside(house,c.x+c.w+m,c.y+c.h/2)?'x1':null;
+       box(x,base+7.95,z,c.w+.5,.5,c.h+.4,trim);
+       if(hi)shed(q,base+8.2,hi,input.floors.length>index+1?2.8:Math.max(.6,high-8.45));else roofSection(q,base+8.6,true)
      }
    }
    const openings=[...g.windows.map((v,i)=>[...v,g.short?.includes(i)?'short':'window']),...g.doors.map(([x,z,u,v])=>[x,z,x+u*3,z+v*3,'door']),...(g.garageDoors||[]).map(v=>[...v,'garage'])];
@@ -208,7 +260,16 @@ export function mount(host){
    });
    if(showRoof&&guided)ranch({building,frame:input.frame,mesh,box,scheme:schemes[opts.style],soft});
    else if(showRoof)for(const q of roofParts(cells.filter(c=>!c.porch)))roofSection(q,base+high);
-   if(!showRoof&&!cut)for(const c of cells.filter(c=>!c.porch))box(c.x+c.w/2,base+9.77,c.y+c.h/2,c.w,.24,c.h,roofTrim);
+   if(!showRoof&&!cut){
+     const upper=input.floors[index+1],above=(upper?upper.cells.map(c=>upper.flip?{...c,x:c.y,y:c.x,w:c.h,h:c.w}:c):[]).filter(c=>!c.porch);
+     const own=cells.filter(c=>!c.porch),low=exposed(own,above);
+     for(const c of exposed(own,low))box(c.x+c.w/2,base+high+.06,c.y+c.h/2,c.w,.3,c.h,paint);
+     for(const q of roofParts(low)){
+       const [qx,qz,qw,qd]=q,m=.4,short=Math.min(qw,qd)<9;
+       const hi=inside(above,qx+qw/2,qz-m)?'z0':inside(above,qx+qw/2,qz+qd+m)?'z1':inside(above,qx-m,qz+qd/2)?'x0':inside(above,qx+qw+m,qz+qd/2)?'x1':null;
+       if(short&&hi)shed(q,base+high,hi,3.6);else roofSection(q,base+high)
+     }
+   }
    for(const item of g.furn||[]){const [x,z,w,d,h,color]=item;box(x,base+h/2,z,w,h,d,color)}
  }
  function pose(kind){

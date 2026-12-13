@@ -325,7 +325,7 @@ function refreshYard(){
 function saveLotInputs(){if(s.project){s.project.lotW=s.lot.w;s.project.lotD=s.lot.d}for(const k of Object.keys(lotNames))$('lot_'+k).value=s.lot[k]}
 $('sampleLot').onclick=()=>{s.lot={w:Math.max(60,s.w+20),d:Math.max(100,s.d+40),left:5,right:5,front:20,rear:10,x:10,y:20};saveLotInputs();changed()};
 $('siteMode').onclick=()=>{if(!s.lot){$('fit').textContent='Enter your lot or choose the example parcel first.';return}site3=!site3;drawSite()};
-$('global3').onclick=()=>{if(s.lot){document.querySelector('[data-page=site]').click();site3=true;drawSite()}else{document.querySelector('[data-page=drawing]').click();setView(true)}};
+$('global3').onclick=()=>{if(s.lot){showSitePlan();site3=true;drawSite()}else{document.querySelector('[data-page=drawing]').click();setView(true)}};
 $('centerHome').onclick=()=>{const l=s.lot;l.x=Math.max(0,num(l.left+(l.w-l.left-l.right-s.w)/2));l.y=Math.max(0,num(l.front+(l.d-l.front-l.rear-s.d)/2));saveLotInputs();changed()};
 $('gradeApply').onclick=()=>{if(!$('rise').reportValidity())return;s.yard??={items:[]};s.yard.rise=+$('rise').value;changed()};
 $('dropYard').onclick=()=>{yardItems().pop();changed()};
