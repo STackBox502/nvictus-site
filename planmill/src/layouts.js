@@ -280,7 +280,13 @@ siteSheet=function(){const l=s.lot;if(!l)return _siteSheet();
  let svg='<path d="'+path(poly)+'" fill="#eff2e6" stroke="#254735" stroke-width="2"/>';
  let runs='';for(let j=0;j<M.ny;j++){let i=0;while(i<M.nx){if(!M.m[j*M.nx+i]){i++;continue}let e=i;while(e<M.nx&&M.m[j*M.nx+e])e++;const [x,y]=P(i*M.r,(j+1)*M.r);runs+='M '+r2(x)+' '+r2(y)+' h '+r2((e-i)*M.r*k)+' v '+r2(M.r*k)+' h '+r2(-(e-i)*M.r*k)+' Z ';i=e}}
  svg+='<path d="'+runs+'" fill="#dfe8cf" stroke="none"/>';
- for(const e of M.edges){const [x,y]=P(...e.a),[X,Y]=P(...e.b);svg+='<text x="'+r2((x+X)/2)+'" y="'+r2((y+Y)/2-4)+'" font-size="9" text-anchor="middle" fill="#5e6e58">'+dim(e.len)+(e.sb?' · '+e.side+' '+e.sb+'′':'')+'</text>'}
+ // Edge labels sit just inside the boundary, in the setback strip, and run along it, so the lot line never strikes through the text.
+ const cpts=poly.map(p=>P(...p)),cx=cpts.reduce((t,p)=>t+p[0],0)/cpts.length,cy=cpts.reduce((t,p)=>t+p[1],0)/cpts.length;
+ for(const e of M.edges){const [x,y]=P(...e.a),[X,Y]=P(...e.b),L=Math.hypot(X-x,Y-y)||1,ux=(X-x)/L,uy=(Y-y)/L,mx=(x+X)/2,my=(y+Y)/2;
+  let nx=-uy,ny=ux;if(nx*(mx-cx)+ny*(my-cy)>0){nx=-nx;ny=-ny}
+  let ang=Math.atan2(uy,ux)*180/Math.PI;if(ang>90)ang-=180;if(ang<=-90)ang+=180;
+  const tx=mx+nx*8,ty=my+ny*8;
+  svg+='<text class="lotEdge" x="'+r2(tx)+'" y="'+r2(ty)+'" transform="rotate('+r2(ang)+' '+r2(tx)+' '+r2(ty)+')" font-size="9" text-anchor="middle" dominant-baseline="middle" fill="#5e6e58">'+dim(e.len)+(e.sb?' · '+e.side+' '+e.sb+'′':'')+'</text>'}
  if(typeof readyPlan==='function'?!readyPlan():typeof currentFootprintFor==='function'&&!currentFootprintFor(s)){
   svg+=yard2D(k);return {svg,msg:'Lot only · '+fmt(Math.abs(polyArea(poly)))+' ft². Select a home to check its placement.'}
  }

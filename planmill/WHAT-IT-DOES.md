@@ -34,7 +34,7 @@ Live app: https://claude.ai/artifact/Eff1GztjRobdvHsWHzeisn
 
 - **LOJIC Open Data** (address points and parcels): parcel ID, zoning, form district, overlays, historic district, parcel outline, council and fire district.
 - **Louisville zoning code (LDC) Table 5.3.1** setbacks and side-yard totals for R-E through R-8A, checked 12/10/2026. Seeded lot zoning is your working assumption unless its source says LOJIC.
-- **FEMA flood**: the app links to the map. The automated check is not verified.
+- **FEMA flood**: *Pull from LOJIC* also asks FEMA's flood map service for the zone at the address point (waits up to 20 seconds; inside Claude it retries through the Firecrawl connector). If FEMA does not answer, the record says "Not checked" and you use the FEMA map link. The automated check has not been confirmed from the build environment, which cannot reach FEMA.
 - **Metro Government Properties inventory** (LOJIC layer 17, PVA-derived): parcel, address, acreage, owner text, assessed value. Assessed value is not a price, and being listed is ownership, not a for-sale offer; the retired "for sale" layer no longer exists, so confirm availability with Louisville Metro / the Landbank.
 
 ## Where your work is saved

@@ -31,7 +31,7 @@ Use **Special render** for custom work or contractor review. Inspect the origina
 
 **Lumber takeoff** and **Special render** link to the publisher's page and verified designer sample where available. These links use the internet. The source index records 31 home pages pointing to 10 distinct example sets. The other eight have no confirmed sample link. Never assume an example matches the selected design. Obtain dimensioned drawings for the correct plan, options and revision. The supplier request for catalog designs asks for an independent takeoff.
 
-**Read WM example** opens the 15-sheet guide. This computer has the original PDF in the private library at `private/library/plan/WM-SAMPLE/Plan/WM-Sample.pdf`. A new checkout includes the notes only. The reader checks the file digest before displaying any sheets. Reading view hides the optional watermark layer while retaining a fixed sample warning. **Show original** restores the layer. The file stays unchanged.
+**Read WM example** opens the 15-sheet guide. This computer has the original PDF in the private library at `private/library/plan/WM-SAMPLE/Plan/WM-Sample.pdf`. A new checkout includes the notes only. The reader checks the file digest before displaying any sheets. Reading view hides the optional watermark layer while retaining a fixed sample warning. **Show original** restores the layer. The file stays unchanged. The Claude app copy also carries this PDF (owner-only), so the guide opens there too.
 
 ## Try a design
 
