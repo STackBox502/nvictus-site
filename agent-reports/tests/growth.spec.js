@@ -36,11 +36,12 @@ const VIEWPORTS = [
   { label: 'mobile', viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 3 },
   { label: 'desktop', viewport: { width: 1280, height: 800 }, isMobile: false, hasTouch: false, deviceScaleFactor: 1 },
 ];
+// Labels matched by prefix so copy tweaks like "Phone (optional)" don't break the check.
 const FIELDS = [
-  { label: 'Name', name: 'name', type: 'text', required: true },
-  { label: 'Email', name: 'email', type: 'email', required: true },
-  { label: 'Phone', name: 'phone', type: 'tel', required: false },
-  { label: "What's your business?", name: 'business', type: 'text', required: false },
+  { label: /^Name\b/, name: 'name', type: 'text', required: true },
+  { label: /^Email\b/, name: 'email', type: 'email', required: true },
+  { label: /^Phone\b/, name: 'phone', type: 'tel', required: false },
+  { label: /^What's your business\?/, name: 'business', type: 'text', required: false },
 ];
 
 const results = [];
@@ -140,12 +141,12 @@ async function runViewport(browser, vp) {
   const fieldFacts = [];
   let labelsOk = true;
   for (const f of FIELDS) {
-    const byLabel = page.getByLabel(f.label, { exact: true });
+    const byLabel = page.locator('form[name="discovery-call"]').getByLabel(f.label);
     const n = await byLabel.count();
     const facts = n === 1 ? await byLabel.evaluate((el) => ({ name: el.name, type: el.type, required: el.required, autocomplete: el.autocomplete, h: Math.round(el.getBoundingClientRect().height), fs: parseFloat(getComputedStyle(el).fontSize) })) : null;
     const ok = n === 1 && facts.name === f.name && facts.type === f.type && facts.required === f.required;
     labelsOk = labelsOk && ok;
-    fieldFacts.push(facts ? `${f.label}->${facts.name}[${facts.type}${facts.required ? ',req' : ''},ac=${facts.autocomplete},${facts.h}px,${facts.fs}px font]` : `${f.label}: ${n} matches`);
+    fieldFacts.push(facts ? `${f.name}->${facts.name}[${facts.type}${facts.required ? ',req' : ''},ac=${facts.autocomplete},${facts.h}px,${facts.fs}px font]` : `${f.label}: ${n} matches`);
   }
   record(W, 'All 4 fields programmatically labelled; name/email required', labelsOk, fieldFacts.join('; '));
 

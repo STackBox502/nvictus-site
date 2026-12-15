@@ -1,0 +1,40 @@
+{
+  "lead": {
+    "name": "[Production] Sample Lead mxp37w1m",
+    "email": "production.sample+mxp37w1m@example.com",
+    "phone": "(502) 555-0199",
+    "business": "HVAC, 6 techs (sample)"
+  },
+  "video": "agent-reports/production/draft-capture-phone.webm",
+  "marks": [
+    {
+      "id": "01-hero",
+      "desc": "Hero on phone, CTA visible",
+      "t": 2.49
+    },
+    {
+      "id": "02-form",
+      "desc": "Form in view after CTA tap",
+      "t": 7.47
+    },
+    {
+      "id": "03-filled",
+      "desc": "All four fields filled",
+      "t": 13.51
+    },
+    {
+      "id": "04-confirmation",
+      "desc": "Confirmation page",
+      "t": 14.65
+    },
+    {
+      "id": "05-inbox",
+      "desc": "Inbox record for this lead",
+      "t": 18.43
+    },
+    {
+      "id": "end",
+      "t": 22.29
+    }
+  ]
+}
