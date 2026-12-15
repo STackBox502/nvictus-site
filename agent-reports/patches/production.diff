@@ -1,0 +1,80 @@
+--- a/index.html
++++ b/index.html
+@@ -772,6 +772,17 @@
+     .discovery-form input:focus { outline: none; border-color: var(--gold); }
+     .discovery-form button { margin-top: 1.5rem; }
+ 
++    /* Inline errors: persistent text under the field. The browser's own
++       validation bubble disappears after a few seconds and can't be styled. */
++    .discovery-form .field-error {
++      margin: 0.25rem 0 0 1.25rem;
++      color: #FF8A80;
++      font-size: 0.875rem;
++    }
++    .discovery-form .field-error[hidden] { display: none; }
++    .discovery-form input[aria-invalid="true"] { border-color: #FF8A80; }
++    .discovery-form input[aria-invalid="true"]:focus { box-shadow: 0 0 0 3px rgba(255, 138, 128, 0.3); }
++
+     .or-divider {
+       font-family: var(--mono);
+       font-size: 0.6875rem;
+@@ -1170,8 +1181,10 @@
+           <input type="hidden" name="form-name" value="discovery-call">
+           <label for="name">Name</label>
+           <input type="text" id="name" name="name" required autocomplete="name" placeholder="Your name">
++          <p class="field-error" id="name-error" hidden></p>
+           <label for="email">Email</label>
+           <input type="email" id="email" name="email" required autocomplete="email" placeholder="you@yourbusiness.com">
++          <p class="field-error" id="email-error" hidden></p>
+           <label for="phone">Phone</label>
+           <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="(502) 555-0100">
+           <label for="business">What's your business?</label>
+@@ -1198,6 +1211,48 @@
+   </footer>
+ 
+ <script>
++    // Discovery form: show errors as visible text under the field, linked
++    // with aria-describedby. Without JS the browser's built-in checks still run.
++    (() => {
++      const form = document.querySelector('form[name="discovery-call"]');
++      if (!form) return;
++      form.noValidate = true;
++      const checks = {
++        name: v => v ? '' : 'Please enter your name.',
++        email: v => !v ? 'Please enter your email so we can reply.'
++          : /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? ''
++          : 'That email looks incomplete, e.g. you@yourbusiness.com',
++      };
++      const check = key => {
++        const input = form.elements[key];
++        const out = document.getElementById(key + '-error');
++        const msg = checks[key](input.value.trim());
++        out.textContent = msg;
++        out.hidden = !msg;
++        if (msg) {
++          input.setAttribute('aria-invalid', 'true');
++          input.setAttribute('aria-describedby', out.id);
++        } else {
++          input.removeAttribute('aria-invalid');
++          input.removeAttribute('aria-describedby');
++        }
++        return !msg;
++      };
++      form.addEventListener('submit', e => {
++        ['name', 'email'].forEach(k => { form.elements[k].value = form.elements[k].value.trim(); });
++        const bad = Object.keys(checks).filter(k => !check(k));
++        if (!bad.length) return;
++        e.preventDefault();
++        const first = form.elements[bad[0]];
++        first.focus({ preventScroll: true });
++        first.scrollIntoView({ block: 'center' });
++      });
++      // Once a field has been flagged, clear the message as soon as it's fixed.
++      Object.keys(checks).forEach(k => form.elements[k].addEventListener('input', () => {
++        if (form.elements[k].getAttribute('aria-invalid') === 'true') check(k);
++      }));
++    })();
++
+     // Mobile nav toggle
+     const toggle = document.getElementById('navToggle');
+     const mobileMenu = document.getElementById('navMobile');
