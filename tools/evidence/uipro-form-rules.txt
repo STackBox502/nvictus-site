@@ -1,0 +1,37 @@
+## UI Pro Max Search Results
+**Domain:** ux | **Query:** form error feedback
+**Source:** ux-guidelines.csv | **Found:** 3 results
+
+### Result 1
+- **Category:** Forms
+- **Issue:** Submit Feedback
+- **Platform:** All
+- **Description:** Confirm form submission status
+- **Do:** Show loading then success/error state
+- **Don't:** No feedback after submit
+- **Code Example Good:** Loading -> Success message
+- **Code Example Bad:** Button click with no response
+- **Severity:** High
+
+### Result 2
+- **Category:** Feedback
+- **Issue:** Error Recovery
+- **Platform:** All
+- **Description:** Help users recover from errors
+- **Do:** Provide clear next steps
+- **Don't:** Error without recovery path
+- **Code Example Good:** Try again button + help link
+- **Code Example Bad:** Error message only
+- **Severity:** Medium
+
+### Result 3
+- **Category:** Interaction
+- **Issue:** Error Feedback
+- **Platform:** All
+- **Description:** Users need to know when something fails
+- **Do:** Show clear error messages near problem
+- **Don't:** Silent failures with no feedback
+- **Code Example Good:** Red border + error message
+- **Code Example Bad:** No indication of error
+- **Severity:** High
+

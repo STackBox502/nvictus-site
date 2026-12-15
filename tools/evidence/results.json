@@ -1,0 +1,41 @@
+{
+  "url": "http://localhost:8787/",
+  "at": "2026-12-15T19:29:21.229Z",
+  "results": [
+    {
+      "tool": "Playwright",
+      "ok": true,
+      "detail": "loaded http://localhost:8787/ at 390x844, screenshot evidence/1-phone-hero.png"
+    },
+    {
+      "tool": "Sample inquiry → test inbox",
+      "ok": true,
+      "detail": "\"[Check] Sample Lead mxp3hwl7\" reached the inbox once; evidence/4-inbox-record.json"
+    },
+    {
+      "tool": "axe-core",
+      "ok": true,
+      "detail": "1 rule violation(s): color-contrast (serious, 2)"
+    },
+    {
+      "tool": "agent-browser",
+      "ok": true,
+      "detail": "opened page, snapshot lists 38 interactive refs incl. the form button"
+    },
+    {
+      "tool": "Leonardo (contrast)",
+      "ok": true,
+      "detail": "#6B6B6B on #0A0A0A = 3.72:1 (fails WCAG AA body text)"
+    },
+    {
+      "tool": "Lucide (icons)",
+      "ok": true,
+      "detail": "calendar-check.svg available (443 bytes)"
+    },
+    {
+      "tool": "UI UX Pro Max (skill data)",
+      "ok": true,
+      "detail": "search ran; 38 lines → evidence/uipro-form-rules.txt"
+    }
+  ]
+}

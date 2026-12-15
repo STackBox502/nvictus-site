@@ -1,0 +1,20 @@
+{
+  "name": "nvictus-design-tools",
+  "private": true,
+  "description": "Project-scoped design and verification tools for the NVICTUS site. Run `npm install` in this folder.",
+  "scripts": {
+    "browser:install": "agent-browser install && playwright install chromium",
+    "demo": "python3 ../demo/server.py 8787",
+    "check": "node check-tools.mjs",
+    "test:form": "node ../agent-reports/tests/growth.spec.js",
+    "test:errors": "node ../agent-reports/tests/production.test.js",
+    "test:promises": "node ../agent-reports/tests/script.test.js"
+  },
+  "devDependencies": {
+    "@adobe/leonardo-contrast-colors": "1.1.0",
+    "agent-browser": "0.45.1",
+    "axe-core": "4.14.1",
+    "lucide-static": "1.92.0",
+    "playwright": "1.66.0"
+  }
+}
