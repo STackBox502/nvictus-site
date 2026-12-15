@@ -1,0 +1,46 @@
+--- a/index.html
++++ b/index.html
+@@ -772,13 +772,14 @@
+     .discovery-form input:focus { outline: none; border-color: var(--gold); }
+     .discovery-form button { margin-top: 1.5rem; }
+ 
+-    .or-divider {
+-      font-family: var(--mono);
+-      font-size: 0.6875rem;
+-      letter-spacing: 0.14em;
+-      text-transform: uppercase;
+-      color: var(--gray-dim);
+-      margin: 2rem 0 1rem;
++    /* One action, then say plainly what happens after it. --gray (8.3:1 on
++       black) rather than --gray-dim (3.7:1), which fails AA at this size. */
++    .form-next {
++      color: var(--gray);
++      font-size: 0.875rem;
++      line-height: 1.55;
++      text-align: center;
++      margin-top: 1rem;
+     }
+ 
+     /* ============ FOOTER ============ */
+@@ -1176,13 +1177,16 @@
+           <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="(502) 555-0100">
+           <label for="business">What's your business?</label>
+           <input type="text" id="business" name="business" placeholder="e.g., HVAC, barbershop, real estate">
+-          <button type="submit" class="btn btn-primary">Book a Free 20-Minute Call</button>
++          <button type="submit" class="btn btn-primary" aria-describedby="form-next">Book a Free 20-Minute Call</button>
++          <!-- TODO(confirm): both sentences are commitments. Confirm Chris personally reads
++               and replies, and that AI-drafted replies are always human-checked, before launch. -->
++          <p class="form-next" id="form-next">What happens next: Chris reads your request and emails you to pick a time. We use AI tools to help draft some replies — a person checks every one before it's sent.</p>
+         </form>
+ 
+-        <!-- TODO(launch): swap #book for your real Calendly/Cal.com URL when you have one.
+-             Until then this points at the form above so the button is never a dead link. -->
+-        <p class="or-divider">— or book directly —</p>
+-        <a href="#book" class="btn btn-ghost">Pick a Time on the Calendar</a>
++        <!-- One primary action on purpose. The old "Pick a Time on the Calendar" button
++             linked back to this same section, so it did nothing. If a scheduling link is
++             added later, it should replace the form above, not sit beside it — and which
++             scheduler to use depends on what tools the owner already uses (open question). -->
+       </div>
+     </section>
+ 
