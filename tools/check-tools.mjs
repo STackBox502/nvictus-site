@@ -68,7 +68,7 @@ await step('agent-browser', () => {
   const snap = ab('snapshot', '-i');
   ab('close');
   const n = (snap.match(/ref=e\d+/g) || []).length;
-  if (!/button "Book a Free 20-Minute Call"/.test(snap)) throw new Error('form submit button not in snapshot');
+  if (!/button "Request a Free 20-Minute Call"/.test(snap)) throw new Error('form submit button not in snapshot');
   return `opened page, snapshot lists ${n} interactive refs incl. the form button`;
 });
 

@@ -1,6 +1,6 @@
 {
   "url": "http://localhost:8787/",
-  "at": "2026-12-15T19:29:21.229Z",
+  "at": "2026-12-15T19:34:33.788Z",
   "results": [
     {
       "tool": "Playwright",
@@ -10,7 +10,7 @@
     {
       "tool": "Sample inquiry → test inbox",
       "ok": true,
-      "detail": "\"[Check] Sample Lead mxp3hwl7\" reached the inbox once; evidence/4-inbox-record.json"
+      "detail": "\"[Check] Sample Lead mxp3oltu\" reached the inbox once; evidence/4-inbox-record.json"
     },
     {
       "tool": "axe-core",

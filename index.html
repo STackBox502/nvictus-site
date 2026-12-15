@@ -769,8 +769,26 @@
     }
 
     .discovery-form input::placeholder { color: var(--gray-dim); }
+    .discovery-form .optional { font-weight: 400; opacity: 0.75; text-transform: none; letter-spacing: 0; }
     .discovery-form input:focus { outline: none; border-color: var(--gold); }
     .discovery-form button { margin-top: 1.5rem; }
+    .discovery-form .form-next {
+      margin-top: 1.25rem;
+      color: var(--gray);
+      font-size: 0.875rem;
+      line-height: 1.55;
+    }
+
+    /* Inline errors: persistent text under the field. The browser's own
+       validation bubble disappears after a few seconds and can't be styled. */
+    .discovery-form .field-error {
+      margin: 0.25rem 0 0 1.25rem;
+      color: #FF8A80;
+      font-size: 0.875rem;
+    }
+    .discovery-form .field-error[hidden] { display: none; }
+    .discovery-form input[aria-invalid="true"] { border-color: #FF8A80; }
+    .discovery-form input[aria-invalid="true"]:focus { box-shadow: 0 0 0 3px rgba(255, 138, 128, 0.3); }
 
     .or-divider {
       font-family: var(--mono);
@@ -902,7 +920,7 @@
         <li><a href="#how">How It Works</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#faq">FAQ</a></li>
-        <li><a href="#book" class="btn btn-primary nav-cta">Book a Free 20-Minute Call</a></li>
+        <li><a href="#book" class="btn btn-primary nav-cta">Request a Free 20-Minute Call</a></li>
       </ul>
       <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navMobile">
         <span></span><span></span><span></span>
@@ -915,7 +933,7 @@
         <li><a href="#how">How It Works</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#faq">FAQ</a></li>
-        <li><a href="#book">Book a Free 20-Minute Call →</a></li>
+        <li><a href="#book">Request a Free 20-Minute Call →</a></li>
       </ul>
     </nav>
   </header>
@@ -929,7 +947,7 @@
         <h1>Your competitors are using AI.<br><span class="accent">You're about to use it better.</span></h1>
         <p class="hero-sub">NVICTUS turns AI from something you've heard about into something that answers your phones, follows up with leads, and buys back your time — in weeks, not quarters.</p>
         <div class="hero-ctas">
-          <a href="#book" class="btn btn-primary">Book a Free 20-Minute Call</a>
+          <a href="#book" class="btn btn-primary">Request a Free 20-Minute Call</a>
           <a href="#services" class="btn btn-ghost">See Which Tier Fits You</a>
         </div>
         <p class="hero-note">No pitch deck. No jargon. No obligation. Just a straight answer on whether AI can help your business — and if the answer is no, we'll tell you that too.</p>
@@ -1164,25 +1182,44 @@
       </div>
       <div class="container">
         <h2>Twenty minutes. Zero pressure. A straight answer.</h2>
-        <p class="urgency">Every month you wait, a competitor in your market figures this out first. <strong>The call is free, there's nothing to sign, and you'll leave knowing what's worth automating — whether you hire us or not.</strong></p>
+        <p class="urgency"><strong>The call is free, there's nothing to sign, and you'll leave knowing what's worth automating — whether you hire us or not.</strong></p>
 
         <form name="discovery-call" method="POST" netlify class="discovery-form">
           <input type="hidden" name="form-name" value="discovery-call">
+          <!-- Attribution: filled by the script at the bottom of the page; saved with every submission. -->
+          <input type="hidden" name="utm_source" value="">
+          <input type="hidden" name="utm_medium" value="">
+          <input type="hidden" name="utm_campaign" value="">
+          <input type="hidden" name="landing_page" value="">
+          <input type="hidden" name="referrer" value="">
           <label for="name">Name</label>
           <input type="text" id="name" name="name" required autocomplete="name" placeholder="Your name">
+          <p class="field-error" id="name-error" hidden></p>
           <label for="email">Email</label>
           <input type="email" id="email" name="email" required autocomplete="email" placeholder="you@yourbusiness.com">
-          <label for="phone">Phone</label>
+          <p class="field-error" id="email-error" hidden></p>
+          <label for="phone">Phone <span class="optional">(optional)</span></label>
           <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="(502) 555-0100">
-          <label for="business">What's your business?</label>
+          <label for="business">What's your business? <span class="optional">(optional)</span></label>
           <input type="text" id="business" name="business" placeholder="e.g., HVAC, barbershop, real estate">
-          <button type="submit" class="btn btn-primary">Book a Free 20-Minute Call</button>
+          <!-- Audience test (agent-reports/audience.md): the Setup tier promises "runs on the tools you
+               already pay for", so ask which ones before recommending anything. Optional on purpose:
+               do not make it required. Captured as `tools` so the first reply starts from their stack. -->
+          <label for="tools">What tools do you already use? <span class="optional">(optional)</span></label>
+          <input type="text" id="tools" name="tools" autocomplete="off" placeholder="e.g., Square, QuickBooks">
+          <!-- TODO(confirm): Chris — confirm this is what happens after a submit (who replies, and how).
+               No response-time promise until you give one. Two candidate additions, held until confirmed:
+               a privacy line ("Your details are used only to answer this request.") and an AI-use line
+               ("We use AI tools to help draft some replies; a person checks every one."). -->
+          <p class="form-next" id="form-next">What happens next: we'll reply by email to set a time for your 20-minute call.</p>
+          <button type="submit" class="btn btn-primary" aria-describedby="form-next">Request a Free 20-Minute Call</button>
         </form>
 
-        <!-- TODO(launch): swap #book for your real Calendly/Cal.com URL when you have one.
-             Until then this points at the form above so the button is never a dead link. -->
-        <p class="or-divider">— or book directly —</p>
-        <a href="#book" class="btn btn-ghost">Pick a Time on the Calendar</a>
+        <!-- TODO(launch): when a real scheduling URL exists, restore a direct-booking link here:
+             <p class="or-divider">— or book directly —</p>
+             <a href="YOUR-SCHEDULER-URL" class="btn btn-ghost">Pick a Time on the Calendar</a>
+             Until then it stays out: a "calendar" button that scrolls back to this form promises
+             something the page cannot do. Which scheduler depends on the tools the owner already uses. -->
       </div>
     </section>
 
@@ -1198,6 +1235,75 @@
   </footer>
 
 <script>
+    // Attribution capture: copy the first-touch UTM tags, landing path and referring site into
+    // the form's hidden fields, so each inquiry records where it came from. No cookies, no
+    // third-party script; works whichever analytics tool (if any) is added later.
+    (function () {
+      const form = document.querySelector('form[name="discovery-call"]');
+      if (!form) return;
+      const KEY = 'nv_first_touch';
+      let a = null;
+      try { a = JSON.parse(sessionStorage.getItem(KEY)); } catch (e) {}
+      if (!a) {
+        const q = new URLSearchParams(location.search);
+        let ref = '';
+        try { ref = document.referrer ? new URL(document.referrer).hostname : ''; } catch (e) {}
+        a = {
+          utm_source: q.get('utm_source') || '',
+          utm_medium: q.get('utm_medium') || '',
+          utm_campaign: q.get('utm_campaign') || '',
+          landing_page: location.pathname,
+          referrer: ref
+        };
+        try { sessionStorage.setItem(KEY, JSON.stringify(a)); } catch (e) {}
+      }
+      Object.keys(a).forEach(k => {
+        if (form.elements[k]) form.elements[k].value = String(a[k] || '').slice(0, 200);
+      });
+    })();
+
+    // Discovery form: show errors as visible text under the field, linked
+    // with aria-describedby. Without JS the browser's built-in checks still run.
+    (() => {
+      const form = document.querySelector('form[name="discovery-call"]');
+      if (!form) return;
+      form.noValidate = true;
+      const checks = {
+        name: v => v ? '' : 'Please enter your name.',
+        email: v => !v ? 'Please enter your email so we can reply.'
+          : /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? ''
+          : 'That email looks incomplete, e.g. you@yourbusiness.com',
+      };
+      const check = key => {
+        const input = form.elements[key];
+        const out = document.getElementById(key + '-error');
+        const msg = checks[key](input.value.trim());
+        out.textContent = msg;
+        out.hidden = !msg;
+        if (msg) {
+          input.setAttribute('aria-invalid', 'true');
+          input.setAttribute('aria-describedby', out.id);
+        } else {
+          input.removeAttribute('aria-invalid');
+          input.removeAttribute('aria-describedby');
+        }
+        return !msg;
+      };
+      form.addEventListener('submit', e => {
+        ['name', 'email'].forEach(k => { form.elements[k].value = form.elements[k].value.trim(); });
+        const bad = Object.keys(checks).filter(k => !check(k));
+        if (!bad.length) return;
+        e.preventDefault();
+        const first = form.elements[bad[0]];
+        first.focus({ preventScroll: true });
+        first.scrollIntoView({ block: 'center' });
+      });
+      // Once a field has been flagged, clear the message as soon as it's fixed.
+      Object.keys(checks).forEach(k => form.elements[k].addEventListener('input', () => {
+        if (form.elements[k].getAttribute('aria-invalid') === 'true') check(k);
+      }));
+    })();
+
     // Mobile nav toggle
     const toggle = document.getElementById('navToggle');
     const mobileMenu = document.getElementById('navMobile');
