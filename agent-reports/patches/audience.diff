@@ -1,0 +1,22 @@
+--- a/index.html
++++ b/index.html
+@@ -769,6 +769,7 @@
+     }
+ 
+     .discovery-form input::placeholder { color: var(--gray-dim); }
++    .discovery-form .optional { font-weight: 400; opacity: 0.75; text-transform: none; letter-spacing: 0; }
+     .discovery-form input:focus { outline: none; border-color: var(--gold); }
+     .discovery-form button { margin-top: 1.5rem; }
+ 
+@@ -1176,6 +1177,11 @@
+           <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="(502) 555-0100">
+           <label for="business">What's your business?</label>
+           <input type="text" id="business" name="business" placeholder="e.g., HVAC, barbershop, real estate">
++          <!-- Audience test (agent-reports/audience.md): the Setup tier promises "runs on the tools you
++               already pay for", so ask which ones before recommending anything. Optional on purpose:
++               do not make it required. Captured as `tools` so the first reply starts from their stack. -->
++          <label for="tools">What tools do you already use? <span class="optional">(optional)</span></label>
++          <input type="text" id="tools" name="tools" autocomplete="off" placeholder="e.g., Square, QuickBooks">
+           <button type="submit" class="btn btn-primary">Book a Free 20-Minute Call</button>
+         </form>
+ 

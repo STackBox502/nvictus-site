@@ -1,0 +1,48 @@
+--- a/index.html
++++ b/index.html
+@@ -771,6 +771,7 @@
+     .discovery-form input::placeholder { color: var(--gray-dim); }
+     .discovery-form input:focus { outline: none; border-color: var(--gold); }
+     .discovery-form button { margin-top: 1.5rem; }
++    .discovery-form .form-next { color: var(--gray); font-size: 0.875rem; margin-top: 1.25rem; }
+ 
+     .or-divider {
+       font-family: var(--mono);
+@@ -1164,7 +1165,7 @@
+       </div>
+       <div class="container">
+         <h2>Twenty minutes. Zero pressure. A straight answer.</h2>
+-        <p class="urgency">Every month you wait, a competitor in your market figures this out first. <strong>The call is free, there's nothing to sign, and you'll leave knowing what's worth automating — whether you hire us or not.</strong></p>
++        <p class="urgency"><strong>The call is free, there's nothing to sign, and you'll leave knowing what's worth automating — whether you hire us or not.</strong></p>
+ 
+         <form name="discovery-call" method="POST" netlify class="discovery-form">
+           <input type="hidden" name="form-name" value="discovery-call">
+@@ -1172,17 +1173,21 @@
+           <input type="text" id="name" name="name" required autocomplete="name" placeholder="Your name">
+           <label for="email">Email</label>
+           <input type="email" id="email" name="email" required autocomplete="email" placeholder="you@yourbusiness.com">
+-          <label for="phone">Phone</label>
++          <label for="phone">Phone (optional)</label>
+           <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="(502) 555-0100">
+-          <label for="business">What's your business?</label>
++          <label for="business">What's your business? (optional)</label>
+           <input type="text" id="business" name="business" placeholder="e.g., HVAC, barbershop, real estate">
+-          <button type="submit" class="btn btn-primary">Book a Free 20-Minute Call</button>
++          <!-- TODO(confirm): Chris — confirm this is what happens after a submit (who replies, and how).
++               Deliberately no response-time promise until you give one. -->
++          <p class="form-next" id="form-next">After you send this, we'll reply by email to set a time for your 20-minute call.</p>
++          <button type="submit" class="btn btn-primary" aria-describedby="form-next">Request My Free 20-Minute Call</button>
+         </form>
+ 
+-        <!-- TODO(launch): swap #book for your real Calendly/Cal.com URL when you have one.
+-             Until then this points at the form above so the button is never a dead link. -->
+-        <p class="or-divider">— or book directly —</p>
+-        <a href="#book" class="btn btn-ghost">Pick a Time on the Calendar</a>
++        <!-- TODO(launch): when a real scheduling URL exists, restore a direct-booking link here:
++             <p class="or-divider">— or book directly —</p>
++             <a href="YOUR-SCHEDULER-URL" class="btn btn-ghost">Pick a Time on the Calendar</a>
++             Until then it is left out: a "calendar" button that scrolls back to this form promises
++             something the page cannot do. -->
+       </div>
+     </section>
+ 

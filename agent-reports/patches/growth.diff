@@ -1,0 +1,49 @@
+--- a/index.html
++++ b/index.html
+@@ -1168,6 +1168,12 @@
+ 
+         <form name="discovery-call" method="POST" netlify class="discovery-form">
+           <input type="hidden" name="form-name" value="discovery-call">
++          <!-- Attribution: filled by the script at the bottom of the page; saved with every submission. -->
++          <input type="hidden" name="utm_source" value="">
++          <input type="hidden" name="utm_medium" value="">
++          <input type="hidden" name="utm_campaign" value="">
++          <input type="hidden" name="landing_page" value="">
++          <input type="hidden" name="referrer" value="">
+           <label for="name">Name</label>
+           <input type="text" id="name" name="name" required autocomplete="name" placeholder="Your name">
+           <label for="email">Email</label>
+@@ -1198,6 +1204,33 @@
+   </footer>
+ 
+ <script>
++    // Attribution capture: copy the first-touch UTM tags, landing path and referring site into
++    // the form's hidden fields, so each inquiry records where it came from. No cookies, no
++    // third-party script; works whichever analytics tool (if any) is added later.
++    (function () {
++      const form = document.querySelector('form[name="discovery-call"]');
++      if (!form) return;
++      const KEY = 'nv_first_touch';
++      let a = null;
++      try { a = JSON.parse(sessionStorage.getItem(KEY)); } catch (e) {}
++      if (!a) {
++        const q = new URLSearchParams(location.search);
++        let ref = '';
++        try { ref = document.referrer ? new URL(document.referrer).hostname : ''; } catch (e) {}
++        a = {
++          utm_source: q.get('utm_source') || '',
++          utm_medium: q.get('utm_medium') || '',
++          utm_campaign: q.get('utm_campaign') || '',
++          landing_page: location.pathname,
++          referrer: ref
++        };
++        try { sessionStorage.setItem(KEY, JSON.stringify(a)); } catch (e) {}
++      }
++      Object.keys(a).forEach(k => {
++        if (form.elements[k]) form.elements[k].value = String(a[k] || '').slice(0, 200);
++      });
++    })();
++
+     // Mobile nav toggle
+     const toggle = document.getElementById('navToggle');
+     const mobileMenu = document.getElementById('navMobile');
